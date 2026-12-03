@@ -3,15 +3,17 @@
    labelled rows, equations are drawn by MathJax and open as LaTeX when clicked. Save writes the source back, unchanged
    wherever nothing was edited (window.__hwEdit.roundtrip checks that), and the server rebuilds the site. */
 (() => {
-  const pm = location.pathname.match(/(\d\d)\.html$/); if (!pm) return;
-  const NN = pm[1], main = document.querySelector('main');
+  // which page this is and how its site is laid out comes from the server (window.__EDIT), so one editor serves both courses
+  const C = window.__EDIT; if (!C) return;
+  const NN = C.key, main = document.querySelector('main');
   const $ = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
   const api = (path, body) => fetch('/_edit/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Homework-Edit': '1' }, body: JSON.stringify(body) } : {}).then((r) => r.json());
 
   // ---------- source text <-> page ----------
   const VOID = new Set(['br', 'img', 'hr']);
+  let gtEsc = false;        // a page is written back the way it was written: with '>' as &gt; if that is how its source has it
   const DROP = new Set(['contenteditable', 'spellcheck', 'style', 'open', 'data-open', 'draggable']);
-  const escText = (s) => s.replace(/\u00a0/g, ' ').replace(/&(?=[A-Za-z#\s])/g, '&amp;').replace(/<(?=[A-Za-z\/!?])/g, '&lt;');
+  const escText = (s) => s.replace(/\u00a0/g, ' ').replace(/&(?=[A-Za-z#\s])/g, '&amp;').replace(/<(?=[A-Za-z\/!?<]|$)/g, '&lt;').replace(/>/g, gtEsc ? '&gt;' : '>');
   const escAttr = (s) => escText(s).replace(/"/g, '&quot;');
   const empty = (n) => !n.textContent.trim() && !n.querySelector('img, .ed-tex, .ed-chip');
   function ser(n) {
@@ -22,7 +24,8 @@
     if (n.classList.contains('ed-chip')) return `<!--${chipText(n)}-->`;
     const tag = n.localName, kids = () => [...n.childNodes].map(ser).join('');
     if (tag === 'br') return n.nextSibling ? '<br>' : '';                       // the browser's own filler at the end of a line
-    if ((tag === 'span' || tag === 'font') && !n.className) return kids();      // wrappers the browser adds while typing
+    if (tag === 'tbody' && !n.attributes.length) return kids();                 // the browser adds it to every table; the sources do not write it
+    if (tag === 'font' || (tag === 'span' && !n.className && n.hasAttribute('style'))) return kids();      // wrappers the browser adds while typing
     if (n.dataset.new && /^(p|li|h3)$/.test(tag) && empty(n)) return '';
     if (/^(p|h3)$/.test(tag) && n.isContentEditable && empty(n) && n.querySelector('br')) return '';
     let a = '';
@@ -32,15 +35,15 @@
   }
 
   // sims, videos, textbook boxes and notes are comments in the source; here they are rows with boxes to type in
-  const KIND = { SIM: 'Sim or drill', VIDEO: 'Video', OPENSTAX: 'Textbook box (OpenStax section)' };
+  const KIND = { SIM: 'Sim or drill', VIDEO: 'Video', OPENSTAX: 'Textbook box (OpenStax section)', DRILL: 'Drill', FIG: 'Drawn figure' };
   function chip(data) {
-    const m = data.match(/^(SIM|VIDEO|OPENSTAX):([\s\S]*)$/);
+    const m = data.match(/^(SIM|VIDEO|OPENSTAX|DRILL|FIG):([\s\S]*)$/);
     const c = $('span', { class: 'ed-chip' + (m ? '' : ' note'), contenteditable: 'false' }); c._raw = data;
     if (!m) { c.append($('b', {}, 'Note (never shown to students)'), Object.assign($('span', { class: 'ed-note' }), { textContent: data.trim() })); return c; }
     c.dataset.kind = m[1]; c.append($('b', {}, KIND[m[1]]));
     const box = (v, ph, cls) => { const i = $('input', { placeholder: ph, class: cls || '' }); i.value = v; i._was = v; c.append(i); return i; };
     if (m[1] === 'VIDEO') { const [id, ...t] = m[2].split('|'); box(id === 'todo' ? '' : id, 'YouTube link (empty = “Video to come”)', 'id'); box(t.join('|'), 'Title shown above the video'); }
-    else box(m[2], m[1] === 'SIM' ? 'sim name and options' : 'section number, such as 3.4');
+    else box(m[2], { SIM: 'sim name and options', OPENSTAX: 'section number, such as 3.4', DRILL: 'drill name', FIG: 'figure name' }[m[1]]);
     c.append($('button', { type: 'button', class: 'ed-x', title: 'Remove this from the page' }, 'Remove'));
     return c;
   }
@@ -117,16 +120,18 @@
   // put a page source on the screen, ready to edit
   function load(src) {
     if (parts) parts.forEach((p) => p.nodeType === 1 && p.remove()); else main.querySelectorAll(':scope > section').forEach((s) => s.remove());
+    gtEsc = src.includes('&gt;');
     const tpl = document.createElement('template'); tpl.innerHTML = src; parts = [...tpl.content.childNodes]; qComment = null; lastRange = null;
-    const end = main.querySelector(':scope > p.nav');
+    const end = main.querySelector(':scope > ' + C.end);
     for (const p of parts) {
       if (p.nodeType === 8 && /^QUESTION:/.test(p.data)) { qComment = p; p._q = p.data.slice(9).trim(); }
       if (p.nodeType !== 1) continue;
       prepare(p); p.contentEditable = 'true'; p.spellcheck = true; main.insertBefore(p, end);
     }
     // the question at the top of the page
-    let bq = document.querySelector('p.bigq'); if (!bq) { bq = $('p', { class: 'bigq' }); const go = document.querySelector('.top .go'); go.parentNode.insertBefore(bq, go); }
-    bq.innerHTML = '<b>The question</b> '; qBox = $('span', { contenteditable: 'true', class: 'ed-q', 'data-ph': 'One fundamental question this homework helps answer' }); qBox.innerHTML = qComment ? qComment._q : ''; texify(qBox); bq.append(qBox);
+    qBox = null; if (!C.q) return;
+    let bq = document.querySelector('p.' + C.q.cls); if (!bq) { bq = $('p', { class: C.q.cls }); const go = document.querySelector(C.q.before); go.parentNode.insertBefore(bq, go); }
+    bq.innerHTML = '<b>The question</b> '; qBox = $('span', { contenteditable: 'true', class: 'ed-q', 'data-ph': 'One fundamental question this page helps answer' }); qBox.innerHTML = qComment ? qComment._q : ''; texify(qBox); bq.append(qBox);
   }
 
   async function enter() {
@@ -141,12 +146,13 @@
   const BUTTONS = [
     ['b', '<b>B</b>', 'Bold (⌘B)'], ['i', '<i>I</i>', 'Italic (⌘I)'], ['|'],
     ['p', 'Text', 'Plain paragraph'], ['h3', 'Heading', 'Small heading'], ['ul', '• List', 'Bulleted list'], ['ol', '1. List', 'Numbered list'], ['key', 'Key box', 'Turn a bulleted list into the tinted “know this” box, or back'], ['|'],
-    ['eq', '∑ Equation', 'Insert an equation (LaTeX)'], ['fig', 'Figure', 'Insert a picture from this computer'], ['vid', 'Video', 'Insert a video space'], ['link', 'Link', 'Make the selected words a link'],
+    ['eq', '∑ Equation', 'Insert an equation (LaTeX)'], ['sup', 'x²', 'Raised: powers and exponents'], ['sub', 'x₂', 'Lowered: subscripts'], ['fig', 'Figure', 'Insert a picture from this computer'], ['vid', 'Video', 'Insert a video space'], ['link', 'Link', 'Make the selected words a link'],
     ['deeper', 'Dig deeper', 'Insert a folded “Dig deeper” box'], ['calc', '∫ Calculus', 'Insert a folded Calculus box'],
   ];
   function buildBar() {
     bar = $('div', { class: 'ed-bar' });
-    for (const [id, label, title] of BUTTONS) bar.append(id === '|' ? $('i', { class: 'ed-sep' }) : $('button', { type: 'button', 'data-cmd': id, title }, label));
+    const skip = C.math ? ['sup', 'sub'] : ['eq', 'calc'];
+    for (const [id, label, title] of BUTTONS.filter((b) => !skip.includes(b[0]))) bar.append(id === '|' ? $('i', { class: 'ed-sep' }) : $('button', { type: 'button', 'data-cmd': id, title }, label));
     statusEl = $('span', { class: 'ed-status' });
     bar.append($('span', { class: 'ed-grow' }), statusEl, $('button', { type: 'button', 'data-cmd': 'undo', title: 'Undo the last change (⌘Z)' }, '↶ Undo'), $('button', { type: 'button', 'data-cmd': 'redo', title: 'Redo (⇧⌘Z)' }, '↷ Redo'), $('button', { type: 'button', 'data-cmd': 'history', title: 'Earlier versions of this page, with what changed in each' }, 'History'), $('button', { type: 'button', 'data-cmd': 'discard', title: 'Throw away everything since the last save' }, 'Discard'), $('button', { type: 'button', 'data-cmd': 'save', class: 'ed-save', title: 'Save (⌘S)' }, 'Save'));
     warnEl = $('div', { class: 'ed-warn' }); warnEl.hidden = true;
@@ -178,9 +184,10 @@
     if (id === 'history') return openHistory();
     closePop(); restore();
     if (id === 'b' || id === 'i') document.execCommand(id === 'b' ? 'bold' : 'italic');
+    else if (id === 'sup' || id === 'sub') document.execCommand(id === 'sup' ? 'superscript' : 'subscript');
     else if (id === 'p' || id === 'h3') document.execCommand('formatBlock', false, id);
     else if (id === 'ul' || id === 'ol') document.execCommand(id === 'ul' ? 'insertUnorderedList' : 'insertOrderedList');
-    else if (id === 'key') { const n = getSelection().anchorNode, ul = (n.nodeType === 1 ? n : n.parentElement).closest('ul'); if (ul) ul.classList.toggle('know'); else note('Put the cursor in a bulleted list first.'); }
+    else if (id === 'key') { const n = getSelection().anchorNode, ul = (n.nodeType === 1 ? n : n.parentElement).closest('ul'); if (ul) ul.classList.toggle(C.keyClass); else note('Put the cursor in a bulleted list first.'); }
     else if (id === 'eq') {
       const r = restore(), picked = r.toString(); const s = mkTex(` ${picked.trim() || 'x'} `, false);
       r.deleteContents(); r.insertNode(s); s.after(document.createTextNode(' ')); openTex(s, true);
@@ -193,7 +200,7 @@
       openPop(r.getBoundingClientRect(), `<label>Web address<input class="ed-url" placeholder="https://…" value="${old ? escAttr(old.getAttribute('href')) : ''}"></label><div class="ed-row"><button type="button" data-a="unlink">Remove link</button><span class="ed-grow"></span><button type="button" data-a="ok" class="ed-save">Done</button></div>`, (a) => {
         const u = pop.querySelector('.ed-url').value.trim(); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
         if (a === 'unlink' || !u) document.execCommand('unlink');
-        else { document.execCommand('createLink', false, /^(https?:|mailto:|#|\d\d\.html)/.test(u) ? u : 'https://' + u); sections().forEach((x) => x.querySelectorAll('a[href^="http"]:not([target])').forEach((l) => { l.target = '_blank'; l.rel = 'noopener'; })); }
+        else { document.execCommand('createLink', false, /^(https?:|mailto:|#|\.\.?\/|[\w-]+\.html)/.test(u) ? u : 'https://' + u); sections().forEach((x) => x.querySelectorAll('a[href^="http"]:not([target])').forEach((l) => { l.target = '_blank'; l.rel = 'noopener'; })); }
         setDirty();
       });
       pop.querySelector('.ed-url').focus(); return;
@@ -237,7 +244,7 @@
   const when = (t) => { const d = new Date(t * 1000), days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
     return (days === 0 ? 'Today' : days === 1 ? 'Yesterday' : d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })) + ', ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
   const plain = (s) => s.replace(/</g, '&lt;');
-  const what = (v) => v.what.replace(/^Homework \d+: /, '').replace(/^./, (c) => c.toUpperCase());
+  const what = (v) => (v.what.startsWith(C.label + ': ') ? v.what.slice(C.label.length + 2) : v.what).replace(/^./, (c) => c.toUpperCase());
   // split a page source into pieces that are compared whole: tags, equations, sims and videos, words, spaces
   const pieces = (s) => s.match(/<!--[\s\S]*?-->|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|<\/?[a-zA-Z][^>]*>|\s+|[^\s<\\]+|[<\\]/g) || [];
   function redline(before, after) {
@@ -276,7 +283,7 @@
     if (snapT) snap();
     const r = await api('history/' + NN), vs = r.versions || [];
     const rows = vs.map((v, i) => `<button type="button" class="ed-ver" data-a="v${i}"><b>${when(v.when)}${i === 0 ? ' · the saved page now' : ''}</b><span>${plain(v.who)}: ${plain(what(v))}${v.uploaded ? '' : ' · not uploaded to GitHub yet'}</span></button>`).join('');
-    openPop(bar.querySelector('[data-cmd=history]').getBoundingClientRect(), `<b>History of Homework ${+NN}</b><div class="ed-vers">${rows || '<p class="ed-hint">No versions yet.</p>'}</div><p class="ed-hint">Choose a version to see the page as it was then, with what that save changed marked in <ins>green</ins> and <del>red</del>. Nothing is replaced unless you choose Restore.</p>`, (a) => { if (/^v\d+$/.test(a)) view(vs, +a.slice(1)); });
+    openPop(bar.querySelector('[data-cmd=history]').getBoundingClientRect(), `<b>History of ${C.label}</b><div class="ed-vers">${rows || '<p class="ed-hint">No versions yet.</p>'}</div><p class="ed-hint">Choose a version to see the page as it was then, with what that save changed marked in <ins>green</ins> and <del>red</del>. Nothing is replaced unless you choose Restore.</p>`, (a) => { if (/^v\d+$/.test(a)) view(vs, +a.slice(1)); });
     pop.style.position = 'fixed'; pop.style.top = bar.offsetHeight + 6 + 'px'; pop.style.left = ''; pop.style.right = '12px';
   }
   // look at one version: the page as it was, read-only, with that save's changes marked
@@ -286,7 +293,7 @@
     if (!viewing && snapT) snap();
     const d = x.before ? redline(x.before, x.source) : { html: x.source, changes: 0 };
     viewing = { vs, i, source: x.source }; const y = scrollY;
-    load(d.html); parts.forEach((p) => { if (p.nodeType === 1) p.contentEditable = 'false'; }); qBox.contentEditable = 'false';
+    load(d.html); parts.forEach((p) => { if (p.nodeType === 1) p.contentEditable = 'false'; }); if (qBox) qBox.contentEditable = 'false';
     document.querySelectorAll('.ed-chip input, .ed-chip .ed-x').forEach((e) => { e.disabled = true; });
     if (!pbar) { pbar = $('div', { class: 'ed-bar ed-pbar' }); document.body.append(pbar); pbar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; if (c === 'older') view(viewing.vs, viewing.i + 1); else if (c === 'newer') view(viewing.vs, viewing.i - 1); else if (c === 'back') leave(); else if (c === 'restore') restore_(); }); }
     pbar.innerHTML = `<span class="ed-vlabel"><span><b>${when(v.when)}</b> · ${plain(v.who)}: ${plain(what(v))}</span><small>${!x.before ? 'This is the first version of the page.' : d.changes ? `${d.changes} change${d.changes > 1 ? 's' : ''} in this save: <ins>added</ins> <del>removed</del>` : 'Only spacing changed in this save.'}</small></span><span class="ed-grow"></span>`
@@ -303,13 +310,13 @@
   }
   // what a save changed, in words, for the history: the headings of the parts that differ
   function summary(before, after) {
-    if (restored && restored.src === after) return `Homework ${+NN}: restored the version from ${restored.label}`;
+    if (restored && restored.src === after) return `${C.label}: restored the version from ${restored.label}`;
     const cut = (s) => { const o = {}; s.replace(/<section id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>[\s\S]*?<\/section>/g, (all, id, h) => { o[id] = [h.replace(/<[^>]+>|\\[()]/g, '').trim(), all]; }); return o; };
     const A = cut(before), B = cut(after), names = [];
     if ((before.match(/<!--QUESTION:[\s\S]*?-->/) || [''])[0] !== (after.match(/<!--QUESTION:[\s\S]*?-->/) || [''])[0]) names.push('the question at the top');
     for (const id in B) if (!A[id] || A[id][1] !== B[id][1]) names.push(`“${B[id][0]}”`);
     const pics = (after.match(/<figure class="fig/g) || []).length - (before.match(/<figure class="fig/g) || []).length;
-    return `Homework ${+NN}: edited ${names.length ? names.slice(0, -1).join(', ') + (names.length > 1 ? ' and ' : '') + names[names.length - 1] : 'the page'}${pics > 0 ? ` (added ${pics > 1 ? pics + ' pictures' : 'a picture'})` : ''}`;
+    return `${C.label}: edited ${names.length ? names.slice(0, -1).join(', ') + (names.length > 1 ? ' and ' : '') + names[names.length - 1] : 'the page'}${pics > 0 ? ` (added ${pics > 1 ? pics + ' pictures' : 'a picture'})` : ''}`;
   }
 
   function openFig(fig) {
@@ -369,12 +376,12 @@
   function note(text) { if (bar) show(text); else toast(text); }
   async function save() {
     if (pop) { const f = pop._act; f('ok'); closePop(); }
-    sections().forEach(texify); texify(qBox); snap();
+    sections().forEach(texify); if (qBox) texify(qBox); snap();
     const src = stack[at]; show('Saving…');
     let r; try { r = await api('save/' + NN, { source: src, summary: summary(saved, src) }); } catch (e) { r = { error: 'Not saved: the editing program on this Mac is not running.' }; }
     if (r.error) { show(r.error); return; }
     saved = src; snap(); show((r.changed ? 'Saved ' : 'Nothing to save ') + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
-    if (!r.uploaded) toast('Saved on this Mac, but it could not be uploaded to GitHub (no internet?). It will go up with your next save.');
+    if (r.note) toast(r.note); else if (!r.uploaded) toast('Saved on this Mac, but it could not be uploaded to GitHub (no internet?). It will go up with your next save.');
     warnEl.hidden = !r.warnings.length;
     warnEl.innerHTML = r.warnings.length ? '<b>Saved, but the house style check noticed:</b><ul>' + r.warnings.map((w) => `<li>${w.replace(/^homework \d+: /, '').replace(/</g, '&lt;')}</li>`).join('') + '</ul>' : '';
   }
@@ -389,5 +396,5 @@
     location.reload();
   });
   // for checking: does every page come back exactly as it was when nothing is edited?
-  window.__hwEdit = { source: () => source(), roundtrip: async (nn) => { const r = await api('source/' + nn); if (r.error) return 'none'; const t = document.createElement('template'); t.innerHTML = r.source; const ps = [...t.content.childNodes]; ps.forEach((p) => { if (p.nodeType === 1) prepare(p); }); const out = ps.map(ser).join(''); if (out === r.source) return 'same'; let i = 0; while (out[i] === r.source[i]) i++; return `differs at ${i}: was «${r.source.slice(i - 30, i + 40)}» now «${out.slice(i - 30, i + 40)}»`; } };
+  window.__hwEdit = { source: () => source(), roundtrip: async (nn) => { const r = await api('source/' + nn); if (r.error) return 'none'; gtEsc = r.source.includes('&gt;'); const t = document.createElement('template'); t.innerHTML = r.source; const ps = [...t.content.childNodes]; ps.forEach((p) => { if (p.nodeType === 1) prepare(p); }); const out = ps.map(ser).join(''); if (out === r.source) return 'same'; let i = 0; while (out[i] === r.source[i]) i++; return `differs at ${i}: was «${r.source.slice(i - 30, i + 40)}» now «${out.slice(i - 30, i + 40)}»`; } };
 })();

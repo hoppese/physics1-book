@@ -15,7 +15,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE, PAGES, IMG = os.path.join(ROOT, 'site'), os.path.join(ROOT, 'pages'), os.path.join(ROOT, 'pages', 'img')
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8134
-INJECT = b'<link rel="stylesheet" href="/_edit/editor.css"><script defer src="/_edit/editor.js"></script></body>'
+INJECT = '<script>window.__EDIT = %s;</script><link rel="stylesheet" href="/_edit/editor.css"><script defer src="/_edit/editor.js"></script></body>'
+
+def config(nn):
+    return {'key': nn, 'label': f'Homework {int(nn)}', 'end': 'p.nav', 'q': {'cls': 'bigq', 'before': '.top .go'}, 'keyClass': 'know', 'math': True}
 MARK = 'Saved from the page editor.'          # in the body of every commit the editor makes: History shows those as "You"
 last_pull = 0
 
@@ -104,7 +107,9 @@ class H(SimpleHTTPRequestHandler):
         if p == '/': p = '/index.html'
         f = os.path.join(SITE, p.lstrip('/'))
         if p.endswith('.html') and os.path.isfile(f) and os.path.realpath(f).startswith(os.path.realpath(SITE)):
-            return self.send(open(f, 'rb').read().replace(b'</body>', INJECT), 'text/html')
+            m = re.match(r'^/(\d\d)\.html$', p)
+            page = open(f, encoding='utf8').read()
+            return self.send(page.replace('</body>', INJECT % json.dumps(config(m.group(1)))) if m else page, 'text/html')
         return super().do_GET()
 
     def do_POST(self):
