@@ -1,0 +1,72 @@
+<!-- Homework 6: after class 6 (Motion in two dimensions), before class 7 (Projectile motion).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw06.py. The activity is Motion Lab's Launch a ball, Off the cliff. -->
+<!--QUESTION:Gravity only pulls down. So why is a thrown ball’s path a curve?-->
+<section id="back">
+  <h2>Look back: velocity and acceleration in 2D</h2>
+  <ul class="know">
+    <li>Average velocity is \( \vec v_\text{avg} = \dfrac{\Delta\vec r}{\Delta t} \), and average acceleration is \( \vec a_\text{avg} = \dfrac{\Delta\vec v}{\Delta t} \). Work them out one component at a time.</li>
+    <li>\( \Delta\vec v = \vec v_\text{final} - \vec v_\text{initial} \) is a vector subtraction. Flip the signs of the first velocity’s components and add.</li>
+    <li>A turn at constant speed still has \( \Delta\vec v \neq 0 \), so it has an acceleration.</li>
+    <li>With a constant acceleration, each component follows its own 1D equations:
+      \[ v_x = v_{0x} + a_x t \qquad x = x_0 + v_{0x} t + \tfrac12 a_x t^2 \]
+      and the same with y.</li>
+  </ul>
+  <p><b>Example:</b> A cyclist going east at 6.0 m/s turns and is going north at 6.0 m/s 3.0 s later.</p>
+  <p>\[ \Delta\vec v = (0, 6.0) - (6.0, 0) = (-6.0, 6.0)\ \text{m/s} \qquad a_\text{avg} = \dfrac{\sqrt{(6.0)^2 + (6.0)^2}\ \text{m/s}}{3.0\ \text{s}} = 2.8\ \text{m/s}^2 \]</p>
+  <p>Its speed never changed, yet it accelerated toward the northwest.</p>
+  <!--VIDEO:todo|Velocity and acceleration vectors in two dimensions (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): cut the string</h3>
+  <!--SIM:circular-motion?s=puck-->
+  <ol class="steps">
+    <li>A puck goes round on a string on a frictionless table at a steady speed. Watch its velocity arrow: what changes, and what does not?</li>
+    <li>Find the acceleration arrow. Which way does it point, compared with the velocity?</li>
+    <li><b>Predict first:</b> if you cut the string, which way will the puck go? Sketch it, then press <i>Cut the string</i>. (Question 4.)</li>
+  </ol>
+  <!--OPENSTAX:4.2-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: an acceleration at constant speed, its direction, a 2D motion with constant acceleration, and the puck above.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: projectile motion</h2>
+  <p>A projectile is anything thrown, kicked or launched that then moves under gravity alone. Monday uses Friday’s big idea: split the motion into x and y and solve each one on its own.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Take x horizontal and y up. Gravity only pulls down, so
+      \[ a_x = 0 \qquad a_y = -g = -9.8\ \text{m/s}^2 \]</li>
+    <li><b>Sideways:</b> \(v_x\) never changes, so \( x = x_0 + v_{0x} t \).</li>
+    <li><b>Up and down:</b> it is exactly a free-fall toss with launch velocity \(v_{0y}\). Use the free-fall equations from class 4.</li>
+    <li>For a launch at speed \(v_0\) and angle θ above the horizontal:
+      \[ v_{0x} = v_0\cos\theta \qquad v_{0y} = v_0\sin\theta \]</li>
+    <li><b>Time links the two.</b> Usually the vertical motion tells you how long it flies; the horizontal motion then tells you how far.</li>
+    <li>At the top, \(v_y = 0\) but \(v_x\) is not, and the acceleration is still \(g\) downward.</li>
+  </ul>
+  <p><b>Example:</b> A stone is thrown horizontally at 6.0 m/s off a 20 m cliff. Thrown horizontally means \(v_{0y} = 0\), so it falls like a dropped stone:</p>
+  <p>\[ 20\ \text{m} = \tfrac12 (9.8\ \text{m/s}^2)\,t^2 \quad\Rightarrow\quad t = 2.02\ \text{s} \qquad x = (6.0\ \text{m/s})(2.02\ \text{s}) = 12.1\ \text{m} \]</p>
+  <details class="calc"><summary>Calculus: why the path is a parabola</summary><div>
+    <p>From \( x = v_{0x} t \), \( t = \dfrac{x}{v_{0x}} \). Put that into the y equation:</p>
+    <p>\[ y = y_0 + \dfrac{v_{0y}}{v_{0x}}\,x - \dfrac{g}{2 v_{0x}^2}\,x^2 \]</p>
+    <p>That is a downward parabola in x. Its slope \( \dfrac{dy}{dx} \) is zero at the top, where \(v_y = 0\).</p>
+  </div></details>
+  <!--VIDEO:todo|Projectile motion: split it into x and y (Seth, 3 minutes or less)-->
+  <h3>2. Off the cliff</h3>
+  <!--SIM:motion-lab?activity=launch&game=cliff-->
+  <ol class="steps">
+    <li>The ball leaves the top of the cliff moving horizontally. You are given the cliff height \(H\) and the distance \(D\) to the bucket.</li>
+    <li><b>Predict first:</b> find the fall time from \(H\), then the speed that covers \(D\) in that time. Type it and press ▶ Launch.</li>
+    <li>Only your first launch at each target scores, and it must land within 20 cm. Then turn on <i>x, y graphs</i>: which one is a straight line?</li>
+    <li>Press ↻ New target and go again. Then switch to the Moon: do you need more speed or less for the same bucket?</li>
+  </ol>
+  <!--OPENSTAX:4.3-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the idea above: a ball rolled off a table, the top of the flight, and a launch at an angle.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \vec a_\text{avg} = \dfrac{\Delta\vec v}{\Delta t} \): a change of direction counts.</li>
+    <li>Each component has its own equations: \( v_x = v_{0x} + a_x t \), \( x = x_0 + v_{0x} t + \tfrac12 a_x t^2 \), and the same with y.</li>
+    <li>Projectile: \( a_x = 0 \), \( a_y = -g \).</li>
+    <li>\( v_{0x} = v_0\cos\theta \), \( v_{0y} = v_0\sin\theta \) for θ above the horizontal.</li>
+  </ul>
+</section>

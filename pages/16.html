@@ -1,0 +1,77 @@
+<!--QUESTION:If every push comes with an equal push back, how does anything ever get going?-->
+<!-- Homework 16: after class 16 (Newton's 3rd law & interacting objects), before class 17 (Ropes, pulleys & connected systems).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw16.py. The "push the light block" bench is a Forces Lab share link (lab=…): the "Two blocks pushed"
+     preset with the 9 N push moved onto the 1.5 kg block, pointing left; checked against the engine (a = 2.0 m/s², contact 6.0 N). -->
+<section id="back">
+  <h2>Look back: Newton’s 3rd law</h2>
+  <ul class="know">
+    <li>Forces come in pairs. If A pushes on B, B pushes back on A, just as hard, the other way:
+      \[ \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \]</li>
+    <li>The two forces of a pair act on <b>different objects</b>. That is why they never cancel: each one goes on a different free-body diagram.</li>
+    <li>Things get going because of the forces <b>on</b> them. When you walk, the floor’s friction on your foot points forward. Its partner, your foot on the floor, acts on the floor, not on you.</li>
+    <li>Equal forces, unequal accelerations: \( a = \dfrac{F}{m} \), so the lighter object gets the bigger acceleration.</li>
+    <li>Objects pushed together share one acceleration. Treat them as one system to find it, then draw one block alone to find the force between them.</li>
+  </ul>
+  <p><b>Example:</b> You (60 kg) and a friend (90 kg) stand on ice and push each other apart with 120 N.</p>
+  <p>\[ a_\text{you} = \dfrac{120\ \text{N}}{60\ \text{kg}} = 2.0\ \text{m/s}^2 \qquad a_\text{friend} = \dfrac{120\ \text{N}}{90\ \text{kg}} = 1.3\ \text{m/s}^2 \]</p>
+  <p>Same force on each of you, opposite directions. You get the bigger acceleration.</p>
+  <!--VIDEO:todo|Newton’s 3rd law examples (Seth, recorded: upload to YouTube)-->
+  <h3>Try it (not graded): push the light block</h3>
+  <!-- GAME WANTED: two skaters push off each other: choose the masses, predict each one's acceleration and speed after the push, then run (equal and opposite forces, unequal accelerations) -->
+  <!--SIM:forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCwxMSwwLDBdLFsiYmxvY2siLDIsLTEsMC4yLDMsMC41LDAuNCwwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLC0wLjUsMC4yLDEuNSwwLjUsMC40LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwzLDksMTgwLDBdXX0&hide=1-->
+  <ol class="steps">
+    <li>This is Homework 15’s bench, turned round. The 9 N push now acts on the <b>light</b> block (1.5 kg), which pushes the 3 kg block ahead of it.</li>
+    <li>Before you look: is the force between the blocks still 3 N? Draw each block’s free-body diagram and predict it.</li>
+    <li>Press <b>Show forces</b> and click each block. Find the 3rd-law pair at the contact.</li>
+    <li>Why is the contact force bigger now? Ask what it has to accelerate.</li>
+  </ol>
+  <details class="deeper"><summary>Dig deeper: why the pair inside a system drops out</summary><div>
+    <p>Add the 2nd law for two touching blocks. The contact forces are a 3rd-law pair, so they cancel in the sum:</p>
+    <p>\[ \left(F - F_{2\text{ on }1}\right) + F_{1\text{ on }2} = (m_1 + m_2)\,a \quad\Rightarrow\quad F = (m_1 + m_2)\,a \]</p>
+    <p>Only forces from <b>outside</b> the system can change its motion. You cannot lift yourself by your own bootstraps.</p>
+  </div></details>
+  <!--OPENSTAX:5.5-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: the partner of your weight, two skaters, a horse and cart, and the bench above.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: ropes and pulleys</h2>
+  <p>Wednesday is about objects tied together by ropes, often over a pulley. The rope passes the force along.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>A rope can only <b>pull</b>, along its own length, away from the object. That pull is the tension \(T\).</li>
+    <li>For a light rope (no mass), the tension is the <b>same all along it</b>. An ideal pulley only turns the rope: the tension is the same on both sides.</li>
+    <li>Objects joined by a taut rope move together: the same speed, and the same size of acceleration \(a\).</li>
+    <li>The recipe: draw a free-body diagram for <b>each</b> object. Take + for each one as the way the whole system moves (follow the rope). Write \( \sum F = ma \) for each, then add the equations so that \(T\) cancels.</li>
+    <li>Two masses hanging over a pulley (an <b>Atwood machine</b>), with \( m_2 > m_1 \):
+      \[ a = \dfrac{(m_2 - m_1)\,g}{m_1 + m_2} \]</li>
+  </ul>
+  <p><b>Example:</b> A 4.0 kg cart on a frictionless table is tied over a pulley to a 1.5 kg block hanging off the edge.</p>
+  <p>\[ \text{cart: } T = m_1 a \qquad \text{hanging block: } m_2 g - T = m_2 a \]</p>
+  <p>Add them, and \(T\) drops out:</p>
+  <p>\[ a = \dfrac{m_2 g}{m_1 + m_2} = \dfrac{(1.5\ \text{kg})(9.8\ \text{m/s}^2)}{5.5\ \text{kg}} = 2.7\ \text{m/s}^2 \qquad T = (4.0\ \text{kg})(2.7\ \text{m/s}^2) = 11\ \text{N} \]</p>
+  <p>The tension is less than the hanging block’s weight (14.7 N). If it were equal, that block could not speed up.</p>
+  <!--VIDEO:todo|Intro to pulleys (Seth, recorded: upload to YouTube)-->
+  <h3>2. Guess the tension</h3>
+  <!--SIM:forces-lab?preset=atwood&hide=1-->
+  <ol class="steps">
+    <li>A 2 kg block and a 3 kg block hang over a pulley. The forces are hidden.</li>
+    <li><b>Predict first:</b> is the tension 19.6 N (the light block’s weight), 29.4 N (the heavy one’s), or something in between? Draw both free-body diagrams before you decide.</li>
+    <li>Press <b>Show forces</b> and click each block. Then press ▶ Run.</li>
+    <li>Click the 2 kg block and make its mass 3 kg. Predict the acceleration and the tension, then check.</li>
+  </ol>
+  <!--OPENSTAX:6.1-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on ropes and pulleys: the tension in an Atwood machine, and a cart pulled by a hanging block.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \): same size, opposite direction, on different objects.</li>
+    <li>A 3rd-law pair never appears on the same free-body diagram.</li>
+    <li>Only forces <b>on</b> an object change its motion.</li>
+    <li>A light rope has one tension all along it, and it can only pull.</li>
+    <li>Objects tied by a taut rope share one size of acceleration.</li>
+  </ul>
+</section>

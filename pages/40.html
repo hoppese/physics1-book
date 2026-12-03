@@ -1,0 +1,78 @@
+<!--QUESTION:Where does energy go when it seems to disappear?-->
+<!-- Homework 40: after class 40 (Fluid dynamics: continuity & Bernoulli), before class 41 (Thermal physics: temperature, heat & the laws of thermodynamics), a Friday: Paddy Friday teaser.
+     The last homework. Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Class 41 reads OpenStax University Physics Volume 2, which is not in tools/openstax_toc.json, so "Get ready" has no OPENSTAX tag.
+     Graded questions: moodle/src/hw40.py. No fluids sim: the look-back is a predict-and-measure kitchen experiment, with a game asked for.
+     Kinetic Theory sim options checked in its bundle: T (100-1200 K), M (2-120 g/mol), hide=1. -->
+<section id="back">
+  <h2>Look back: fluids in motion</h2>
+  <ul class="know">
+    <li>Continuity: \( A_1 v_1 = A_2 v_2 \). Narrower means faster.</li>
+    <li>Bernoulli, energy per cubic metre of fluid:
+      \[ p_1 + \tfrac12 \rho v_1^2 + \rho g y_1 = p_2 + \tfrac12 \rho v_2^2 + \rho g y_2 \]</li>
+    <li>At one height, faster flow means lower pressure. Wind over a roof, air between two sheets of paper, blood in a narrowed artery.</li>
+    <li>In a pipe of one size the speed cannot change, so climbing \(y\) costs pressure: \( \rho g\,\Delta y \).</li>
+    <li>A hole a depth \(h\) below the surface of an open tank: both places are at air pressure, and the surface barely moves, so
+      \[ v = \sqrt{2gh} \]
+      the same speed as something dropped from height \(h\).</li>
+  </ul>
+  <!--VIDEO:todo|Bernoulli in three places: a hose, a roof, a leaky tank (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): predict where the jet lands</h3>
+  <!-- GAME WANTED: a leaky tank: set the water depth and the hole height, predict where the jet lands on the floor (place a cup), then open the hole; first try scores -->
+  <p>Use the leaky bottle from Homework 38, with one hole, standing on a table edge or a box. Calculate before you pour.</p>
+  <ol class="steps">
+    <li>Fill the bottle so the water surface is 10 cm above the hole, and keep it topped up. Predict the jet’s speed with \( v = \sqrt{2gh} \).</li>
+    <li>The hole is 20 cm above the counter. The jet leaves sideways, so it is a projectile. Predict how far out it lands.</li>
+    <li>Put a cup where you predict, then uncover the hole. How close were you? Friction in the small hole makes real jets a little slower.</li>
+    <li>Predict what happens to the landing spot as the water level drops.</li>
+  </ol>
+  <!--OPENSTAX:14.6-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: blood in your capillaries, a leaking tank, water pumped upstairs, and a roof in a storm.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: temperature and heat</h2>
+  <p>A braking car stops, and its kinetic energy seems to vanish. Friday follows it into the jiggling of molecules: too many to track one at a time, but we can track their average.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Temperature</b> measures the average kinetic energy of the random motion of molecules:
+      \[ \overline{K} = \tfrac32 k_B T \qquad k_B = 1.38\times10^{-23}\ \text{J/K} \]
+      with \(T\) in kelvin: \( T = T_C + 273 \).</li>
+    <li>That gives a typical molecule’s speed, the root-mean-square speed, with \(M\) the molar mass in kg/mol:
+      \[ v_\text{rms} = \sqrt{\dfrac{3RT}{M}} \qquad R = 8.31\ \text{J/(mol·K)} \]</li>
+    <li><b>Thermal energy</b> \(E_\text{th}\) is the total energy of all that random motion. Friction, drag and crashes turn ordered motion into it.</li>
+    <li><b>Heat</b> \(Q\) is energy that flows because of a temperature difference, from hot to cold. Warming a mass \(m\) by \(\Delta T\) takes
+      \[ Q = mc\,\Delta T \]
+      where the specific heat \(c\) is 4186 J/(kg·K) for water and 450 J/(kg·K) for iron.</li>
+    <li><b>First law of thermodynamics:</b> \( \Delta E_\text{th} = Q + W \), with \(W\) the work done <b>on</b> the system. Energy is always conserved, once thermal energy is counted.</li>
+    <li><b>Second law</b> (in one line): heat flows on its own only from hot to cold, and ordered energy that spreads into random motion never all comes back.</li>
+  </ul>
+  <p><b>Example:</b> A 1200 kg car brakes from 25 m/s to a stop. Its kinetic energy,</p>
+  <p>\[ K = \tfrac12 (1200\ \text{kg})(25\ \text{m/s})^2 = 3.75\times10^{5}\ \text{J}, \]</p>
+  <p>goes into its four iron brake discs, 24 kg in all. If they keep it all:</p>
+  <p>\[ \Delta T = \dfrac{Q}{mc} = \dfrac{3.75\times10^{5}\ \text{J}}{(24\ \text{kg})(450\ \text{J/(kg·K)})} = 35\ \text{K} \]</p>
+  <!--VIDEO:todo|Temperature is jiggling: heat, thermal energy and the first law (Seth, 3 minutes or less)-->
+  <h3>2. How fast are the air molecules?</h3>
+  <!--SIM:kinetic-theory-speeds?T=300&M=28&hide=1-->
+  <ol class="steps">
+    <li>Nitrogen (\(M = 28\) g/mol \( = 0.028 \) kg/mol), most of the air, at room temperature, 300 K. Predict \(v_\text{rms}\), then tap the hidden value to check.</li>
+    <li>Predict: you raise the temperature four times, to 1200 K. Does \(v_\text{rms}\) go up four times? Set it and check.</li>
+    <li>Back at 300 K, switch to helium, \(M = 4\) g/mol. Predict how much faster it is. Why do lighter molecules move faster at the same temperature?</li>
+    <li>Press <b>Curve</b> to see the spread of speeds: no single molecule has “the” speed. Temperature is about the average.</li>
+  </ol>
+  <h3>Paddy Friday</h3>
+  <p>By the end of the day, the barrel has fallen 42 m, and Paddy has been hauled up and has fallen back down. Energy is conserved, so where did every joule of all that gravitational energy go?</p>
+  <p>If the 160 kg of bricks had soaked up their share as heat, about how much warmer would they have got? (Brick: \( c \approx 840\ \text{J/(kg·K)} \).)</p>
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on heat and temperature: warming a mug of water, what temperature measures, and the speed of oxygen molecules in your lungs.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Continuity: \( A_1 v_1 = A_2 v_2 \). Bernoulli: \( p + \tfrac12 \rho v^2 + \rho g y \) is constant along a flow.</li>
+    <li>Leaking tank: \( v = \sqrt{2gh} \).</li>
+    <li>\( T = T_C + 273 \); temperature measures the average molecular kinetic energy, \( \overline{K} = \tfrac32 k_B T \).</li>
+    <li>\( Q = mc\,\Delta T \); water: \( c = 4186\ \text{J/(kg·K)} \).</li>
+    <li>First law: \( \Delta E_\text{th} = Q + W \). Heat flows on its own from hot to cold.</li>
+  </ul>
+</section>

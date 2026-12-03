@@ -1,0 +1,74 @@
+<!--QUESTION:Why can a roller coaster never climb higher than where it started, and when can you ignore the shape of the track?-->
+<!-- Homework 23: after class 23 (Potential energy & conservative forces), before class 24 (Conservation of energy & energy diagrams, a Paddy Friday).
+     Unit question (energy and momentum): what stays the same when everything else changes? Which idea do you use when?
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw23.py. Energy Track "hill" and "twoHills" presets checked against the source (zero=, graph=x, hide=1). -->
+<section id="back">
+  <h2>Look back: potential energy</h2>
+  <ul class="know">
+    <li>Gravitational potential energy, with \(y\) measured up:
+      \[ U_g = m g y \qquad \Delta U_g = m g\,\Delta y \]</li>
+    <li>Gravity’s work is \( W_g = -\Delta U_g \): it depends only on the start and end heights, never on the path.</li>
+    <li>You choose where \( y = 0 \) is. The values of \(U_g\) change with that choice; the changes do not.</li>
+    <li><b>Conservative</b> forces (gravity, springs) store energy you can get back. <b>Friction</b> does not: it turns mechanical energy into thermal energy,
+      \[ \Delta E_\text{th} = f_k d \]
+      and the longer the path, the more is lost.</li>
+  </ul>
+  <!--VIDEO:todo|Potential energy: picking the zero, and why friction is different (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): move the zero</h3>
+  <!--SIM:energy-track?track=hill-->
+  <ol class="steps">
+    <li>A 40 kg coaster car starts from rest 12.6 m up. The lowest dip is about 4.7 m up. Predict \(U_g\) at the start, with zero at the ground.</li>
+    <li>Press ▶ Run and step with ▶ under the track to the fastest point. Note \(U_g\), \(K\) and \(v\).</li>
+    <li>Type 4.7 in the <b>Zero of \(U_g\)</b> box. Predict the new \(U_g\) at the start, and whether \(v\) at the dip changes. Run again to check.</li>
+    <li>Put the zero back at 0 and switch <b>Friction</b> on. Where does the lost mechanical energy show up?</li>
+  </ol>
+  <!--OPENSTAX:8.1-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a hike uphill, the choice of zero, friction’s thermal energy, and which forces are conservative.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: conservation of energy</h2>
+  <p>Friday asks what stays the same while a coaster swoops, slows and speeds up. The answer is the total energy.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>The <b>mechanical energy</b> is \( E = K + U \). When only conservative forces do work, it stays the same:
+      \[ K_i + U_i = K_f + U_f \]</li>
+    <li>With friction, the total is still kept: the lost mechanical energy becomes thermal energy,
+      \[ K_i + U_i = K_f + U_f + \Delta E_\text{th} \]</li>
+    <li>From rest, a drop \(h\) with no friction gives \( v = \sqrt{2 g h} \). The mass cancels, and so does the shape of the slope.</li>
+    <li>An <b>energy diagram</b> plots \(U\) against position, with a flat line at the total \(E\). The gap between them is \(K\). Where the line meets the \(U\) curve, \( K = 0 \): a <b>turning point</b>.</li>
+    <li>Nothing can go where \( U > E \): it would need negative kinetic energy. So a coaster never climbs above its start (without friction it reaches exactly that height).</li>
+    <li><b>Which idea?</b> Energy, when you want <b>speeds at two places</b> and the path or the time does not matter. Force, when you need the acceleration at an instant.</li>
+  </ul>
+  <p><b>Example:</b> A child slides from rest down a frictionless playground slide 2.2 m tall.</p>
+  <p>\[ m g h = \tfrac12 m v^2 \quad\Rightarrow\quad v = \sqrt{2 g h} = \sqrt{2\,(9.8\ \text{m/s}^2)(2.2\ \text{m})} = 6.6\ \text{m/s} \]</p>
+  <p>A straight slide or a twisty one gives the same speed at the bottom. A real slide gives less, because of friction.</p>
+  <!--VIDEO:todo|Conservation of energy and energy diagrams: reading turning points (Seth, 3 minutes or less)-->
+  <h3>2. Will it make it over?</h3>
+  <!--SIM:energy-track?track=twoHills&graph=x&hide=1-->
+  <ol class="steps">
+    <li>The car starts from rest 9.3 m up, with no friction. The second hill is taller than the start. The energies are hidden.</li>
+    <li>Predict: does it get over the second hill? If not, at what height does it turn back?</li>
+    <li>Press ▶ Run and watch where it turns back. Then press <b>Show energies</b>.</li>
+    <li>Read the <b>Energy vs position</b> graph: the green band is \(U_g\) along the track, the dashed line is \(E\). Where do they meet?</li>
+    <li>Give it a <b>Start speed</b> and predict the least one that gets it over. Try it.</li>
+  </ol>
+  <h3>Paddy Friday</h3>
+  <p>Paddy (75 kg) rides up as the full barrel (180 kg) comes down, both from rest; they pass 21 m up. Using only energy (the barrel loses \(U_g\), Paddy gains it, and both share the kinetic energy), how fast are they going as they pass?</p>
+  <p>Does your answer match the one from forces and kinematics? Which way was quicker?</p>
+  <!--OPENSTAX:8.3-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on conservation of energy: a slide, choosing the right idea, and a coaster that meets a taller hill.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( U_g = m g y \); only changes in \(U_g\) matter.</li>
+    <li>No friction: \( K_i + U_i = K_f + U_f \).</li>
+    <li>With friction: \( K_i + U_i = K_f + U_f + \Delta E_\text{th} \), and \( \Delta E_\text{th} = f_k d \).</li>
+    <li>From rest, a frictionless drop \(h\): \( v = \sqrt{2 g h} \).</li>
+    <li>Turning points are where \( U = E \).</li>
+    <li>Energy: speeds at two places, path and time do not matter.</li>
+  </ul>
+</section>

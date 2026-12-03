@@ -1,0 +1,71 @@
+<!--QUESTION:What happens when there are too many particles to follow one at a time? How can a whole swimming pool of jostling molecules push on you with one simple rule?-->
+<!-- Homework 38: after class 38 (Test 4: Rotation & Gravity), before class 39 (Fluid statics: pressure, depth & buoyancy).
+     After a test: a short "Look back" (nothing about the test itself), and "Get ready" carries the page.
+     Graded questions: moodle/src/hw38.py (1-2 light review, 3-7 get ready).
+     There is no fluids sim: "Get ready" uses a predict-first kitchen experiment and asks for a game. Momentum Lab preset pluto checked in tools/momentum-lab. -->
+<section id="back">
+  <h2>Look back: gravity comes with you</h2>
+  <p>The test is done, but gravity is not. This week it pulls on every drop of water and every bit of air, and that weight is where pressure comes from.</p>
+  <ul class="know">
+    <li>Gravity pulls on every mass: \( F = \dfrac{G\,m_1 m_2}{r^2} \), which near the ground is just \(mg\).</li>
+    <li>Two bodies in orbit both go round their shared centre of mass, with equal and opposite pulls.</li>
+    <li>Newton’s laws still hold for every drop of a fluid. A drop at rest has zero net force on it.</li>
+  </ul>
+  <!--VIDEO:todo|From planets to puddles: gravity makes pressure (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): Pluto wobbles</h3>
+  <!--SIM:momentum-lab?mode=space&preset=pluto-->
+  <ol class="steps">
+    <li>Pluto (\(1.30\times10^{22}\) kg) and its moon Charon (\(1.59\times10^{21}\) kg) are \(1.96\times10^{4}\) km apart, centre to centre.</li>
+    <li>Predict where their centre of mass is: how far from Pluto’s centre? Pluto’s radius is 1190 km. Is the point inside Pluto?</li>
+    <li>Press ▶ Run and watch Pluto itself. What does it circle?</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–2</b> are light review: Pluto and Charon’s centre of mass, and which idea explains a spinning skater.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: pressure, depth and buoyancy</h2>
+  <p>A glass of water holds about \(10^{25}\) molecules, each bouncing about. Nobody can follow them one at a time, so for a fluid we track two averages instead: density and pressure.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Density</b> is mass per volume:
+      \[ \rho = \dfrac{m}{V} \]
+      in kg/m³. Water is 1000 kg/m³; air is about 1.2 kg/m³.</li>
+    <li><b>Pressure</b> is force per area:
+      \[ p = \dfrac{F}{A} \]
+      in pascals, 1 Pa = 1 N/m². It is the steady push of countless molecules hitting a surface, so it pushes straight out on every surface, in every direction.</li>
+    <li>The air above us presses with \( p_\text{atm} = 1.01\times10^{5}\ \text{Pa} \). We do not feel it because it pushes equally from every side.</li>
+    <li>Go down into a fluid and the weight of the fluid above adds pressure:
+      \[ p = p_0 + \rho g h \]
+      with \(h\) the depth below the surface, where the pressure is \(p_0\). Only the depth matters, not the shape of the container.</li>
+    <li><b>Pascal’s principle:</b> squeeze a closed fluid anywhere and the extra pressure reaches every part of it. A hydraulic lift uses this: \( \dfrac{F_1}{A_1} = \dfrac{F_2}{A_2} \), so a small force on a small piston lifts a car on a big one.</li>
+    <li><b>Buoyancy:</b> the fluid pushes harder on the bottom of an object than on its top, because the bottom is deeper. The net upward push, the <b>buoyant force</b>, equals the weight of the fluid the object pushes aside:
+      \[ F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \]</li>
+  </ul>
+  <p><b>Example:</b> Why do your ears hurt at the bottom of a pool? At 3.0 m down, the water adds</p>
+  <p>\[ \rho g h = (1000\ \text{kg/m}^3)(9.8\ \text{m/s}^2)(3.0\ \text{m}) = 2.94\times10^{4}\ \text{Pa} \]</p>
+  <p>That is 29 % more than the air pressure inside your ear. On a 0.50 cm² eardrum, the unbalanced push is \( (2.94\times10^{4}\ \text{Pa})(0.50\times10^{-4}\ \text{m}^2) = 1.5\ \text{N} \): like a 150 g weight pressing on it.</p>
+  <!--VIDEO:todo|Pressure and depth: why only h matters (Seth, 3 minutes or less)-->
+  <h3>2. Predict first: the leaky bottle</h3>
+  <!-- GAME WANTED: a pressure tank: containers of different shapes (wide, narrow, slanted) filled to the same depth, with a draggable pressure gauge and holes that spurt; predict the gauge reading or which jet is fastest before revealing -->
+  <p>You need an empty plastic bottle, a pin, and a sink. Make every prediction on paper before you try it.</p>
+  <ol class="steps">
+    <li>Poke three small holes in a line down the side of the bottle, about 5 cm apart. Cover them with your fingers and fill the bottle.</li>
+    <li>Predict: when you uncover them, which jet comes out fastest, and why? Then try it over the sink.</li>
+    <li>Predict: does a hole on the far side of the bottle at the same height spurt just as fast? Try it.</li>
+    <li>Screw the cap on tight with the holes open. Predict, then watch. What pressure is pushing at the holes from outside, and from inside?</li>
+    <li>Last, on paper: a tall narrow vase and a wide bowl hold water to the same 20 cm depth. Which has the higher pressure at the bottom?</li>
+  </ol>
+  <!--OPENSTAX:14.1-->
+  <p class="moodle-note">In Moodle, <b>questions 3–7</b> are on pressure and buoyancy: a scuba diver, containers of different shapes, blood pressure in your feet, a high heel, and what floats.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \rho = \dfrac{m}{V} \); water: 1000 kg/m³.</li>
+    <li>\( p = \dfrac{F}{A} \), in Pa = N/m²; \( p_\text{atm} = 1.01\times10^{5}\ \text{Pa} \).</li>
+    <li>\( p = p_0 + \rho g h \): only the depth matters.</li>
+    <li>Pascal: a squeeze spreads everywhere in a closed fluid, \( \dfrac{F_1}{A_1} = \dfrac{F_2}{A_2} \).</li>
+    <li>Buoyant force: \( F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \), the weight of the fluid pushed aside.</li>
+  </ul>
+</section>

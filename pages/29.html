@@ -1,0 +1,91 @@
+<!-- Homework 29: after class 29 (Collisions in two dimensions & center of mass), before class 30 (Test 3: Energy & Momentum).
+     A test-preparation page: "Look back" is a checklist of the unit's skills (class 29 included), each with one sim or drill to practise on.
+     No new idea, so no "Get ready", and no Paddy teaser (the Friday is the test). Nothing here may resemble or reveal the test.
+     Graded questions (7 mixed review): moodle/src/hw29.py. Momentum Lab numbers checked against its engine (explosion: 0.286 and 0.763 m/s). -->
+<!--QUESTION:Force, energy or momentum: which idea answers the question?-->
+<section id="back">
+  <h2>Look back: the whole energy and momentum unit</h2>
+  <p>Friday is Test 3. Work down this checklist and ask, for each skill, whether you could do it with your notes closed.</p>
+  <ul class="know">
+    <li><b>Work and kinetic energy:</b> \( W = Fd\cos\theta \), and the net work is the change in kinetic energy, \( W_\text{net} = \Delta K \).</li>
+    <li><b>Potential energy and conservation:</b> \( U_g = mgy \), \( U_s = \tfrac12 kx^2 \). With no friction, \( K_i + U_i = K_f + U_f \); friction turns some into thermal energy.</li>
+    <li><b>Springs and power:</b> Hooke’s law \( F_s = kx \); power is energy per time, \( P = \dfrac{W}{t} = Fv \).</li>
+    <li><b>Impulse:</b> \( J = F_\text{avg}\Delta t = \Delta p \). A longer stop means a smaller force.</li>
+    <li><b>Collisions and explosions:</b> total momentum is kept. K is kept only in an elastic collision.</li>
+    <li><b>Two dimensions and the center of mass:</b> \(P_x\) and \(P_y\) are kept separately; \( x_\text{cm} \) is the mass-weighted average, and it moves steadily through any crash.</li>
+  </ul>
+  <h3>Which idea?</h3>
+  <ul class="know">
+    <li><b>Force</b> (Newton’s 2nd law): you need the acceleration at one instant, or things are balanced.</li>
+    <li><b>Energy</b>: you know or want speeds at two places, and the path or the time does not matter.</li>
+    <li><b>Momentum</b>: a short, violent interaction (a crash, a kick, an explosion) whose forces you cannot know.</li>
+    <li>Many problems use two in a row. A bullet into a hanging block: momentum for the instant of the hit, then energy for the swing up.</li>
+  </ul>
+  <!--VIDEO:todo|Force, energy or momentum: choosing the idea before the equation (Seth, 3 minutes or less)-->
+  <p>Below is one thing to practise for each skill. Spend your time on the ones that feel shaky.</p>
+
+  <h3>1. Work and thermal energy</h3>
+  <!--SIM:energy-track?track=valley&rider=ice&friction=0.12&hide=1-->
+  <ol class="steps">
+    <li>Friction is on and the energies are hidden. Predict: does the ice cube come back up to its starting height? Where does the missing energy go?</li>
+    <li>Press ▶ Run, then <b>Show energies</b>. The work done by friction shows up as thermal energy.</li>
+  </ol>
+
+  <h3>2. Conservation of energy</h3>
+  <!--SIM:energy-track?track=loop&loop=circle&radius=4&rider=ice&hide=1-->
+  <ol class="steps">
+    <li>The loop has a radius of 4.0 m and its bottom is 0.6 m above the zero line. To stay on the track at the top, the ice cube needs \( v^2 \ge g r \) there.</li>
+    <li>Predict the lowest start height that gets it round. Set the <b>Start height</b> just above and just below your answer and run each.</li>
+  </ol>
+
+  <h3>3. Springs</h3>
+  <!--SIM:forces-lab?preset=spring-->
+  <ol class="steps">
+    <li>A 2.0 kg block on a frictionless floor is pulled 0.40 m out on a spring with \( k = 50\ \text{N/m} \).</li>
+    <li>Predict its top speed with energy. Press ▶ Run and read the top speed from the velocity graph.</li>
+  </ol>
+
+  <h3>4. Impulse</h3>
+  <!--SIM:momentum-lab?mode=track&preset=chase-->
+  <ol class="steps">
+    <li>A fast cart catches up with a slower one. Run it at a slow speed and watch the force graph during the contact.</li>
+    <li>Compare the two forces at every moment. What does that say about the two impulses, and about the total momentum?</li>
+  </ol>
+
+  <h3>5. An explosion: two ideas at once</h3>
+  <!--SIM:momentum-lab?mode=track&preset=explosion&hide=1-->
+  <ol class="steps">
+    <li>A spring storing 0.12 J is latched between cart A (0.80 kg) and cart B (0.30 kg), both at rest.</li>
+    <li>Momentum gives the ratio of their speeds. Energy gives the sizes. Predict both speeds.</li>
+    <li>Press ▶ Run, then <b>Show values</b> to check.</li>
+  </ol>
+
+  <h3>6. Two dimensions and the center of mass</h3>
+  <!--SIM:momentum-lab?mode=table&preset=split-->
+  <ol class="steps">
+    <li>Two pucks slide together, latched to a spring. Predict the path of their center of mass after the spring lets go.</li>
+    <li>Run it and watch the center-of-mass marker. Then open <b>Show every component</b> and check \(P_x\) and \(P_y\) before and after.</li>
+  </ol>
+
+  <h3>7. Which idea?</h3>
+  <!--SIM:drills/whichidea-->
+  <ol class="steps">
+    <li>Go for gold (five in a row) on <b>level 1</b>, <i>Force, energy or momentum?</i>, with the list above in mind.</li>
+    <li>Then try <b>level 3</b>, <i>Two steps: which order?</i>: the bullet into a hanging block, and its cousins.</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–7</b> are a mixed review of the unit, one skill at a time, ending with a “which idea?” question.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me: the energy and momentum unit</h2>
+  <ul>
+    <li>\( W = Fd\cos\theta \qquad W_\text{net} = \Delta K \qquad K = \tfrac12 mv^2 \)</li>
+    <li>\( U_g = mgy \qquad U_s = \tfrac12 kx^2 \qquad F_s = kx \)</li>
+    <li>No friction: \( K_i + U_i = K_f + U_f \). With friction, add the thermal energy made.</li>
+    <li>\( P = \dfrac{W}{t} = Fv \), in watts (J/s).</li>
+    <li>\( \vec p = m\vec v \qquad \vec J = \vec F_\text{avg}\Delta t = \Delta\vec p \)</li>
+    <li>Collisions and explosions: total momentum kept (each component). Elastic: K kept too.</li>
+    <li>\( x_\text{cm} = \dfrac{\sum m x}{\sum m} \qquad \vec P = M\vec v_\text{cm} \)</li>
+    <li>Force for an instant, energy for two places, momentum for a crash.</li>
+  </ul>
+</section>

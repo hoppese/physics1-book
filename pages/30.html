@@ -1,0 +1,71 @@
+<!-- Homework 30: after class 30 (Test 3: Energy & Momentum), before class 31 (Rotational kinematics).
+     After a test: a short "Look back" (nothing about the test itself), and "Get ready" carries the page.
+     Graded questions: moodle/src/hw30.py (1-2 light review, 3-7 get ready). -->
+<!--QUESTION:When a wheel turns, what is the same for every part of it?-->
+<section id="back">
+  <h2>Look back: energy and momentum come with you</h2>
+  <p>The test is done, but energy and momentum are not. The next unit is about things that turn, and both ideas come back with a spin on them.</p>
+  <ul class="know">
+    <li>Kinetic energy \( \tfrac12 mv^2 \) gets a partner: a spinning wheel has energy even if it goes nowhere.</li>
+    <li>Momentum \( m\vec v \) gets a partner too: angular momentum, kept when nothing twists a spinning object from outside.</li>
+    <li>And force gets one: <b>torque</b>, a twist, is what starts or stops a rotation.</li>
+  </ul>
+  <!--VIDEO:todo|From sliding to spinning: what carries over to rotation (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): spin a ball down a valley</h3>
+  <!--SIM:energy-track?track=valley&rider=ice&hide=1-->
+  <ol class="steps">
+    <li>Release the ice cube and note its speed at the bottom of the valley.</li>
+    <li>Switch the rider to <b>Ball</b>, which rolls instead of sliding. Predict: faster, slower or the same at the bottom?</li>
+    <li>Run it and press <b>Show energies</b>. Where did the missing kinetic energy go? You will meet this again in a week.</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–2</b> are light review: a push-off on the ice, and which idea gives the force of a fall.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: rotational kinematics</h2>
+  <p>Monday starts rotation. The first job is to describe a turn, the way the first week described motion along a line.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>As a wheel turns, every point on it goes round a circle about the axle. Measure how far it has turned by an angle θ in <b>radians</b>: the arc length over the radius,
+      \[ \theta = \dfrac{s}{r} \qquad 1\ \text{turn} = 2\pi\ \text{rad} = 360^\circ \]</li>
+    <li><b>Angular velocity</b> ω is the angle turned per second, in rad/s:
+      \[ \omega = \dfrac{\Delta\theta}{\Delta t} \qquad \omega = \dfrac{2\pi}{T} \]
+      where \(T\) is the time for one turn. To convert rpm: multiply by \( \dfrac{2\pi}{60} \).</li>
+    <li><b>Every point of a rigid object has the same ω.</b> That is the answer to the question at the top.</li>
+    <li>What differs is the speed. A point at radius \(r\) moves at
+      \[ v = r\omega \]
+      so the rim moves faster than a point near the axle.</li>
+    <li><b>Angular acceleration</b> α is the change in ω per second, \( \alpha = \dfrac{\Delta\omega}{\Delta t} \), in rad/s². With α constant, the kinematics equations come back with θ, ω, α in place of x, v, a:
+      \[ \omega = \omega_0 + \alpha t \qquad \theta = \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \]</li>
+    <li>A point going round still has the centripetal acceleration from the circular-motion unit: \( a_c = \dfrac{v^2}{r} = \omega^2 r \).</li>
+  </ul>
+  <p><b>Example:</b> A ceiling fan turns at 120 rpm. Its blade tips are 0.65 m from the axle.</p>
+  <p>\[ \omega = 120\ \text{rpm} \times \dfrac{2\pi}{60} = 12.6\ \text{rad/s} \qquad v_\text{tip} = r\omega = (0.65\ \text{m})(12.6\ \text{rad/s}) = 8.2\ \text{m/s} \]</p>
+  <p>A point halfway along the blade has the same 12.6 rad/s, but only half the speed.</p>
+  <!--VIDEO:todo|Radians, ω and v = rω: describing a turn (Seth, 3 minutes or less)-->
+  <h3>2. Ride the Ferris wheel</h3>
+  <!-- GAME WANTED: a turntable with ladybugs at different radii: predict which turns through more angle and which moves faster, then a spin-up/spin-down round where you predict the number of turns before it stops (first answer scores) -->
+  <!--SIM:circular-motion?s=ferris&radius=20&speed=3-->
+  <ol class="steps">
+    <li>The wheel has a radius of 20 m and the riders move at 3.0 m/s.</li>
+    <li>Before you run it, find ω and the time for one turn. Press ▶ Run and check the period it shows.</li>
+    <li>On paper: a child sits on a spoke 10 m from the axle. What are her ω and her speed?</li>
+    <li>Set the speed to 6.0 m/s. Predict the new period, then check.</li>
+  </ol>
+  <details class="calc"><summary>Calculus: ω and α as derivatives</summary><div>
+    <p>Just as \(v\) and \(a\) are derivatives of \(x\):</p>
+    <p>\[ \omega = \dfrac{d\theta}{dt} \qquad \alpha = \dfrac{d\omega}{dt} \qquad v = \dfrac{ds}{dt} = r\dfrac{d\theta}{dt} = r\omega \]</p>
+  </div></details>
+  <!--OPENSTAX:10.1-->
+  <p class="moodle-note">In Moodle, <b>questions 3–7</b> are on rotational kinematics: a centrifuge’s ω, the Ferris wheel, a merry-go-round, the centrifuge spinning up, and the acceleration of the sample in it.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( 1\ \text{turn} = 2\pi\ \text{rad} = 360^\circ \); rpm to rad/s: \( \times \dfrac{2\pi}{60} \).</li>
+    <li>\( \theta = \dfrac{s}{r} \qquad \omega = \dfrac{\Delta\theta}{\Delta t} = \dfrac{2\pi}{T} \qquad \alpha = \dfrac{\Delta\omega}{\Delta t} \)</li>
+    <li>\( v = r\omega \qquad a_c = \omega^2 r \)</li>
+    <li>Every point of a rigid object has the same ω; points farther out move faster.</li>
+  </ul>
+</section>

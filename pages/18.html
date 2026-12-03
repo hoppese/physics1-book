@@ -1,0 +1,70 @@
+<!--QUESTION:On a sharp turn you feel thrown outward. Is anything actually pushing you out?-->
+<!-- Homework 18: after class 18 (Circular-motion dynamics, Fri Mar 5), before class 19 (Circular motion: orbits, loops & apparent forces, Mon Mar 15).
+     Spring break falls in between, so this one is due after the break.
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw18.py. Circular Motion numbers checked against its model (conical T = 5.66 N; Ferris n = 563 N top, 652 N bottom). -->
+<section id="back">
+  <h2>Look back: what makes things go round</h2>
+  <ul class="know">
+    <li>Going round at a steady speed, the net force points to the centre:
+      \[ \sum F_r = \dfrac{m v^2}{r} \]</li>
+    <li>Name the real force that does it: tension, static friction, the normal force, gravity. Never draw a separate “centripetal force”.</li>
+    <li>Flat curve: static friction alone points inward, so \( v_\text{max} = \sqrt{\mu_s g r} \).</li>
+    <li>Banked curve: the normal force leans in toward the centre. At the <b>design speed</b> no friction is needed: \( n\cos\theta = mg \) and \( n\sin\theta = \dfrac{m v^2}{r} \), so
+      \[ v = \sqrt{g r \tan\theta} \]</li>
+    <li>Conical pendulum (a ball swinging in a level circle, its string at θ from the vertical): \( T\cos\theta = mg \) holds it up, and \( T\sin\theta = \dfrac{m v^2}{r} \) turns it, with \( r = L\sin\theta \).</li>
+  </ul>
+  <p><b>Example:</b> A curve of radius 45 m is banked at 20°. The speed that needs no friction at all is</p>
+  <p>\[ v = \sqrt{(9.8\ \text{m/s}^2)(45\ \text{m})\tan 20^\circ} = 12.7\ \text{m/s} \]</p>
+  <!--VIDEO:todo|Cars on curves, flat and banked: what supplies the force toward the centre (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): what does the pushing?</h3>
+  <!--SIM:drills/circular-->
+  <ol class="steps">
+    <li>Go for gold (five in a row) on <b>level 3</b>, <i>What does the pushing?</i>: a car on a curve, a ball on a string, the Moon, a Ferris-wheel rider, a car over a hilltop.</li>
+    <li>Before each answer, say the free-body diagram out loud. Which force, or which part of a force, points to the centre?</li>
+    <li>If a net-force arrow breaks your streak, go back to <b>level 1</b> for a round.</li>
+  </ol>
+  <!--OPENSTAX:6.3-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: friction on a curve, what supplies the force, a banked curve, and a conical pendulum in Circular Motion.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: loops, Ferris wheels and orbits</h2>
+  <p>Monday takes the circle on its side: loops, Ferris wheels and hilltops, where gravity joins in. It also asks why a turn feels like being thrown outward.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>In a vertical circle, \( \sum F_r = \dfrac{m v^2}{r} \) still holds. At the <b>top</b>, gravity points to the centre; at the <b>bottom</b>, it points away.</li>
+    <li>A rider on a Ferris wheel at a steady speed. The seat’s push \(n\) is the weight they feel:
+      \[ \text{top: } mg - n = \dfrac{m v^2}{r} \qquad \text{bottom: } n - mg = \dfrac{m v^2}{r} \]
+      Lighter at the top, heavier at the bottom. A car over a hilltop is like the top.</li>
+    <li>At the top of a loop the track pushes down too: \( n + mg = \dfrac{m v^2}{r} \). The slowest a car can go there is when \( n = 0 \) and gravity does it all:
+      \[ v_\text{top} = \sqrt{g r} \]</li>
+    <li>There is no “centrifugal force”: nothing pushes you outward. Your body keeps going straight (the 1st law) while the car turns, until the door pushes you <b>inward</b>. That push is what you feel.</li>
+    <li>An orbit is free fall. Gravity is the only force on a satellite, and it supplies \( \dfrac{m v^2}{r} \). Astronauts float because they and the station fall together, so nothing pushes on them (like the falling elevator, \( n = 0 \)).</li>
+  </ul>
+  <p><b>Example:</b> A 62 kg rider goes round an 18 m Ferris wheel at 3.6 m/s, so \( \dfrac{v^2}{r} = 0.72\ \text{m/s}^2 \).</p>
+  <p>\[ n_\text{top} = m\left(g - \dfrac{v^2}{r}\right) = 563\ \text{N} \qquad n_\text{bottom} = m\left(g + \dfrac{v^2}{r}\right) = 652\ \text{N} \]</p>
+  <p>Her real weight, mg, is 608 N all the way round.</p>
+  <!--VIDEO:todo|Loops, Ferris wheels and the force that isn’t there (Seth, 3 minutes or less)-->
+  <h3>2. Ride the Ferris wheel</h3>
+  <!-- GAME WANTED: the "centrifugal" illusion: a cup on the dashboard of a turning car, seen from inside (it slides outward) and from above (it goes straight while the car turns under it); predict the path before Go -->
+  <!--SIM:circular-motion?s=ferris&mass=62&radius=18&speed=3.6&hide=1-->
+  <ol class="steps">
+    <li>The rider from the example goes round. The forces are hidden. Draw her free-body diagram at the top and at the bottom.</li>
+    <li>Predict the seat’s push at the top and at the bottom before you look at the panel. Then press <b>Show forces</b> and ▶ Run, and pause at each.</li>
+    <li>What does the seat do at the sides, where gravity is not toward the centre?</li>
+    <li>Make the speed 14 m/s. <b>Predict first:</b> what happens at the top? (Compare with \( \sqrt{g r} \).)</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on vertical circles: the feeling of being thrown outward, a Ferris-wheel rider, and the top of a loop.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \sum F_r = \dfrac{m v^2}{r} \), toward the centre. Name the real force that supplies it.</li>
+    <li>Flat curve: \( v_\text{max} = \sqrt{\mu_s g r} \).</li>
+    <li>Banked curve, no friction needed: \( \tan\theta = \dfrac{v^2}{g r} \).</li>
+    <li>Top of a vertical circle: \( v \ge \sqrt{g r} \) to stay on.</li>
+    <li>There is no centrifugal force. Free fall (an orbit) feels weightless.</li>
+  </ul>
+</section>

@@ -1,0 +1,74 @@
+<!--QUESTION:When two things crash, what stays the same, even though you can never know the forces?-->
+<!-- Homework 26: after class 26 (Impulse & momentum), before class 27 (Conservation of momentum, a Paddy Friday).
+     Unit question (energy and momentum): what stays the same when everything else changes? Which idea do you use when?
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw26.py. Momentum Lab "lightHeavy" (0.25 kg at 0.9 m/s into 1.5 kg at rest, bouncy) and
+     "explosion" (0.8 kg and 0.3 kg, spring 0.12 J) presets checked against the source. -->
+<section id="back">
+  <h2>Look back: impulse and momentum</h2>
+  <ul class="know">
+    <li>Momentum is a vector: \( \vec p = m\vec v \), in kg·m/s.</li>
+    <li>Impulse is the area under the force–time graph, or the average force times the time:
+      \[ \vec J = \vec F_\text{avg}\,\Delta t = \Delta\vec p \]</li>
+    <li>Choose a positive direction and keep the signs. Bouncing back changes momentum more than stopping does.</li>
+    <li>For a fixed \( \Delta p \), a longer stop means a smaller force: bent knees, airbags, padding.</li>
+    <li><b>Which idea?</b> Impulse and momentum for a short, violent push whose force you cannot follow; you need only before and after.</li>
+  </ul>
+  <!--VIDEO:todo|Impulse with signs: a ball that stops and a ball that bounces (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): the light cart bounces</h3>
+  <!--SIM:momentum-lab?mode=track&preset=lightHeavy&hide=1-->
+  <ol class="steps">
+    <li>Light cart A (0.25 kg) moves at 0.9 m/s into heavy cart B (1.5 kg) at rest. The bumpers are springy, and the values are hidden.</li>
+    <li>Predict: A bounces back. Is the momentum B gets <b>more</b> than A brought in, the same, or less?</li>
+    <li>Press ▶ Run, then <b>Show values</b>. Compare A’s change in momentum with B’s, in the table and on the <b>Force</b> graph.</li>
+    <li>Explain the surprise with signs: A’s momentum went from + to −.</li>
+  </ol>
+  <!--OPENSTAX:9.2-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a kick, a force–time graph, bouncing versus stopping, and choosing the right idea for a crash.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: conservation of momentum</h2>
+  <p>In Wednesday’s cart crash, the two impulses were equal and opposite. Friday asks why, and what that means for every collision and explosion there is.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>When A and B push on each other, Newton’s 3rd law makes the forces equal and opposite. They act for the same time, so the impulses are equal and opposite too:
+      \[ \Delta\vec p_A = -\Delta\vec p_B \]</li>
+    <li>So the <b>total momentum</b> of A and B does not change. Whatever A gains, B loses.</li>
+    <li>This holds for a <b>system</b> with no outside (external) impulse. In a quick crash, outside forces like gravity or friction act for so short a time that you can ignore them.</li>
+    <li>For two objects on a line:
+      \[ m_A v_{A,i} + m_B v_{B,i} = m_A v_{A,f} + m_B v_{B,f} \]</li>
+    <li>If everything starts at rest (an explosion, a push-off, a recoil), the total stays zero: the pieces fly apart with equal and opposite momenta. The lighter one goes faster.</li>
+    <li><b>Which idea?</b> A crash or a push-off: momentum, because you never need the forces. Kinetic energy is often <b>not</b> kept in a crash.</li>
+  </ul>
+  <p><b>Example:</b> On ice, a 60 kg skater and a 90 kg skater push off each other from rest. The 60 kg skater glides away at 1.8 m/s.</p>
+  <p>\[ 0 = (60\ \text{kg})(1.8\ \text{m/s}) + (90\ \text{kg})\,v \quad\Rightarrow\quad v = -1.2\ \text{m/s} \]</p>
+  <p>The heavier skater goes the other way, two thirds as fast.</p>
+  <!--VIDEO:todo|Conservation of momentum: skaters pushing off and carts colliding (Seth, 3 minutes or less)-->
+  <h3>2. Predict the explosion</h3>
+  <!--SIM:momentum-lab?mode=track&preset=explosion&hide=1-->
+  <ol class="steps">
+    <li>Cart A (0.8 kg) and cart B (0.3 kg) sit at rest with a squeezed spring between them. The values are hidden.</li>
+    <li>Predict: which cart goes faster, and how many times faster? What is the total momentum afterwards?</li>
+    <li>Press ▶ Run, then <b>Show values</b>, and check the speeds and the total momentum in the table.</li>
+    <li>Click cart B and change its mass to 1.6 kg. Predict which cart is faster now, then run again.</li>
+  </ol>
+  <h3>Paddy Friday</h3>
+  <ul class="know">
+    <li>Halfway up, Paddy (75 kg, going up at 13.0 m/s) meets the full barrel (180 kg, coming down at 13.0 m/s). What is their total momentum just before they hit, and which way does it point?</li>
+    <li>The full barrel reaches the ground at 18.4 m/s and stops dead. What impulse does the ground give it? Why does a very short stop burst it?</li>
+  </ul>
+  <!--OPENSTAX:9.3-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on conservation of momentum: carts that stick, an astronaut throwing a toolbag, and a truck hitting a car.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \vec J = \vec F_\text{avg}\,\Delta t = \Delta\vec p \)</li>
+    <li>Newton’s 3rd law: in any interaction, \( \Delta\vec p_A = -\Delta\vec p_B \).</li>
+    <li>No outside impulse: total momentum before = total momentum after.</li>
+    <li>Starting from rest, the total momentum stays zero.</li>
+    <li>Momentum is kept in every collision; kinetic energy often is not.</li>
+  </ul>
+</section>

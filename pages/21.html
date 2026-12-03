@@ -1,0 +1,70 @@
+<!--QUESTION:When a force pushes something along, what does it give the object, and can we find the final speed without ever knowing the time?-->
+<!-- Homework 21: after class 21 (Test 2: Forces & Newton's Laws), before class 22 (Work & kinetic energy).
+     After a test: a short "Look back" (nothing about the test itself), and "Get ready" carries the page.
+     Graded questions: moodle/src/hw21.py (1-2 light review, 3-7 get ready). Forces Lab numbers checked against its engine
+     (incline 2.35 m/s²; the 25 N push: K = 26.5 J after 2.0 m; the energy graph shows K, E_th and W_ext). -->
+<section id="back">
+  <h2>Look back: forces come with you</h2>
+  <p>The test is done, but forces are not. Energy, next, is a shortcut built on the same laws.</p>
+  <ul class="know">
+    <li>\( \sum\vec F = m\vec a \) still gives the acceleration at every instant. Kinematics turns it into speeds and distances.</li>
+    <li>That works well when the forces are steady. When they change from place to place, or you only care about the speed at the end, there is a quicker way.</li>
+  </ul>
+  <!--VIDEO:todo|From forces to energy: when F = ma is the long way round (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): the long way round</h3>
+  <!--SIM:forces-lab?preset=incline&hide=1-->
+  <ol class="steps">
+    <li>A 2 kg block slides down a 30° ramp with \( \mu_k = 0.3 \). Find its acceleration from a free-body diagram, then check with <b>Show forces</b>.</li>
+    <li>Measure how far it slides to the bottom of the ramp with the 📏 Tape. Predict its speed there from \( v^2 = v_0^2 + 2a\,\Delta x \).</li>
+    <li>Press ▶ Run and read the speed at the bottom from the <i>Motion</i> graph.</li>
+    <li>Keep that speed in mind: on Monday you will get it in one line, with no acceleration at all.</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–2</b> are light review: a bucket lifted on a rope, and a car in a dip.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: work and kinetic energy</h2>
+  <p>A push that lasts over a distance changes an object’s speed in a simple, predictable way. Monday puts a number on it.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>A steady force \(F\) acting on an object while it moves a displacement \(d\) does <b>work</b>, with θ the angle between the force and the displacement:
+      \[ W = F d\cos\theta \]
+      Work is a number, not a vector. Its unit is the joule: \( 1\ \text{J} = 1\ \text{N·m} \).</li>
+    <li>A force along the motion does positive work: it speeds the object up. A force against the motion (friction, brakes) does negative work.</li>
+    <li>A force at right angles to the motion does <b>no work</b>: the normal force on a level floor, or the string on a puck going round a circle.</li>
+    <li>A moving object has <b>kinetic energy</b>:
+      \[ K = \tfrac12 m v^2 \]</li>
+    <li>The <b>work–energy theorem</b>: the total work done by all the forces equals the change in kinetic energy.
+      \[ W_\text{net} = \tfrac12 m v_f^2 - \tfrac12 m v_i^2 \]</li>
+    <li>No time and no acceleration appear. Use it when you know the forces over a distance and want a speed at the end.</li>
+  </ul>
+  <p><b>Example:</b> A 25 N push slides a 4.0 kg crate 2.0 m from rest across a floor with \( \mu_k = 0.30 \). Kinetic friction is \( (0.30)(4.0)(9.8) = 11.8\ \text{N} \).</p>
+  <p>\[ W_\text{push} = (25\ \text{N})(2.0\ \text{m}) = 50\ \text{J} \qquad W_\text{friction} = -(11.8\ \text{N})(2.0\ \text{m}) = -23.5\ \text{J} \]</p>
+  <p>\[ K = 50\ \text{J} - 23.5\ \text{J} = 26.5\ \text{J} \qquad v = \sqrt{\dfrac{2K}{m}} = 3.6\ \text{m/s} \]</p>
+  <details class="calc"><summary>Calculus: work as an integral, and where the theorem comes from</summary><div>
+    <p>For a force that changes along the way, add up \( F\,dx \) over each small step. Then use \( F = m\dfrac{dv}{dt} \) and \( dx = v\,dt \):</p>
+    <p>\[ W = \int F\,dx = \int m\dfrac{dv}{dt}\,v\,dt = \int_{v_i}^{v_f} m v\,dv = \tfrac12 m v_f^2 - \tfrac12 m v_i^2 \]</p>
+  </div></details>
+  <!--VIDEO:todo|Work and kinetic energy: a push over a distance (Seth, 3 minutes or less)-->
+  <h3>2. Where does the work go?</h3>
+  <!-- GAME WANTED: the sign of work: drag a force arrow at an angle to a block's path, predict whether its work is positive, zero or negative (and how big) before Go, then watch K change -->
+  <!--SIM:forces-lab?preset=push-->
+  <ol class="steps">
+    <li>Click the push and make it 25 N: this is the crate from the example. Choose the <b>Energy</b> graph under the bench.</li>
+    <li>Press ▶ Run, then stop it once the crate has gone a few metres.</li>
+    <li>Drag along the graph to the moment the push has done 50 J of work (\(W_\text{ext}\)): the crate has slid 2.0 m. Is \(K\) about 26.5 J?</li>
+    <li>Where did the rest of the 50 J go? Look at \(E_\text{th}\), the thermal energy from friction.</li>
+  </ol>
+  <!--OPENSTAX:7.3-->
+  <p class="moodle-note">In Moodle, <b>questions 3–7</b> are on work and kinetic energy: a suitcase pulled at an angle, work by a string, a baseball’s energy, a stopping distance, and the crate above.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Work by a steady force: \( W = F d\cos\theta \), in joules (J = N·m).</li>
+    <li>Positive along the motion, negative against it, zero at right angles.</li>
+    <li>Kinetic energy: \( K = \tfrac12 m v^2 \).</li>
+    <li>Work–energy theorem: \( W_\text{net} = \Delta K \).</li>
+  </ul>
+</section>

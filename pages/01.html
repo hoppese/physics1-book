@@ -1,0 +1,72 @@
+<!-- Homework 1: after class 1 (Motion, units & significant figures), before class 2 (Position, velocity & the meaning of a slope).
+     Self-contained: everything a student needs is on this page; OpenStax is only an optional "dig deeper".
+     The graded questions are in Moodle (moodle/src/hw01.py); none of them appear on this public page. -->
+<!--QUESTION:How do you say exactly how something is moving?-->
+<section id="back">
+  <h2>Look back: units, significant figures and motion diagrams</h2>
+  <ul class="know">
+    <li><b>SI units:</b> metres (m), kilograms (kg), seconds (s). Prefixes scale them by powers of ten: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶.</li>
+    <li><b>Convert by multiplying by 1</b>, written as a fraction whose top and bottom are equal:
+      \( 90\ \dfrac{\text{km}}{\text{h}} \times \dfrac{1000\ \text{m}}{1\ \text{km}} \times \dfrac{1\ \text{h}}{3600\ \text{s}} = 25\ \dfrac{\text{m}}{\text{s}} \). Units cancel like numbers.</li>
+    <li><b>Check the units of an answer.</b> If a distance comes out in m/s, something went wrong before the arithmetic did.</li>
+    <li><b>Significant figures:</b> when you multiply or divide, keep as many as the <em>least precise</em> number you started with. Your calculator’s eight digits are not all real.</li>
+    <li><b>A motion diagram</b> marks where an object is at equal time steps. Dots far apart: fast. Dots getting closer: slowing down. The arrows from dot to dot are the velocity.</li>
+  </ul>
+  <!--VIDEO:todo|Converting units by multiplying by 1 (Seth, 3 minutes or less)-->
+  <details class="deeper"><summary>Dig deeper: why the least precise number wins</summary><div>
+    <ul>
+      <li>A length of 2.4 m known to ±0.1 m is good to about 4%.</li>
+      <li>No later step can make a speed computed from it better than 4%; writing 1.92 m/s claims about 0.5%.</li>
+      <li>Later you will put a number on this (propagating the uncertainty). Significant figures are the quick, honest guess.</li>
+    </ul>
+  </div></details>
+  <h3>Try it (not graded)</h3>
+  <!--SIM:motion-lab?activity=diagram-->
+  <ol class="steps">
+    <li>Pick a case and step through it, watching the dots and the arrows.</li>
+    <li>Find a motion where the dots bunch up, and one where they spread out.</li>
+    <li>What does each arrow’s length tell you?</li>
+  </ol>
+  <!--OPENSTAX:1.3-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a unit conversion, significant figures, checking units, and reading a motion diagram.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: position, velocity and the meaning of a slope</h2>
+  <p>On Wednesday we turn a motion into a graph of position against time, and read the velocity off it. Here is the whole idea; the cart below lets you feel it.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Position</b> \(x\) is where something is along a line, measured from a chosen origin, with a chosen positive direction. It can be negative.</li>
+    <li><b>Displacement</b> is the change in position: \( \Delta x = x_\text{f} - x_\text{i} \). Its sign says which way the object went.</li>
+    <li><b>Velocity</b> is how fast position changes: \( v = \dfrac{\Delta x}{\Delta t} \), in m/s. It has a sign too: positive means moving in the positive direction.</li>
+    <li>On a graph of \(x\) against \(t\), the velocity is the <b>slope</b>. Flat: at rest. Steeper: faster. Sloping down: moving in the negative direction.</li>
+  </ul>
+  <p><b>Example:</b> A cart is at \(x = 0.5\) m at \(t = 2\) s and at \(x = 2.0\) m at \(t = 5\) s, moving steadily. Its velocity is
+    \( v = \dfrac{2.0\ \text{m} - 0.5\ \text{m}}{5\ \text{s} - 2\ \text{s}} = \dfrac{1.5\ \text{m}}{3\ \text{s}} = 0.50\ \text{m/s} \): on the graph, a straight line rising 1.5 m over 3 s.</p>
+  <details class="calc"><summary>Calculus: velocity is the derivative of position</summary><div>
+    <p>Make the time step smaller and smaller: the average velocity \( \dfrac{\Delta x}{\Delta t} \) settles on the instantaneous velocity, the slope of the tangent line. That limit is the derivative, \( v = \dfrac{dx}{dt} \). For \( x(t) = 0.5\ \text{m} + (0.50\ \text{m/s})\,t \) it is just the constant 0.50 m/s; for a curved graph such as \( x = 2t^2 \) it is \( v = 4t \), different at every moment.</p>
+  </div></details>
+  <!--VIDEO:todo|Reading velocity off a position graph (Seth, 3 minutes or less)-->
+  <h3>2. Drive the cart</h3>
+  <!--SIM:motion-lab?activity=match&task=drive&target=stand-walk-->
+  <ol class="steps">
+    <li>The target is the position graph of a cart: wait, walk away, wait. Drag the cart (or use the arrow keys) to match it. Try for a score above 80%.</li>
+    <li>While you drive, notice what you do on the flat parts of the graph and on the sloped part.</li>
+    <li>Read two points off the sloped part of the target: where the cart is when the walk starts and when it ends, and the two times. Question 7 asks for the velocity.</li>
+    <li>Then switch the target to <i>Steadily toward the sensor</i>. Which way does the line slope now, and why?</li>
+    <li>For a challenge, pick a <b>v–t</b> target and match it: now you steer by velocity, and the position graph is whatever it comes out to be.</li>
+  </ol>
+  <!--OPENSTAX:3.1-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the idea above and the cart.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>SI base units: metre (m), kilogram (kg), second (s).</li>
+    <li>Prefixes: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶.</li>
+    <li>1 h = 3600 s, and 1 km = 1000 m.</li>
+    <li>Multiplying or dividing: keep the significant figures of the least precise number.</li>
+    <li>Velocity is the slope of the position–time graph: \( v = \dfrac{\Delta x}{\Delta t} \).</li>
+  </ul>
+</section>

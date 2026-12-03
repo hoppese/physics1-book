@@ -1,0 +1,76 @@
+<!-- Homework 14: after class 14 (Friction), before class 15 (Drag & terminal speed), a Friday: Paddy Friday teaser.
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw14.py. -->
+<!--QUESTION:Why does a falling object stop speeding up?-->
+<section id="back">
+  <h2>Look back: friction</h2>
+  <ul class="know">
+    <li><b>Kinetic friction</b> (sliding): \( f_k = \mu_k n \), pointing against the sliding. Its size does not depend on the speed.</li>
+    <li><b>Static friction</b> (not sliding): only as big as needed, up to a limit,
+      \[ f_s \le \mu_s n \]
+      It points against the way the surfaces would slip, which can be forward (walking, a car’s drive wheels, a box on a speeding-up truck).</li>
+    <li>Find \(n\) first, from the forces perpendicular to the surface. It is \(mg\) only on a level floor with nothing else pushing up or down.</li>
+    <li>On a ramp at angle θ, with axes along and across the slope:
+      \[ n = mg\cos\theta \qquad \text{the pull down the slope is } mg\sin\theta \]
+      A block at rest on the ramp has \( f_s = mg\sin\theta \), up the slope.</li>
+    <li>Push a resting crate a little harder each second: static friction grows to match, until it reaches \( \mu_s n \). Then the crate breaks free and friction drops to \( \mu_k n \).</li>
+  </ul>
+  <!--VIDEO:todo|Newton’s 2nd law with friction (Seth, recorded: upload to YouTube)-->
+  <!--VIDEO:todo|Static friction on ramps (Seth, recorded: upload to YouTube)-->
+  <h3>Try it (not graded): push harder and harder</h3>
+  <!--SIM:forces-lab?preset=harder-->
+  <ol class="steps">
+    <li>A 4 kg crate sits on a rough floor (\( \mu_s = 0.4 \), \( \mu_k = 0.3 \)). The push starts at 0 and grows by 4 N every second.</li>
+    <li>Predict: at what time does the crate start to slide? How big is the friction just after?</li>
+    <li>Press ▶ Run and watch the <b>Forces</b> graph under the bench. Friction climbs with the push, then drops. Drag along the graph to read the moment it breaks free.</li>
+    <li>Open <b>Presets</b> and pick <i>Block on a ramp</i>. Click the block: is \(n\) bigger or smaller than its weight?</li>
+  </ol>
+  <!--OPENSTAX:6.2-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a crate at steady speed, a push that is too small, a block resting on a ramp, and the crate above.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: drag and terminal speed</h2>
+  <p>Air and water push back on anything moving through them. Friday is about that push, and why a falling object stops speeding up.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Drag</b> \(D\) is the force of the air (or water) on a moving object. It points <b>opposite the velocity</b>.</li>
+    <li>Unlike kinetic friction, drag <b>grows with speed</b>. For a ball, a car or a skydiver in air:
+      \[ D = \tfrac12\, C \rho A v^2 \]
+      Here \(C\) is the drag coefficient (about 0.3 to 1.2, set by the shape), \( \rho = 1.2\ \text{kg/m}^3 \) is the density of air, and \(A\) is the area facing the wind.</li>
+    <li>Twice the speed means four times the drag.</li>
+    <li>Drop something from rest. At first \( D = 0 \) and \( a = g \). As it speeds up, drag grows, the net force shrinks, and so does the acceleration.</li>
+    <li>When drag has grown to equal the weight, the net force is zero. The speed stops changing: this is the <b>terminal speed</b>.
+      \[ \tfrac12\, C\rho A v_t^2 = mg \qquad\Rightarrow\qquad v_t = \sqrt{\dfrac{2mg}{C\rho A}} \]</li>
+  </ul>
+  <p><b>Example:</b> An 80 kg skydiver falls belly-down, with \( C = 0.80 \) and \( A = 0.70\ \text{m}^2 \).</p>
+  <p>\[ v_t = \sqrt{\dfrac{2\,(80\ \text{kg})(9.8\ \text{m/s}^2)}{(0.80)(1.2\ \text{kg/m}^3)(0.70\ \text{m}^2)}} \approx 48\ \text{m/s} \]</p>
+  <details class="calc"><summary>Calculus: the speed of a falling object with drag</summary><div>
+    <p>With down positive and \( b = \tfrac12 C\rho A \), Newton’s 2nd law is a differential equation:</p>
+    <p>\[ m\dfrac{dv}{dt} = mg - b v^2 \qquad\Rightarrow\qquad v(t) = v_t \tanh\!\left(\dfrac{g t}{v_t}\right) \]</p>
+    <p>The speed creeps up toward \(v_t\) but never quite reaches it.</p>
+  </div></details>
+  <!--VIDEO:todo|Drag and terminal speed: why a falling skydiver stops speeding up (Seth, 3 minutes or less)-->
+  <h3>2. A fall with shrinking acceleration</h3>
+  <!-- GAME WANTED: drop objects with drag (choose mass, area, shape; coffee filters, a skydiver opening a chute); predict the terminal speed, then drop and read the v–t graph -->
+  <!--SIM:motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4.8:1,2.4:1,1.2:1,0.6:1,0.3:1,0:2-->
+  <ol class="steps">
+    <li>The cart stands in for a falling object. As drag grows, its acceleration halves every second: 4.8, 2.4, 1.2, 0.6, 0.3 m/s², then zero.</li>
+    <li>Before you run it, sketch the velocity graph. Does the velocity ever stop growing? Work out its final value from the a–t graph (each piece adds \( a\,\Delta t \)).</li>
+    <li>Press ▶ Run. Where is the v–t graph steepest? Where is it flat?</li>
+  </ol>
+  <h3>Paddy Friday</h3>
+  <p>Paddy (75 kg) is on the ground with the rope sliding through his hands, while the full 180 kg barrel hangs from the other end. How big a friction force would his grip need to hold the barrel still, and could he stay on the ground while doing it?</p>
+  <!--OPENSTAX:6.4-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on drag: forces at terminal speed, a skydiver’s terminal speed, and the acceleration on the way there.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( f_k = \mu_k n \qquad f_s \le \mu_s n \)</li>
+    <li>On a ramp: \( n = mg\cos\theta \); the pull down the slope is \( mg\sin\theta \).</li>
+    <li>Drag points opposite the velocity and grows with speed: \( D = \tfrac12 C\rho A v^2 \).</li>
+    <li>At terminal speed, drag equals weight and the acceleration is zero.</li>
+  </ul>
+</section>

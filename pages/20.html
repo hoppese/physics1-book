@@ -1,0 +1,91 @@
+<!--QUESTION:What causes a change in motion, and what does each object push on?-->
+<!-- Homework 20: after class 20 (Flex / review: Newton's laws), before class 21 (Test 2: Forces & Newton's Laws, Fri Mar 19).
+     A test-preparation page: "Look back" is a checklist of the unit's skills, each with one sim or drill to practise on.
+     No new idea, so no "Get ready", and no Paddy teaser (Friday is the test). Nothing here may resemble or reveal the test.
+     Graded questions (7 mixed review): moodle/src/hw20.py. Bench numbers checked against the Forces Lab engine. -->
+<section id="back">
+  <h2>Look back: the whole forces unit</h2>
+  <p>Friday is Test 2. Work down this checklist: for each skill, ask whether you could do it with your notes closed.</p>
+  <ul class="know">
+    <li><b>Free-body diagrams and the 1st law:</b> one object, only the forces <b>on</b> it, each with an agent. Zero net force means constant velocity.</li>
+    <li><b>The 2nd law along a line:</b> \( \sum F_x = m a_x \), then kinematics for speeds, distances and times.</li>
+    <li><b>Ramps:</b> tilt the axes; the weight splits into \( mg\sin\theta \) along the slope and \( mg\cos\theta \) into it.</li>
+    <li><b>Weight and apparent weight:</b> \( w = mg \); a scale reads \(n\), and in an elevator \( n = m\,(g + a_y) \).</li>
+    <li><b>Friction:</b> \( f_k = \mu_k n \) against the sliding; \( f_s \le \mu_s n \), only as big as needed.</li>
+    <li><b>Drag:</b> grows with speed; at terminal speed it equals the weight.</li>
+    <li><b>The 3rd law:</b> \( \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \), on different objects.</li>
+    <li><b>Ropes and pulleys:</b> one tension, one size of acceleration, a free-body diagram for each object.</li>
+    <li><b>Circular motion:</b> \( \sum F_r = \dfrac{m v^2}{r} \), supplied by a real force.</li>
+  </ul>
+  <!--VIDEO:todo|Forces in one sitting: free-body diagram first, then pick the axes (Seth, 3 minutes or less)-->
+  <p>Below is one thing to practise for each skill. Spend your time on the ones that feel shaky.</p>
+
+  <h3>1. Free-body diagrams and the 1st law</h3>
+  <!--SIM:forces-lab?preset=wall&hide=1-->
+  <ol class="steps">
+    <li>A 2 kg block is pressed against a wall by a 40 N push and does not fall. Draw its free-body diagram: four forces.</li>
+    <li>Predict the friction on it, then press <b>Show forces</b>. Why is it not \( \mu_s n \)?</li>
+  </ol>
+
+  <h3>2. The 2nd law, on a ramp</h3>
+  <!--SIM:forces-lab?preset=incline&hide=1-->
+  <ol class="steps">
+    <li>A 2 kg block slides down a 30° ramp with \( \mu_k = 0.3 \). Predict its acceleration along the slope.</li>
+    <li>Press <b>Show forces</b>, click the block, and press ▶ Run to check.</li>
+  </ol>
+  <!--VIDEO:todo|Newton’s 2nd law with gravity and ramps (Seth, recorded: upload to YouTube)-->
+
+  <h3>3. Weight and apparent weight</h3>
+  <!--SIM:forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCw2LDAsMF0sWyJibG9jayIsMiwwLDEsNTAsMS4yLDAuMywwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLDAsMS40NSw2MCwwLjQsMC42LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwyLDEyMTAsOTAsMF1dfQ&hide=1-->
+  <ol class="steps">
+    <li>The elevator from <a href="13.html">Homework 13</a>: a 60 kg person on a 50 kg floor, pushed up by 1210 N.</li>
+    <li>Click the push and make it 900 N. Predict the normal force on the person, then show the forces.</li>
+  </ol>
+
+  <h3>4. Static and kinetic friction</h3>
+  <!--SIM:forces-lab?preset=harder-->
+  <ol class="steps">
+    <li>The push on the 4 kg crate grows by 4 N each second. Predict when it starts to slide, and the friction just after.</li>
+    <li>Press ▶ Run and watch the friction on the <i>Forces</i> graph: where does it jump?</li>
+  </ol>
+
+  <h3>5. Drag and terminal speed</h3>
+  <p>Redo the terminal-speed build in <a href="15.html#back">Homework 15</a>, aiming for 6.0 m/s this time. Then sketch the v–t graph for a skydiver who opens a parachute.</p>
+
+  <h3>6. The 3rd law</h3>
+  <!--SIM:forces-lab?preset=pair&hide=1-->
+  <ol class="steps">
+    <li>A 9 N push moves a 3 kg block, which pushes a 1.5 kg block. Predict the force each block puts on the other.</li>
+    <li>Show the forces and click each block. Then try a 15 N push.</li>
+  </ol>
+
+  <h3>7. Ropes and pulleys</h3>
+  <!--SIM:forces-lab?preset=table&hide=1-->
+  <ol class="steps">
+    <li>A 4 kg block on a rough table (\( \mu_s = 0.3 \), \( \mu_k = 0.2 \)) is tied over a pulley to a hanging block. Make the hanging block 1.0 kg.</li>
+    <li>Does it move? Predict, then run it. If it stays put, what is the friction on the 4 kg block?</li>
+  </ol>
+
+  <h3>8. Circular motion</h3>
+  <!--SIM:circular-motion?s=banked&road=icy&mass=1200&radius=45&bank=20&speed=15&hide=1-->
+  <ol class="steps">
+    <li>A car takes a curve of radius 45 m banked at 20°, on ice. Draw its free-body diagram, and find the speed that needs no friction.</li>
+    <li>Press ▶ Run at 15 m/s: which way does it slide? Then set your speed and run again.</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–7</b> are a mixed review of the unit, one skill at a time.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me: the forces unit</h2>
+  <ul>
+    <li>1st law: \( \sum\vec F = 0 \) means constant velocity (rest included).</li>
+    <li>2nd law: \( \sum\vec F = m\vec a \), one equation per axis.</li>
+    <li>3rd law: \( \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \), on different objects.</li>
+    <li>Weight \( w = mg \), \( g = 9.8\ \text{m/s}^2 \). On a ramp: \( mg\sin\theta \) along, \( mg\cos\theta \) into the slope.</li>
+    <li>A scale reads the normal force: \( n = m\,(g + a_y) \) in an elevator.</li>
+    <li>\( f_k = \mu_k n \); \( f_s \le \mu_s n \).</li>
+    <li>Drag: \( D = \tfrac12 C\rho A v^2 \); at terminal speed \( D = mg \).</li>
+    <li>A light rope has one tension; tied objects share one size of acceleration.</li>
+    <li>Circular motion: \( \sum F_r = \dfrac{m v^2}{r} \); flat curve \( v_\text{max} = \sqrt{\mu_s g r} \); top of a loop \( v \ge \sqrt{g r} \).</li>
+  </ul>
+</section>

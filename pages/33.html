@@ -1,0 +1,75 @@
+<!-- Homework 33: after class 33 (Rotational dynamics (τ = Iα) & rolling motion), before class 34 (Angular momentum & its conservation).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw33.py. The loop's bottom is 0.6 m above the zero line (CircleLoop.BASE); the satellite share link was run
+     through the Momentum Lab engine: farthest 8980 km from Earth's centre, at 6.23 km/s (m v r kept). -->
+<!--QUESTION:What keeps a spinning thing spinning?-->
+<section id="back">
+  <h2>Look back: rotational dynamics and rolling</h2>
+  <ul class="know">
+    <li>Newton’s 2nd law for rotation: \( \tau_\text{net} = I\alpha \). A net torque is what starts or stops a rotation.</li>
+    <li>A pulley with mass: a free-body diagram for each hanging mass, \( \tau_\text{net} = I\alpha \) for the pulley, and \( a = R\alpha \) to tie them together. The tensions on the two sides differ.</li>
+    <li>Rolling without slipping: \( v = R\omega \), and
+      \[ K = \tfrac12 mv^2 + \tfrac12 I\omega^2 = \tfrac12 mv^2\left(1 + \dfrac{I}{mR^2}\right) \]</li>
+    <li>Rolling down a height \(h\), energy gives
+      \[ v = \sqrt{\dfrac{2gh}{1 + I/(mR^2)}} \]
+      The mass and the radius cancel: only the shape matters.</li>
+    <li>Which idea? For a speed after rolling some height, energy. For an acceleration at an instant, or a tension, \( \tau_\text{net} = I\alpha \) with \( F_\text{net} = ma \).</li>
+  </ul>
+  <!--VIDEO:todo|Rolling down a ramp: why the hoop always loses (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): roll a ball round the loop</h3>
+  <!--SIM:energy-track?track=loop&loop=circle&radius=4.5&rider=ball&hide=1-->
+  <ol class="steps">
+    <li>The loop has a radius of 4.5 m and its bottom is 0.6 m above the zero line. To stay on the track at the top, the ball needs \( v^2 \ge g r \) there.</li>
+    <li>The ball rolls without slipping, so part of its energy is spin. Predict the lowest <b>Start height</b> that gets it round.</li>
+    <li>Set the start height just above and just below your answer and press ▶ Run each time.</li>
+    <li>Click <b>Ice cube</b>. Predict how much lower it can start, then check.</li>
+  </ol>
+  <!--OPENSTAX:11.1-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a bucket on a windlass, the tensions around a heavy pulley, a ball rolling down a ramp, and a bowling ball’s energy.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: angular momentum</h2>
+  <p>A thrown ball keeps moving unless a force acts. Monday asks the same of a spinning skater, a diver and a planet.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Angular momentum</b> is rotation’s momentum, in kg·m²/s:
+      \[ L = I\omega \]
+      For a small mass moving at right angles to the line from the axis, \( L = mvr \).</li>
+    <li>A net outside torque changes it, just as a net force changes momentum: \( \tau_\text{net} = \dfrac{\Delta L}{\Delta t} \).</li>
+    <li><b>No net outside torque, no change:</b> \(L\) stays the same. If the object changes shape,
+      \[ I_i\,\omega_i = I_f\,\omega_f \]</li>
+    <li>Pull mass in toward the axis, \(I\) shrinks, so ω grows. A skater pulls in her arms and spins faster; a diver tucks to flip faster.</li>
+    <li>Gravity pulls a planet straight toward the Sun, so it has no lever arm about the Sun. The planet’s \( L = mvr \) stays the same: it moves fastest when it is closest.</li>
+    <li>Which idea for rotation? <b>Torque</b>: what starts or stops a rotation, or keeps something from tipping. <b>Angular momentum</b>: something spinning with nothing twisting it from outside. <b>Energy</b>: speeds at two heights, as in rolling.</li>
+  </ul>
+  <p><b>Example:</b> A diver leaves the board laid out, with \( I = 14\ \text{kg·m}^2 \), turning at 0.80 rev/s. She tucks to \( I = 4.0\ \text{kg·m}^2 \).</p>
+  <p>\[ \omega_f = \dfrac{I_i}{I_f}\,\omega_i = \dfrac{14}{4.0}\,(0.80\ \text{rev/s}) = 2.8\ \text{rev/s} \]</p>
+  <!--VIDEO:todo|Angular momentum: the spinning chair and the diver (Seth, 3 minutes or less)-->
+  <h3>2. A satellite with nothing twisting it</h3>
+  <!-- GAME WANTED: a spinning skater (or office chair with dumbbells): drag the arms in and out, predict ω after the change from I_i ω_i = I_f ω_f, and watch L stay put while K changes -->
+  <!--SIM:momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0-->
+  <ol class="steps">
+    <li>The satellite starts 7000 km from Earth’s centre, moving sideways at 8.00 km/s. That is a little too fast for a circle, so it swings out to 8980 km from the centre.</li>
+    <li>Gravity points at Earth’s centre, so nothing twists the satellite about it. Predict its speed at the far point from \( mvr \) staying the same.</li>
+    <li>Press ▶ Run and pause when the satellite is farthest from Earth. Read its speed in the table.</li>
+    <li>At home: sit on a spinning office chair holding two full water bottles at arm’s length. Predict what happens when you pull them in, then try it (gently).</li>
+  </ol>
+  <details class="calc"><summary>Calculus: torque is the rate of change of angular momentum</summary><div>
+    <p>Rotation’s version of \( \vec F = \dfrac{d\vec p}{dt} \), and the cross product that gives \( \vec L \) its direction:</p>
+    <p>\[ \vec\tau_\text{net} = \dfrac{d\vec L}{dt} \qquad \vec L = \vec r \times \vec p \]</p>
+  </div></details>
+  <!--OPENSTAX:11.3-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on angular momentum: a skater pulls in her arms, why a diver spins faster in a tuck, and a comet at the far end of its orbit.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \tau_\text{net} = I\alpha \)</li>
+    <li>Rolling without slipping: \( v = R\omega \), \( K = \tfrac12 mv^2 + \tfrac12 I\omega^2 \).</li>
+    <li>\( L = I\omega \); a point mass going round: \( L = mvr \).</li>
+    <li>No net outside torque: \(L\) is kept, \( I_i\omega_i = I_f\omega_f \).</li>
+    <li>Torque to start, stop or keep from tipping; angular momentum when nothing twists it; energy for rolling speeds.</li>
+  </ul>
+</section>

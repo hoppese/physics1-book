@@ -1,0 +1,111 @@
+<!--QUESTION:Force, energy, momentum, torque or angular momentum: when something turns, balances or orbits, which idea do you reach for?-->
+<!-- Homework 37: after class 37 (Orbits, Kepler's laws & gravitational energy), before class 38 (Test 4: Rotation & Gravity).
+     A test-preparation page: "Look back" is a checklist of the unit's skills, each with one sim, drill or practice problem.
+     No new idea, so no "Get ready". The next class is a Friday, but it is the test, so there is no Paddy teaser.
+     Nothing here may resemble or reveal the test. Graded questions (7 mixed review): moodle/src/hw37.py.
+     Sim options checked in the sources: energy-track (track, rider, hide), keplers-laws (no URL options: tabs and fields only),
+     center-of-mass (m1..m3, x1..y3, hide), universal-gravitation (Random problem button), circular-motion (s=orbit, height). -->
+<section id="back">
+  <h2>Look back: the whole rotation and gravity unit</h2>
+  <p>Friday is Test 4. Work down this checklist and ask, for each skill, whether you could do it with your notes closed.</p>
+  <ul class="know">
+    <li><b>Which idea?</b> Torque: what starts, stops or prevents a rotation. Angular momentum: something spinning with nothing twisting it from outside. Energy: speeds at two heights, with rolling included. Force: balance, or the pull that bends an orbit.</li>
+    <li><b>Rotational kinematics:</b> \( \omega = \omega_0 + \alpha t \), \( \theta = \omega_0 t + \tfrac12 \alpha t^2 \), and \( v = r\omega \) at the rim.</li>
+    <li><b>Torque:</b> \( \tau = rF\sin\theta \); only the part of the force perpendicular to \(r\) twists.</li>
+    <li><b>Moment of inertia and rolling:</b> \( K = \tfrac12 mv^2 + \tfrac12 I\omega^2 \) with \( v = R\omega \). The more of \(I\) is far from the axis, the slower it rolls.</li>
+    <li><b>Newton’s 2nd law for rotation:</b> \( \tau_\text{net} = I\alpha \).</li>
+    <li><b>Angular momentum:</b> \( L = I\omega \), constant with no outside torque.</li>
+    <li><b>Static equilibrium:</b> \( \sum \vec F = 0 \) and \( \sum \tau = 0 \); pivot at an unknown force.</li>
+    <li><b>Gravitation:</b> \( F = \dfrac{G\,m_1 m_2}{r^2} \) and \( g = \dfrac{GM}{r^2} \).</li>
+    <li><b>Orbits:</b> \( v = \sqrt{\dfrac{GM}{r}} \), \( T = \dfrac{2\pi r}{v} \), \( T^2 \propto a^3 \), and escape at \( \sqrt{\dfrac{2GM}{r}} \).</li>
+  </ul>
+  <!--VIDEO:todo|Rotation and gravity in one sitting: which idea, which equation (Seth, 3 minutes or less)-->
+  <p>Below is one thing to practise for each skill. Spend your time on the ones that feel shaky.</p>
+
+  <h3>1. Which idea?</h3>
+  <!--SIM:drills/whichidea-->
+  <ol class="steps">
+    <li>Go for gold on <b>level 2</b>, <i>Add torque and angular momentum</i>: five ideas to choose from now.</li>
+    <li>Something kept from turning or tipping: torque. Spinning with nothing twisting it from outside: angular momentum.</li>
+    <li>Then try <b>level 3</b>, <i>Two steps: which order?</i>, to keep force, energy and momentum sharp.</li>
+  </ol>
+
+  <h3>2. Rotational kinematics</h3>
+  <!-- GAME WANTED: a rotational-kinematics game: a wheel spins up or down at constant α; predict the number of turns or the time to stop, first try scores (like Motion Lab's Reach the shelf) -->
+  <p>A fan blade starts from rest and speeds up at \( 4.5\ \text{rad/s}^2 \) for 3.0 s. Find its final angular speed, the number of turns it makes, and the speed of its tip, 0.25 m from the axis.</p>
+  <details class="deeper"><summary>Check your answer</summary><div>
+    <p>\( \omega = (4.5)(3.0) = 13.5\ \text{rad/s} \) and \( \theta = \tfrac12 (4.5)(3.0)^2 = 20.3\ \text{rad} \), which is \( \dfrac{20.3}{2\pi} = 3.2 \) turns. Tip speed: \( v = r\omega = (0.25\ \text{m})(13.5\ \text{rad/s}) = 3.4\ \text{m/s} \).</p>
+  </div></details>
+
+  <h3>3. Torque</h3>
+  <p>You push a 0.80 m wide door at its handle with 30 N. Find the torque when you push straight at the door, and when your push makes a 40° angle with the door’s surface.</p>
+  <details class="deeper"><summary>Check your answer</summary><div>
+    <p>Straight on: \( \tau = (0.80\ \text{m})(30\ \text{N}) = 24\ \text{N·m} \). At 40°: \( \tau = (0.80)(30)\sin 40^\circ = 15\ \text{N·m} \).</p>
+  </div></details>
+
+  <h3>4. Rolling and energy</h3>
+  <!--SIM:energy-track?track=valley&rider=ice-->
+  <ol class="steps">
+    <li>An ice cube slides, without friction, down into the valley. Then a solid ball (\( I = \tfrac25 mR^2 \)) rolls from the same spot.</li>
+    <li>Predict: which is faster at the bottom, and by what factor? Use \( mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2 \).</li>
+    <li>Run the ice cube, then pick <b>Ball</b> and run again. Then try <b>Hollow ball</b>.</li>
+  </ol>
+
+  <h3>5. Newton’s 2nd law for rotation</h3>
+  <p>A string wrapped round a pulley (a solid disk, 1.5 kg, radius 0.12 m, \( I = \tfrac12 MR^2 \)) is pulled with a steady 4.0 N. Find the pulley’s angular acceleration.</p>
+  <details class="deeper"><summary>Check your answer</summary><div>
+    <p>\( I = \tfrac12 (1.5)(0.12)^2 = 0.0108\ \text{kg·m}^2 \) and \( \tau = (0.12\ \text{m})(4.0\ \text{N}) = 0.48\ \text{N·m} \), so \( \alpha = \dfrac{\tau}{I} = 44\ \text{rad/s}^2 \).</p>
+  </div></details>
+
+  <h3>6. Angular momentum</h3>
+  <!--SIM:keplers-laws-->
+  <ol class="steps">
+    <li>Choose <b>2nd · Equal Areas</b>. Nothing twists a planet about the Sun, so its angular momentum \(mvr\) is the same all the way round.</li>
+    <li>Set the eccentricity to 0.40. Then \( r_\text{min} = a(1 - e) \) and \( r_\text{max} = a(1 + e) \).</li>
+    <li>Predict the speed ratio \( \dfrac{v_\text{peri}}{v_\text{aph}} \) from \( v_\text{peri}\, r_\text{min} = v_\text{aph}\, r_\text{max} \). Then compare it with the <b>Speed ratio</b> in the results.</li>
+  </ol>
+
+  <h3>7. Static equilibrium</h3>
+  <!--SIM:center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1-->
+  <ol class="steps">
+    <li>A light rod holds 3 kg at \(x = 2\) m, 1.5 kg at \(x = 5\) m and 2 kg at \(x = 8\) m. Where must a single support go? Use torques about the support.</li>
+    <li>Then find the force that support pushes up with. Tap the hidden \(x_{cm}\) to check the position.</li>
+  </ol>
+
+  <h3>8. Gravitation</h3>
+  <!--SIM:universal-gravitation-->
+  <ol class="steps">
+    <li>Press <b>Random problem</b>. Calculate the force between the two planets, then tap the hidden value to check.</li>
+    <li>Before the next one, predict how the force changes when you drag the second planet to twice the distance.</li>
+  </ol>
+
+  <h3>9. Orbits and Kepler’s third law</h3>
+  <!--SIM:keplers-laws-->
+  <ol class="steps">
+    <li>Choose <b>3rd · Periods</b> and set \( M = 6\times10^{24}\ \text{kg} \), \( a = 12\times10^{6}\ \text{m} \) and \( e = 0 \). Calculate the period in minutes, then check it.</li>
+    <li>Predict the period when \(a\) doubles to \(24\times10^{6}\) m. Then predict what happens to the period when you change only \(e\).</li>
+  </ol>
+
+  <h3>10. Escape</h3>
+  <!--SIM:circular-motion?s=orbit&height=1000-->
+  <ol class="steps">
+    <li>A satellite circles 1000 km up. Calculate its circular speed and its escape speed, \( \sqrt{2} \) times bigger.</li>
+    <li>Set the speed just below your escape speed and run it, then just above. Does it come back?</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–7</b> are a mixed review of the unit, one skill at a time.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me: the rotation and gravity unit</h2>
+  <ul>
+    <li>\( \omega = \omega_0 + \alpha t \qquad \theta = \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \)</li>
+    <li>\( v = r\omega \qquad a_t = r\alpha \); one turn is \(2\pi\) rad.</li>
+    <li>\( \tau = rF\sin\theta \qquad \tau_\text{net} = I\alpha \qquad I = \sum m r^2 \)</li>
+    <li>\( K_\text{rot} = \tfrac12 I\omega^2 \); rolling without slipping: \( v = R\omega \).</li>
+    <li>\( L = I\omega \), constant when there is no outside torque.</li>
+    <li>Static equilibrium: \( \sum \vec F = 0 \) and \( \sum \tau = 0 \).</li>
+    <li>\( F = \dfrac{G\,m_1 m_2}{r^2} \qquad g = \dfrac{GM}{r^2} \qquad G = 6.67\times10^{-11}\ \text{N·m}^2/\text{kg}^2 \)</li>
+    <li>Circular orbit: \( v = \sqrt{\dfrac{GM}{r}} \), \( T = \dfrac{2\pi r}{v} \); escape: \( v = \sqrt{\dfrac{2GM}{r}} \).</li>
+    <li>Kepler: ellipses with the Sun at a focus; equal areas in equal times; \( T^2 \propto a^3 \).</li>
+  </ul>
+</section>

@@ -1,0 +1,78 @@
+<!-- Homework 10: after class 10 (Test 1: Kinematics), before class 11 (Force, Newton's 1st law & free-body diagrams).
+     After a test: a short "Look back" (nothing about the test itself), and "Get ready" carries the page.
+     Graded questions: moodle/src/hw10.py (1-2 light review, 3-7 get ready). -->
+<!--QUESTION:What causes a change in motion?-->
+<section id="back">
+  <h2>Look back: kinematics comes with you</h2>
+  <p>The test is done, but kinematics is not. From now on, forces will tell you the acceleration, and the same equations take it from there.</p>
+  <ul class="know">
+    <li>The acceleration is what links forces to motion. Kinematics turns it into velocities and positions.</li>
+    <li>Constant acceleration:
+      \[ v = v_0 + a t \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \qquad v^2 = v_0^2 + 2a\,(x - x_0) \]</li>
+    <li>Acceleration and velocity can point different ways. Slowing down means \(\vec a\) points against \(\vec v\).</li>
+  </ul>
+  <!--VIDEO:todo|From kinematics to forces: the acceleration is the link (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): the top of the toss</h3>
+  <!--SIM:motion-lab?activity=toss&game=free-->
+  <ol class="steps">
+    <li>Toss the ball and pause it at the very top.</li>
+    <li>Read \(v_y\) and \(a_y\) there. One is zero; the other is not.</li>
+    <li>Keep that in mind for Wednesday: if nothing pushed or pulled on the ball, its velocity would not change. So what is still pulling?</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–2</b> are light review: a stopping distance and the direction of an acceleration.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: forces and Newton’s first law</h2>
+  <p>Kinematics describes motion. Wednesday starts the question of <b>why</b> things move the way they do.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>A <b>force</b> is a push or a pull by one object on another. It is a vector, measured in newtons (N).</li>
+    <li>Every force has an <b>agent</b>: the thing doing the pushing or pulling. If you cannot name the agent, it is not a force.</li>
+    <li><b>Contact forces</b> need touching; a <b>long-range force</b> (gravity) does not.</li>
+    <li><b>Newton’s first law:</b> if the net force on an object is zero, its velocity stays constant. At rest stays at rest; moving stays moving, in a straight line at a steady speed.
+      \[ \vec F_\text{net} = \sum \vec F = 0 \quad\Longleftrightarrow\quad \vec v \text{ constant} \]</li>
+    <li>So motion does not need a force. A <b>change</b> in motion does.</li>
+  </ul>
+  <h3>The catalogue of forces</h3>
+  <ul class="know">
+    <li><b>Weight</b> \(\vec w\): the pull of the Earth, straight down, of size \( w = mg \).</li>
+    <li><b>Normal force</b> \(\vec n\): a surface pushing on an object, perpendicular to the surface. Its size is whatever stops the object sinking in.</li>
+    <li><b>Tension</b> \(\vec T\): a rope or string pulling, along the rope, away from the object.</li>
+    <li><b>Friction</b> \(\vec f\): a surface pushing along itself. It opposes slipping between the surfaces, which is not always the same as opposing the motion.</li>
+    <li><b>Applied force</b> \(\vec F\): a push or pull by a hand or similar agent.</li>
+  </ul>
+  <!-- GAME WANTED: static friction forward: a walker or a car's drive wheel, predict which way friction from the ground points before Go (forward), then see it cause the forward acceleration -->
+  <h3>Drawing a free-body diagram</h3>
+  <ol class="steps">
+    <li>Pick <b>one</b> object. Draw it as a dot.</li>
+    <li>Go round everything that touches it: each contact gives a force. Then add the weight.</li>
+    <li>Draw each force as an arrow starting on the dot, pointing the way it acts, labelled with its symbol.</li>
+    <li>Leave out forces the object exerts on other things. Only forces <b>on</b> your object go in.</li>
+  </ol>
+  <p><b>Example:</b> A 3.0 kg lamp hangs at rest from a cord. Its diagram has two arrows: \(\vec T\) up and \(\vec w\) down. It is at rest, so the net force is zero and the two match:</p>
+  <p>\[ T = w = mg = (3.0\ \text{kg})(9.8\ \text{m/s}^2) = 29\ \text{N} \]</p>
+  <!--VIDEO:todo|Catalogue of forces (Seth, recorded: upload to YouTube)-->
+  <!--VIDEO:todo|Free-body diagrams (Seth, recorded: upload to YouTube)-->
+  <h3>2. Which way does it point? Five in a row</h3>
+  <!--SIM:drills/forces-->
+  <ol class="steps">
+    <li>Master <b>level 1</b>, <i>Name it and aim it</i>: draw the one force named on each picture.</li>
+    <li>Then try <b>level 3</b>, <i>The net force</i>, until you meet a ball at the top of its toss. Its velocity is zero there, as in the Try it above: is the net force?</li>
+    <li>A miss only resets the count. Read the reason, then go again.</li>
+  </ol>
+  <!--OPENSTAX:5.7-->
+  <p class="moodle-note">In Moodle, <b>questions 3–7</b> are on forces, the first law and free-body diagrams, and a crate pushed across a rough floor. The drill counts separately, once it is in Moodle.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>A force is a push or pull by an agent, measured in newtons (N).</li>
+    <li>Newton’s first law: \( \vec F_\text{net} = 0 \) means constant velocity (rest included), and the other way round.</li>
+    <li>Weight: \( w = mg \), straight down.</li>
+    <li>The forces: \(\vec w\) weight, \(\vec n\) normal (perpendicular to the surface), \(\vec T\) tension (along the rope), \(\vec f\) friction (along the surface), \(\vec F\) applied.</li>
+    <li>Free-body diagram: one object, forces <b>on</b> it only, each arrow from the dot.</li>
+    <li>Constant acceleration: \( v^2 = v_0^2 + 2a\,(x - x_0) \) and its two partners still hold.</li>
+  </ul>
+</section>

@@ -1,0 +1,70 @@
+<!-- Homework 3: after class 3 (Acceleration & the constant-acceleration equations), before class 4 (Free fall & problem-solving practice).
+     Self-contained: everything a student needs is on this page; OpenStax is only an optional "dig deeper".
+     The Toss games are Motion Lab's activity=toss (being built 2026-11-30). Graded questions: moodle/src/hw03.py. -->
+<!--QUESTION:If the acceleration never changes, can you predict the whole motion?-->
+<section id="back">
+  <h2>Look back: the constant-acceleration equations</h2>
+  <ul class="know">
+    <li>When the acceleration is <b>constant</b>, three equations describe the whole motion:
+      \[ v = v_0 + a t \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \qquad v^2 = v_0^2 + 2a\,(x - x_0) \]</li>
+    <li>The first is the slope of the v–t line; the second is the area under it; the third combines them to get rid of \(t\).</li>
+    <li><b>Pick the equation by what you don’t know and don’t care about.</b> No time given or asked for? Use the third.</li>
+    <li>Choose a positive direction first and keep the signs: a car braking while moving in +x has a negative \(a\).</li>
+    <li>“From rest” means \(v_0 = 0\). “Stops” means \(v = 0\) at the end.</li>
+  </ul>
+  <details class="calc"><summary>Calculus: where the equations come from</summary><div>
+    <p>Start from a constant acceleration and integrate twice: \( v = v_0 + \displaystyle\int_0^t a\,dt' = v_0 + a t \), then \( x = x_0 + \displaystyle\int_0^t (v_0 + a t')\,dt' = x_0 + v_0 t + \tfrac12 a t^2 \). Eliminating \(t\) between them gives the third. The algebra version is the same thing drawn as the slope and the area of the v–t line.</p>
+  </div></details>
+  <p><b>Example:</b> A car moving at 15 m/s brakes steadily at 5.0 m/s². How far does it go before it stops?</p>
+  <p>No time is given or asked for, so use the third equation:
+    \( 0 = (15\ \text{m/s})^2 + 2\,(-5.0\ \text{m/s}^2)\,\Delta x \), and \( \Delta x = \dfrac{225\ \text{m}^2/\text{s}^2}{10\ \text{m/s}^2} = 22.5\ \text{m} \).</p>
+  <!--VIDEO:todo|Choosing the right constant-acceleration equation (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded)</h3>
+  <!--SIM:motion-lab?activity=cars-->
+  <ol class="steps">
+    <li>Choose <i>Police chase</i>. Before you press Run, predict when the police car catches the speeder, and where.</li>
+    <li>Write your prediction down, then run it.</li>
+    <li>Try <i>Just miss the bus</i>. How do the graphs show that the runner never catches it?</li>
+  </ol>
+  <!--OPENSTAX:3.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a stopping distance, a distance from rest, a chase, and choosing an equation.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: free fall</h2>
+  <p>Monday is about things that fly up and fall down with nothing but gravity acting on them. It is constant acceleration again, with one number you already know.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Near the Earth’s surface, without air resistance, <b>everything</b> falls with the same acceleration, \(g = 9.8\ \text{m/s}^2\), downward, whatever its mass.</li>
+    <li>With \(y\) measured upward, \(a_y = -g\) the whole time: on the way up, at the top, and on the way down.</li>
+    <li><b>At the top, \(v_y = 0\)</b> for an instant, but the acceleration is still \(-g\). That one fact solves most “how high” problems.</li>
+    <li>The flight is <b>symmetric</b>: a ball thrown up at 6 m/s comes back down past the hand at 6 m/s, and takes as long to come down as to go up.</li>
+  </ul>
+  <p><b>Example:</b> You toss a ball straight up at 6.0 m/s. At the top \(v_y = 0\), so \( 0 = (6.0\ \text{m/s})^2 - 2\,(9.8\ \text{m/s}^2)\,\Delta y \), giving
+    \( \Delta y = \dfrac{36\ \text{m}^2/\text{s}^2}{19.6\ \text{m/s}^2} \approx 1.8\ \text{m} \) above your hand, reached after \( \dfrac{6.0\ \text{m/s}}{9.8\ \text{m/s}^2} \approx 0.61\ \text{s} \).</p>
+  <details class="calc"><summary>Calculus: the top of the flight is where dy/dt = 0</summary><div>
+    <p>\( y(t) = y_0 + v_0 t - \tfrac12 g t^2 \) is a parabola. Its maximum is where \( \dfrac{dy}{dt} = v_0 - g t = 0 \), at \( t = \dfrac{v_0}{g} \): the same “\(v_y = 0\) at the top” the algebra uses.</p>
+  </div></details>
+  <!--VIDEO:todo|Free fall with spreadsheets (Seth, recorded Jan 2026: upload to YouTube)-->
+  <h3>2. Just reach the shelf</h3>
+  <!--SIM:motion-lab?activity=toss&game=shelf-->
+  <ol class="steps">
+    <li>A shelf sits some height above your hand. Work out the launch speed that makes the ball <b>just</b> reach it, type it in, then toss. Only your first toss at each shelf counts, so calculate before you throw.</li>
+    <li>Watch the v–t graph during the flight. What is its slope? Does it change at the top?</li>
+    <li>Try a new shelf twice as high. Do you need twice the launch speed? (Check before you toss.)</li>
+    <li>For a challenge: switch to <i>Mystery planet</i>, read the graphs of a toss, and work out that planet’s g.</li>
+  </ol>
+  <!--OPENSTAX:3.5-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the idea above and the shelf.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>For constant acceleration: \( v = v_0 + a t \)</li>
+    <li>\( x = x_0 + v_0 t + \tfrac12 a t^2 \)</li>
+    <li>\( v^2 = v_0^2 + 2a\,(x - x_0) \)</li>
+    <li>Free fall: \( a_y = -g \) with \( g = 9.8\ \text{m/s}^2 \), the same for every mass.</li>
+    <li>At the top of a toss \( v_y = 0 \), but the acceleration is still \(-g\).</li>
+  </ul>
+</section>

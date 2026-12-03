@@ -1,0 +1,66 @@
+<!-- Homework 15: after class 15 (Drag & terminal speed), before class 16 (Newton's 3rd law & interacting objects).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw15.py. -->
+<!--QUESTION:When you push on something, what pushes back?-->
+<section id="back">
+  <h2>Look back: drag and terminal speed</h2>
+  <ul class="know">
+    <li>Drag points opposite the velocity and grows with speed:
+      \[ D = \tfrac12\, C \rho A v^2 \qquad \rho_\text{air} = 1.2\ \text{kg/m}^3 \]</li>
+    <li>Because of the \(v^2\): twice the speed, four times the drag. Half the speed, a quarter of the drag.</li>
+    <li>Falling from rest: the acceleration starts at \(g\) and shrinks as drag grows. The velocity graph starts steep and flattens out.</li>
+    <li>At terminal speed, drag equals weight, the net force is zero and the velocity stays constant:
+      \[ v_t = \sqrt{\dfrac{2mg}{C\rho A}} \]</li>
+    <li>Same shape, four times the mass: twice the terminal speed (the \(m\) is under a square root). A bigger area gives a smaller terminal speed: that is how a parachute works.</li>
+  </ul>
+  <!--VIDEO:todo|Terminal speed: coffee filters and a skydiver, worked through (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): build a terminal speed</h3>
+  <!-- GAME WANTED: drop objects with drag (choose mass, area, shape; coffee filters, a skydiver opening a chute); predict the terminal speed, then drop and read the v–t graph -->
+  <!--SIM:motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4:1,0:4-->
+  <ol class="steps">
+    <li>The cart stands in for a falling object. Each piece of the a–t graph adds \( a\,\Delta t \) to the velocity.</li>
+    <li>Build a fall that reaches a terminal speed of <b>7.5 m/s</b>: use pieces 1 s long, make each acceleration smaller than the one before, and end with \( a = 0 \). Add pieces with <b>+ Add a piece</b> (up to six).</li>
+    <li>Press ▶ Run and check the final velocity. Then sketch what the v–t graph would look like if drag were twice as strong.</li>
+  </ol>
+  <!--OPENSTAX:6.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: drag on a car, doubling the speed, a baseball’s terminal speed, and stacked coffee filters.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: Newton’s 3rd law</h2>
+  <p>Monday is about what happens when two objects push or pull on each other. The forces always come in pairs.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>If object A pushes or pulls on object B, then B pushes or pulls back on A, equally hard and in the opposite direction:
+      \[ \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \]</li>
+    <li>The two forces of a pair are the same <b>type</b> (both contact, both gravity, both friction) and act at the same time.</li>
+    <li>They act on <b>different objects</b>, so they never cancel in one free-body diagram. Draw each object on its own.</li>
+    <li>A book rests on a table. Its weight and the table’s normal force are equal and opposite, but they are <b>not</b> a pair: both act on the book. The partner of the book’s weight is the book’s gravitational pull on the Earth.</li>
+    <li>Walking again: your foot pushes the floor backward (friction on the floor). The floor pushes your foot forward (friction on you). That forward one is what speeds you up.</li>
+    <li>Equal forces do not mean equal accelerations. A truck and a bug feel the same force in a crash; the bug, with far less mass, gets the huge acceleration.</li>
+  </ul>
+  <p><b>Example:</b> A 9.0 N push moves a 3.0 kg block, which pushes a 1.5 kg block ahead of it across a frictionless floor. Both share one acceleration:</p>
+  <p>\[ a = \dfrac{9.0\ \text{N}}{4.5\ \text{kg}} = 2.0\ \text{m/s}^2 \qquad F_{1\text{ on }2} = (1.5\ \text{kg})(2.0\ \text{m/s}^2) = 3.0\ \text{N} \]</p>
+  <p>So the front block pushes back on the rear block with 3.0 N. Check the rear block: \( 9.0\ \text{N} - 3.0\ \text{N} = (3.0\ \text{kg})(2.0\ \text{m/s}^2) \).</p>
+  <!--VIDEO:todo|Intro to Newton’s 3rd law (Seth, recorded: upload to YouTube)-->
+  <!--VIDEO:todo|Pushing two blocks (Seth, recorded: upload to YouTube)-->
+  <h3>2. Find the pairs</h3>
+  <!--SIM:drills/forces-->
+  <ol class="steps">
+    <li>Master <b>level 4</b>, <i>Pairs: Newton’s third law</i>. The orange arrow is the force on A by B; draw its partner, the force on B by A, from the dot on the other object.</li>
+    <li>The partner acts on the <b>other</b> object, with the same size, the opposite direction and the same type.</li>
+    <li>Watch for the book on a table: the partner of the table’s push on the book is the book’s push on the table, not the book’s weight. A miss only resets the count.</li>
+  </ol>
+  <!--OPENSTAX:5.5-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the 3rd law: a truck and a bug, two blocks pushed together, and the partner of a weight. The drill counts separately, once it is in Moodle.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Drag: \( D = \tfrac12 C\rho A v^2 \), opposite the velocity.</li>
+    <li>At terminal speed, \( D = mg \) and \( v_t = \sqrt{\dfrac{2mg}{C\rho A}} \).</li>
+    <li>\( \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \): same size, opposite direction, same type, on different objects.</li>
+    <li>A 3rd-law pair never appears on the same free-body diagram.</li>
+  </ul>
+</section>

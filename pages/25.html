@@ -1,0 +1,75 @@
+<!--QUESTION:Why does bending your knees when you land save your bones, when it does not change how much you have to stop?-->
+<!-- Homework 25: after class 25 (Elastic potential energy (Hooke's law) & power), before class 26 (Impulse & momentum).
+     Unit question (energy and momentum): what stays the same when everything else changes? Which idea do you use when?
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw25.py. Forces Lab "hanging" preset (1.6 kg, k = 40 N/m) and Momentum Lab "chase" preset
+     (0.4 kg at 0.9 m/s, 0.6 kg at 0.3 m/s, bouncy) checked against their sources. -->
+<section id="back">
+  <h2>Look back: springs and power</h2>
+  <ul class="know">
+    <li>Hooke’s law: \( F_\text{sp} = k\,\Delta x \), pulling back toward the natural length.</li>
+    <li>Elastic potential energy, stretched or squeezed:
+      \[ U_s = \tfrac12 k\,(\Delta x)^2 \]</li>
+    <li>A spring launcher turns \(U_s\) into \(K\): \( \tfrac12 k (\Delta x)^2 = \tfrac12 m v^2 \). With gravity too, keep every term: \( K + U_g + U_s \) stays the same.</li>
+    <li>Power is the rate of energy transfer: \( P = \dfrac{\Delta E}{\Delta t} \), and \( P = F v \) for a steady force. 1 W = 1 J/s.</li>
+  </ul>
+  <!--VIDEO:todo|A spring launcher and a hanging spring, by energy (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): how far does it drop?</h3>
+  <!--SIM:forces-lab?preset=hanging-->
+  <ol class="steps">
+    <li>A 1.6 kg block hangs from a spring with \( k = 40\ \text{N/m} \). It is let go from rest with the spring at its natural length.</li>
+    <li>First, the force idea: where would it hang at rest? (There \( k\,\Delta x = m g \).)</li>
+    <li>Now the energy idea: predict how far it drops before it turns around. At that point \(K = 0\), so the lost \(U_g\) has all gone into \(U_s\).</li>
+    <li>Press ▶ Run and watch the <b>Energy</b> graph. Did it stop where you said? Compare with the rest position.</li>
+  </ol>
+  <!--OPENSTAX:7.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a spring launcher, a lift motor’s power, the hanging spring above, and a trampoline.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: impulse and momentum</h2>
+  <p>A bat hits a ball, a foot hits the ground, a car hits a wall. The forces are huge, brief and impossible to measure moment by moment, so Wednesday uses a new idea that skips them.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Momentum</b> is mass times velocity. It is a vector, pointing the way the object moves:
+      \[ \vec p = m\vec v \qquad \text{units: kg·m/s} \]</li>
+    <li>A force acting for a time gives an <b>impulse</b>. For a force that changes, use the average force, or the area under the force–time graph:
+      \[ \vec J = \vec F_\text{avg}\,\Delta t \]</li>
+    <li><b>Impulse–momentum theorem:</b> the impulse is the change in momentum,
+      \[ \vec J = \Delta\vec p = m\vec v_f - m\vec v_i \]</li>
+    <li>Signs matter. A ball that <b>bounces back</b> changes its momentum more than one that just stops: the change is \( m(v_i + v_f) \), not \( m v_i \).</li>
+    <li>Same change in momentum, longer time: smaller force. That is the job of bent knees, airbags, helmets and crumple zones.</li>
+    <li><b>Which idea?</b> Momentum, for a <b>short, violent interaction</b> whose forces you cannot know. You need only the velocities before and after.</li>
+  </ul>
+  <p><b>Example:</b> A 70 kg person lands at 4.4 m/s. With stiff legs they stop in 0.010 s; bending the knees stretches that to 0.20 s.</p>
+  <p>\[ F_\text{avg} = \dfrac{\Delta p}{\Delta t} = \dfrac{(70\ \text{kg})(4.4\ \text{m/s})}{0.010\ \text{s}} = 31\ \text{kN} \qquad\text{versus}\qquad \dfrac{(70\ \text{kg})(4.4\ \text{m/s})}{0.20\ \text{s}} = 1.5\ \text{kN} \]</p>
+  <p>The momentum to lose is the same; twenty times the time gives a twentieth of the force. (These are net forces; the floor pushes with \(mg\) more.)</p>
+  <!--VIDEO:todo|Impulse: why airbags and bent knees work (Seth, 3 minutes or less)-->
+  <h3>2. Impulse on a force graph</h3>
+  <!-- GAME WANTED: a landing game: a falling person or egg, students choose the stopping time (stiff legs, bent knees, a mat) and predict the peak force before it lands; the force-time graph shows the same area each time but a different height -->
+  <!--SIM:momentum-lab?mode=track&preset=chase&hide=1-->
+  <ol class="steps">
+    <li>Cart A (0.4 kg, 0.9 m/s) catches up with cart B (0.6 kg, 0.3 m/s) and bounces off its spring bumper. The values are hidden.</li>
+    <li>Predict: does A’s momentum go up or down? Does B’s? Which way does the impulse on each one point?</li>
+    <li>Press ▶ Run, then <b>Show values</b>. Choose the <b>Force</b> graph: the shaded area under each curve is that cart’s impulse.</li>
+    <li>Compare each impulse with that cart’s change in momentum in the table. What do you notice about the two impulses?</li>
+  </ol>
+  <details class="calc"><summary>Calculus: impulse as an integral</summary><div>
+    <p>Newton’s 2nd law in its original form is \( \vec F_\text{net} = \dfrac{d\vec p}{dt} \). Integrate over the collision:</p>
+    <p>\[ \vec J = \int_{t_i}^{t_f} \vec F_\text{net}\, dt = \vec p_f - \vec p_i \]</p>
+  </div></details>
+  <!--OPENSTAX:9.2-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on impulse: a ball bouncing off a wall, landing with bent knees, and what an airbag really changes.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( F_\text{sp} = k\,\Delta x \) and \( U_s = \tfrac12 k\,(\Delta x)^2 \).</li>
+    <li>\( P = \dfrac{\Delta E}{\Delta t} = F v \), in watts.</li>
+    <li>\( \vec p = m\vec v \), a vector, in kg·m/s.</li>
+    <li>\( \vec J = \vec F_\text{avg}\,\Delta t = \Delta\vec p \): the area under a force–time graph.</li>
+    <li>Same \( \Delta p \), longer \( \Delta t \): smaller force.</li>
+    <li>Momentum: short, violent interactions whose forces you cannot know.</li>
+  </ul>
+</section>

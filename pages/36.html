@@ -1,0 +1,65 @@
+<!--QUESTION:Why does an orbiting astronaut float, if gravity is still pulling on her almost as hard as on the ground?-->
+<!-- Homework 36: after class 36 (Newton's law of universal gravitation), before class 37 (Orbits, Kepler's laws & gravitational energy).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw36.py. Momentum Lab's Space world (preset moon) and Circular Motion's satellite (s=orbit; height in km,
+     speed in km/s; the speed starts at the circular value) checked against tools/momentum-lab and tools/circular-motion sources. -->
+<section id="back">
+  <h2>Look back: universal gravitation</h2>
+  <ul class="know">
+    <li>Every pair of masses attracts:
+      \[ F = \dfrac{G\,m_1 m_2}{r^2} \qquad G = 6.67\times10^{-11}\ \text{N·m}^2/\text{kg}^2 \]</li>
+    <li>The two forces are equal and opposite, however different the masses. The lighter one just accelerates more.</li>
+    <li>On a planet’s surface, \( g = \dfrac{GM}{R^2} \). It depends on the planet, not on you.</li>
+    <li>Higher up, \(g\) is smaller: at a distance \(r\) from the centre, \( g = \dfrac{GM}{r^2} \). At the space station’s height, 400 km up, it is still \(8.7\ \text{m/s}^2\).</li>
+  </ul>
+  <!--VIDEO:todo|Where g = 9.8 m/s² comes from (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): who pulls harder?</h3>
+  <!--SIM:momentum-lab?mode=space&preset=moon-->
+  <ol class="steps">
+    <li>The Earth and the Moon, pulling on each other by gravity. The Earth has 81 times the Moon’s mass.</li>
+    <li>Before you load it, predict: which pull is bigger, the Earth’s on the Moon or the Moon’s on the Earth?</li>
+    <li>Load the sim and compare the two force arrows (<b>Forces</b> is on). Then press ▶ Run.</li>
+    <li>Does the Earth move? Zoom in on it and watch. Both go round a shared point, their centre of mass.</li>
+  </ol>
+  <!--OPENSTAX:13.2-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: g on Mars, g at the space station’s height, who pulls harder, and scaling the force.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: orbits</h2>
+  <p>An astronaut on the space station floats, yet gravity there is 89 % as strong as on the ground. Wednesday explains why.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Newton’s cannon.</b> Fire a ball sideways from a mountain top: it falls and lands. Fire it faster and it lands farther away. Fast enough, the Earth’s surface curves away as fast as the ball falls, and it never lands. That is an orbit.</li>
+    <li>In a circular orbit, gravity is the only force, and it supplies the centripetal force:
+      \[ \dfrac{GMm}{r^2} = \dfrac{mv^2}{r} \qquad\Rightarrow\qquad v = \sqrt{\dfrac{GM}{r}} \]
+      The satellite’s mass cancels: a wrench and a space station orbit together.</li>
+    <li>The time for one orbit: \( T = \dfrac{2\pi r}{v} \). Higher orbits are slower and take longer.</li>
+    <li><b>Weightless is not gravity-free.</b> The astronaut and the station fall together with the same acceleration, so the floor does not push on her. A scale under her reads \( n = m(g + a_y) = 0 \), just like an elevator in free fall.</li>
+    <li>Slower than \( \sqrt{GM/r} \): gravity wins and it falls inward. Faster: it swings outward on an ellipse. At \( \sqrt{2GM/r} \) or more it escapes.</li>
+  </ul>
+  <p><b>Example:</b> The space station orbits 400 km up, so \( r = 6.37\times10^{6} + 0.40\times10^{6} = 6.77\times10^{6}\ \text{m} \). With \( M_E = 5.97\times10^{24}\ \text{kg} \):</p>
+  <p>\[ v = \sqrt{\dfrac{(6.67\times10^{-11})(5.97\times10^{24})}{6.77\times10^{6}\ \text{m}}} = 7670\ \text{m/s} \qquad T = \dfrac{2\pi (6.77\times10^{6}\ \text{m})}{7670\ \text{m/s}} = 5550\ \text{s} \approx 92\ \text{min} \]</p>
+  <!--VIDEO:todo|Falling all the way round: why astronauts float (Seth, 3 minutes or less)-->
+  <h3>2. Too slow, too fast</h3>
+  <!-- GAME WANTED: Newton's cannon: a cannon on a mountain on a small planet; set the launch speed to land on a target, then to orbit, then to escape, predict-first with only the first shot scoring -->
+  <!--SIM:circular-motion?s=orbit&height=400-->
+  <ol class="steps">
+    <li>A satellite 400 km up, at the circular speed. Press ▶ Run and watch one orbit. Read its period in the panel.</li>
+    <li>Predict: you lower the speed by about 9 %, to 7.0 km/s. A slightly lower circle, an ellipse, or worse? Set it and run.</li>
+    <li>Predict, then try 9.0 km/s. Where is the satellite closest to the Earth now?</li>
+    <li>Find the speed at which it never comes back. Compare it with \( \sqrt{2} \) times the circular speed.</li>
+  </ol>
+  <!--OPENSTAX:13.4-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on orbits: a satellite’s speed, why astronauts float, and the period, with the satellite sim.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( F = \dfrac{G\,m_1 m_2}{r^2} \) and \( g = \dfrac{GM}{r^2} \), with \(r\) from the centre.</li>
+    <li>Circular orbit: \( \dfrac{GMm}{r^2} = \dfrac{mv^2}{r} \), so \( v = \sqrt{\dfrac{GM}{r}} \).</li>
+    <li>Period: \( T = \dfrac{2\pi r}{v} \).</li>
+    <li>Floating in orbit means falling freely together, not “no gravity”.</li>
+  </ul>
+</section>

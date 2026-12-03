@@ -1,0 +1,74 @@
+<!-- Homework 5: after class 5 (Vectors & components), before class 6 (Motion in two dimensions).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw05.py. Class 6 is a Friday, so "Get ready" ends with the Paddy Friday teaser. -->
+<!--QUESTION:Can moving sideways change how fast something falls?-->
+<section id="back">
+  <h2>Look back: adding vectors with components</h2>
+  <ul class="know">
+    <li>To add vectors, add their components. If \( \vec R = \vec A + \vec B \):
+      \[ R_x = A_x + B_x \qquad R_y = A_y + B_y \]</li>
+    <li>To subtract, flip the signs of the second vector’s components: \( \vec A - \vec B \) has x-component \( A_x - B_x \).</li>
+    <li>Then rebuild the vector: \( R = \sqrt{R_x^2 + R_y^2} \) and \( \tan\theta = \dfrac{R_y}{R_x} \).</li>
+    <li><b>Check the quadrant.</b> A calculator’s \( \tan^{-1} \) only gives angles between −90° and +90°. If \(R_x\) is negative, add 180°.</li>
+    <li>An angle marked from the y-axis swaps sine and cosine. The side next to the angle always gets the cosine.</li>
+  </ul>
+  <p><b>Example:</b> You walk 40 m east, then 25 m at 60° north of west. With x east and y north:</p>
+  <p>\[ R_x = 40\ \text{m} - (25\ \text{m})\cos 60^\circ = 27.5\ \text{m} \qquad R_y = (25\ \text{m})\sin 60^\circ = 21.7\ \text{m} \]</p>
+  <p>\[ R = \sqrt{(27.5\ \text{m})^2 + (21.7\ \text{m})^2} = 35.0\ \text{m} \qquad \theta = \tan^{-1}\dfrac{21.7}{27.5} = 38^\circ \text{ north of east} \]</p>
+  <!--VIDEO:todo|Adding two vectors by components (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): find the components</h3>
+  <!--SIM:drills/components-->
+  <ol class="steps">
+    <li>Go to <b>level 3</b>, <i>Find the components</i>. Get five right in a row for gold.</li>
+    <li>Before each answer, say out loud which component gets the cosine and which sign each one has.</li>
+    <li>Missed one? Read the reason, then go again. Level 4 (tilted axes) can wait until we do ramps.</li>
+  </ol>
+  <!--OPENSTAX:2.3-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: adding two displacements, the direction of the sum, an angle from the y-axis, and a vector in the third quadrant.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: motion in two dimensions</h2>
+  <p>Friday takes everything from the first four classes into a flat plane. The trick is that a 2D motion is just two 1D motions happening at once.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>The <b>position</b> is a vector \( \vec r \) with components \( (x, y) \). The <b>displacement</b> is \( \Delta\vec r = (\Delta x, \Delta y) \).</li>
+    <li><b>Average velocity</b> is the displacement over the time, one component at a time:
+      \[ \vec v_\text{avg} = \dfrac{\Delta\vec r}{\Delta t} \qquad v_{x,\text{avg}} = \dfrac{\Delta x}{\Delta t} \qquad v_{y,\text{avg}} = \dfrac{\Delta y}{\Delta t} \]</li>
+    <li>The velocity at each moment points along the path, the way the object is going.</li>
+    <li><b>Acceleration</b> is \( \vec a = \dfrac{\Delta\vec v}{\Delta t} \). The velocity can change in size <b>or in direction</b>. Turning a corner at a steady speed is still accelerating.</li>
+    <li><b>The x and y motions are independent.</b> Each one follows the 1D equations with its own \(a_x\) or \(a_y\). What happens sideways does not change what happens up and down.</li>
+  </ul>
+  <p><b>Example:</b> A soccer ball goes from \( (3.0\ \text{m}, 2.0\ \text{m}) \) to \( (15.0\ \text{m}, 7.0\ \text{m}) \) in 2.5 s.</p>
+  <p>\[ \Delta\vec r = (12.0\ \text{m}, 5.0\ \text{m}) \qquad \vec v_\text{avg} = \left( \dfrac{12.0\ \text{m}}{2.5\ \text{s}}, \dfrac{5.0\ \text{m}}{2.5\ \text{s}} \right) = (4.8\ \text{m/s}, 2.0\ \text{m/s}) \]</p>
+  <p>Its size is \( \sqrt{(4.8\ \text{m/s})^2 + (2.0\ \text{m/s})^2} = 5.2\ \text{m/s} \).</p>
+  <details class="calc"><summary>Calculus: velocity and acceleration as derivatives of a vector</summary><div>
+    <p>\[ \vec v = \dfrac{d\vec r}{dt} = \left( \dfrac{dx}{dt}, \dfrac{dy}{dt} \right) \qquad \vec a = \dfrac{d\vec v}{dt} = \left( \dfrac{dv_x}{dt}, \dfrac{dv_y}{dt} \right) \]</p>
+    <p>Each component is differentiated on its own: that is the independence of x and y.</p>
+  </div></details>
+  <!--VIDEO:todo|2D kinematic motion with a spreadsheet (Seth, recorded: upload to YouTube)-->
+  <h3>2. Cross the river</h3>
+  <!-- GAME WANTED: 2D motion game: steer a puck with separate x and y velocity (or acceleration) controls to hit a target, with x–t and y–t graphs shown side by side -->
+  <!--SIM:relative-velocity?vBoat=4&angBoat=90&vRiver=0&width=80-->
+  <ol class="steps">
+    <li>The boat aims straight across (heading 90°) at 4 m/s, and the river is still. Press play and note the <i>Time to cross</i>.</li>
+    <li><b>Predict first:</b> turn the river current up to 3 m/s. Will the crossing take longer, shorter, or the same time?</li>
+    <li>Run it. Where does the boat land now, and how long did it take?</li>
+    <li>Only the across component of the velocity gets the boat to the far bank. The current only carries it downstream.</li>
+  </ol>
+  <!--OPENSTAX:4.1-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the idea above and the river.</p>
+  <h3>Paddy Friday</h3>
+  <p>Up on the roof, 42 m above the ground, Paddy drops one brick and at the same instant throws another straight out sideways at 4.0 m/s: which one hits the ground first? Commit to an answer now, then race the two in <a href="07.html#back">Homework 7</a>.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Add vectors by adding components: \( R_x = A_x + B_x \), \( R_y = A_y + B_y \).</li>
+    <li>\( R = \sqrt{R_x^2 + R_y^2} \) and \( \tan\theta = \dfrac{R_y}{R_x} \). If \(R_x\) is negative, add 180°.</li>
+    <li>\( \vec v_\text{avg} = \dfrac{\Delta\vec r}{\Delta t} \) and \( \vec a_\text{avg} = \dfrac{\Delta\vec v}{\Delta t} \).</li>
+    <li>A change of direction is an acceleration, even at a steady speed.</li>
+    <li>The x and y motions are independent.</li>
+  </ul>
+</section>

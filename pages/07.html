@@ -1,0 +1,73 @@
+<!-- Homework 7: after class 7 (Projectile motion), before class 8 (Relative motion & circular-motion kinematics).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw07.py. The activity is Motion Lab's Launch a ball, Which lands first? -->
+<!--QUESTION:Does everyone who watches a motion see the same thing? And can something accelerate without changing its speed?-->
+<section id="back">
+  <h2>Look back: projectiles</h2>
+  <ul class="know">
+    <li>Split the launch: \( v_{0x} = v_0\cos\theta \), \( v_{0y} = v_0\sin\theta \).</li>
+    <li>Sideways, nothing changes: \( x = v_{0x} t \). Up and down, it is free fall:
+      \[ y = y_0 + v_{0y} t - \tfrac12 g t^2 \qquad v_y = v_{0y} - g t \]</li>
+    <li><b>The recipe:</b> find the time from the vertical motion, then use it in the horizontal one.</li>
+    <li>A ball thrown sideways and a ball dropped from the same height land <b>at the same time</b>. The sideways speed does not change the fall.</li>
+    <li>Over level ground the flight is symmetric: up time equals down time.</li>
+  </ul>
+  <p><b>Example:</b> A ball is kicked at 20 m/s, 30° above level ground. Then \( v_{0x} = 17.3\ \text{m/s} \) and \( v_{0y} = 10.0\ \text{m/s} \).</p>
+  <p>\[ t_\text{up} = \dfrac{10.0\ \text{m/s}}{9.8\ \text{m/s}^2} = 1.02\ \text{s} \qquad t_\text{flight} = 2.04\ \text{s} \qquad x = (17.3\ \text{m/s})(2.04\ \text{s}) = 35\ \text{m} \]</p>
+  <!--VIDEO:todo|A projectile problem, start to finish (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): which lands first?</h3>
+  <!--SIM:motion-lab?activity=launch&game=race&H=42&speed=4&angle=0-->
+  <ol class="steps">
+    <li>Paddy’s bricks: from 42 m up, the left ball is dropped and the right one is launched sideways at 4.0 m/s, at the same moment.</li>
+    <li><b>Predict first:</b> choose left, right or together, then press ▶ Go. Only your first answer scores.</li>
+    <li>Turn on <i>x, y graphs</i> and compare the two y–t curves.</li>
+    <li>Press ↻ New target for other pairs. Some balls are aimed a little up or down: does that change which lands first, and why?</li>
+  </ol>
+  <!--OPENSTAX:4.3-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a kick off a cliff, a range over level ground, dropped against thrown, and a throw off a ledge.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: relative motion and circular motion</h2>
+  <p>Wednesday has two short ideas. Velocities depend on who is watching, and going round a circle at a steady speed is an acceleration toward the centre.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Write \( \vec v_{AB} \) for the velocity of A <b>relative to</b> B. Relative velocities add, with matching inner letters:
+      \[ \vec v_{AC} = \vec v_{AB} + \vec v_{BC} \]</li>
+    <li>Walk forward at 1.4 m/s on a walkway moving at 0.9 m/s, and the ground sees you at 2.3 m/s. Walk against it and the ground sees 0.5 m/s.</li>
+    <li>In 2D, add the velocities as vectors, by components, just like displacements.</li>
+    <li><b>Uniform circular motion</b> means a circle at a steady speed. The velocity points along the circle (tangent to it).</li>
+    <li>The acceleration points <b>toward the centre</b>, with size
+      \[ a_c = \dfrac{v^2}{r} \]</li>
+    <li>The <b>period</b> \(T\) is the time for one turn: \( v = \dfrac{2\pi r}{T} \).</li>
+  </ul>
+  <p><b>Example:</b> A carousel horse is 4.0 m from the centre and goes round once every 8.0 s.</p>
+  <p>\[ v = \dfrac{2\pi (4.0\ \text{m})}{8.0\ \text{s}} = 3.14\ \text{m/s} \qquad a_c = \dfrac{(3.14\ \text{m/s})^2}{4.0\ \text{m}} = 2.47\ \text{m/s}^2 \text{ toward the centre} \]</p>
+  <details class="calc"><summary>Calculus: where v²/r comes from</summary><div>
+    <p>On a circle, \( \vec r = (r\cos\omega t,\ r\sin\omega t) \) with \( \omega = \dfrac{v}{r} \). Differentiate twice:</p>
+    <p>\[ \vec v = (-r\omega\sin\omega t,\ r\omega\cos\omega t) \qquad \vec a = -\omega^2 \vec r \]</p>
+    <p>So \( \vec a \) points back toward the centre, with size \( \omega^2 r = \dfrac{v^2}{r} \).</p>
+  </div></details>
+  <!--VIDEO:todo|Relative velocity: whose point of view? (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|Intro to circular motion (Seth, recorded: upload to YouTube)-->
+  <h3>2. Which way? Five in a row</h3>
+  <!--SIM:drills/circular-->
+  <ol class="steps">
+    <li>Master <b>level 1</b>, <i>Which way?</i>: draw the velocity or the acceleration. For now, the net force points the same way as the acceleration.</li>
+    <li>Master <b>level 2</b>, <i>Let go</i>: predict the path when the string breaks.</li>
+    <li>A miss only resets the count. Read the reason, then go again.</li>
+  </ol>
+  <!--OPENSTAX:4.4-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the idea above: a plane in a crosswind, a car on a curve, and the direction of the acceleration.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Projectile: \( a_x = 0 \), \( a_y = -g \). Time from the vertical, distance from the horizontal.</li>
+    <li>Thrown sideways or dropped from the same height: same fall time.</li>
+    <li>\( \vec v_{AC} = \vec v_{AB} + \vec v_{BC} \)</li>
+    <li>Uniform circular motion: \( a_c = \dfrac{v^2}{r} \), toward the centre.</li>
+    <li>\( v = \dfrac{2\pi r}{T} \)</li>
+  </ul>
+</section>

@@ -1,0 +1,79 @@
+<!-- Homework 28: after class 28 (Collisions & explosions in one dimension), before class 29 (Collisions in two dimensions & center of mass).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw28.py. The bench is a Momentum Lab preset, checked against its engine (crossing: 1.23 m/s at 42°). -->
+<!--QUESTION:In a crash, what can you still predict when you cannot know the forces?-->
+<section id="back">
+  <h2>Look back: collisions and explosions in a line</h2>
+  <ul class="know">
+    <li>In a collision the forces are huge, brief and impossible to measure. But they are a Newton’s 3rd-law pair, so their impulses cancel and the <b>total momentum is kept</b>:
+      \[ m_A v_{A,i} + m_B v_{B,i} = m_A v_{A,f} + m_B v_{B,f} \]</li>
+    <li>That is why momentum is the idea for a crash: you never need the forces. Signs matter: pick a positive direction and give each velocity its sign.</li>
+    <li>Kinetic energy is a different story. <b>Elastic</b>: K is kept (steel balls, spring bumpers). <b>Inelastic</b>: some K turns into heat, sound and dents. <b>Perfectly inelastic</b>: they stick, and the most K is lost.</li>
+    <li>When they stick, there is one final velocity:
+      \[ v_f = \dfrac{m_A v_{A,i} + m_B v_{B,i}}{m_A + m_B} \]</li>
+    <li>Elastic, with B at rest at the start:
+      \[ v_{A,f} = \dfrac{m_A - m_B}{m_A + m_B}\, v_{A,i} \qquad v_{B,f} = \dfrac{2 m_A}{m_A + m_B}\, v_{A,i} \]
+      Equal masses: A stops dead and B leaves with A’s speed.</li>
+    <li>An <b>explosion</b> from rest starts with zero momentum, so it ends with zero: \( m_A v_A = -m_B v_B \). The lighter piece goes faster. The kinetic energy comes from inside (a spring, a chemical).</li>
+  </ul>
+  <!--VIDEO:todo|Collisions: momentum is always kept, kinetic energy only sometimes (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): which idea?</h3>
+  <!--SIM:drills/whichidea-->
+  <ol class="steps">
+    <li>Master <b>level 1</b>, <i>Force, energy or momentum?</i> Nothing is calculated: read the situation and pick the idea.</li>
+    <li>A crash, a kick or an explosion whose forces you cannot know: momentum. Speeds at two places: energy. The acceleration at an instant: force.</li>
+    <li>Every answer shows a one-sentence reason. A miss only resets the count.</li>
+  </ol>
+  <details class="calc"><summary>Calculus: why the total momentum cannot change</summary><div>
+    <p>Newton’s 2nd law is really \( \vec F = \dfrac{d\vec p}{dt} \). Add it for the two carts:</p>
+    <p>\[ \dfrac{d}{dt}\left(\vec p_A + \vec p_B\right) = \vec F_{B\text{ on }A} + \vec F_{A\text{ on }B} = 0 \]</p>
+    <p>The 3rd law makes the sum zero at every instant, however wild the forces are.</p>
+  </div></details>
+  <!--OPENSTAX:9.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a tackle, the energy lost in it, a head-on hit of equal masses, and a light cart hitting a heavy one. The drill counts separately, once it is in Moodle.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: collisions in two dimensions and the center of mass</h2>
+  <p>Real crashes are rarely head-on. Wednesday takes collisions into two dimensions and finds the one point that does not care about the crash at all.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Momentum is a vector. In two dimensions each component is kept on its own:
+      \[ P_{x,i} = P_{x,f} \qquad P_{y,i} = P_{y,f} \]</li>
+    <li>Recipe: choose axes, split each momentum into components, add them, then rebuild the size and direction with Pythagoras and \( \tan\theta \).</li>
+    <li>The <b>center of mass</b> is the mass-weighted average position:
+      \[ x_\text{cm} = \dfrac{m_A x_A + m_B x_B + \dots}{m_A + m_B + \dots} \qquad y_\text{cm} = \dfrac{m_A y_A + m_B y_B + \dots}{m_A + m_B + \dots} \]
+      It sits closer to the heavier pieces. Standing, yours is in your pelvis, a little below your navel.</li>
+    <li>The total momentum is \( \vec P = M \vec v_\text{cm} \), with \(M\) the total mass. With no outside force, the center of mass moves in a straight line at a steady speed, through any crash or explosion.</li>
+  </ul>
+  <p><b>Example:</b> A 1200 kg car going east at 12 m/s hits a 1600 kg car going north at 10 m/s, and they lock together.</p>
+  <p>\[ P_x = (1200\ \text{kg})(12\ \text{m/s}) = 14\,400\ \text{kg·m/s} \qquad P_y = (1600\ \text{kg})(10\ \text{m/s}) = 16\,000\ \text{kg·m/s} \]</p>
+  <p>\[ v_f = \dfrac{\sqrt{P_x^2 + P_y^2}}{2800\ \text{kg}} = 7.7\ \text{m/s} \qquad \tan\theta = \dfrac{16\,000}{14\,400} \Rightarrow \theta = 48^\circ \text{ north of east} \]</p>
+  <!--VIDEO:todo|A crash at an intersection: one direction at a time (Seth, 3 minutes or less)-->
+  <h3>2. Predict the wreck</h3>
+  <!-- GAME WANTED: crash reconstruction: given the masses and the direction the wreck skidded, find which car was speeding; first answer scores -->
+  <!--SIM:momentum-lab?mode=table&preset=crossing&hide=1-->
+  <ol class="steps">
+    <li>Puck A (1.4 kg) slides along +x at 1.5 m/s. Puck B (0.9 kg) slides along +y at 2.1 m/s. They stick.</li>
+    <li>The results are hidden. Predict the speed of the pair after the crash and its angle from the +x axis.</li>
+    <li>Press ▶ Run, then <b>Show values</b> and read the size and angle in the table. Were you within a few percent?</li>
+    <li>Watch the center-of-mass marker during the crash. Does its path bend?</li>
+  </ol>
+  <details class="calc"><summary>Calculus: the center of mass of a smooth object</summary><div>
+    <p>For a continuous object the sum becomes an integral over its mass:</p>
+    <p>\[ x_\text{cm} = \dfrac{1}{M}\int x\,dm \]</p>
+  </div></details>
+  <!--OPENSTAX:9.5-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on two dimensions: a crash at an intersection, a firework that bursts in flight, and the center of mass of a leg.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Momentum: \( \vec p = m\vec v \). In any collision or explosion, the total momentum is kept.</li>
+    <li>Elastic: K kept. Inelastic: K lost. Stuck together: the most K lost.</li>
+    <li>Stuck together: \( v_f = \dfrac{m_A v_{A,i} + m_B v_{B,i}}{m_A + m_B} \)</li>
+    <li>In two dimensions, \(P_x\) and \(P_y\) are each kept on their own.</li>
+    <li>\( x_\text{cm} = \dfrac{m_A x_A + m_B x_B + \dots}{m_A + m_B + \dots} \), and \( \vec P = M\vec v_\text{cm} \).</li>
+  </ul>
+</section>

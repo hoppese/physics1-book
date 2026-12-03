@@ -1,0 +1,72 @@
+<!-- Homework 4: after class 4 (Free fall & problem-solving practice), before class 5 (Vectors & components).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw04.py. The streak drill is also a graded SCORM activity (drills/components). -->
+<!--QUESTION:Does a heavy thing fall faster than a light one? And how do you describe a direction with numbers?-->
+<section id="back">
+  <h2>Look back: free fall</h2>
+  <ul class="know">
+    <li>With \(y\) up, a tossed or dropped object has \( a_y = -g = -9.8\ \text{m/s}^2 \) for the whole flight.</li>
+    <li>Use the constant-acceleration equations with \(a = -g\):
+      \[ v_y = v_{0y} - g t \qquad y = y_0 + v_{0y} t - \tfrac12 g t^2 \qquad v_y^2 = v_{0y}^2 - 2g\,(y - y_0) \]</li>
+    <li>Dropped means \( v_{0y} = 0 \). At the top, \( v_y = 0 \).</li>
+    <li>Time up equals time down to the same height, and the speeds match.</li>
+  </ul>
+  <!--VIDEO:todo|A free-fall problem, start to finish (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): meet in the air</h3>
+  <!--SIM:motion-lab?activity=toss&game=meet-->
+  <ol class="steps">
+    <li>Ball A is dropped from the roof as ball B is tossed up from the ground. Choose B’s launch speed so they meet at the gold mark.</li>
+    <li>Only your first toss scores, so calculate first.</li>
+    <li>Switch from Earth to the Moon and toss again with the same speed. Does the meeting <b>time</b> change?</li>
+  </ol>
+  <details class="deeper"><summary>Dig deeper: why g drops out of the meeting time</summary><div>
+    <p>Both balls fall with the same \(-\tfrac12 g t^2\), so it cancels in the gap between them:</p>
+    <p>\[ \left(H - \tfrac12 g t^2\right) - \left(v_0 t - \tfrac12 g t^2\right) = H - v_0 t \]</p>
+    <p>The gap closes at the steady rate \(v_0\), so they meet at \( t = \dfrac{H}{v_0} \) on any planet. Gravity only decides how high up that happens.</p>
+  </div></details>
+  <!--OPENSTAX:3.5-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a drop, a toss, the top of the flight, and the meeting above.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: vectors and components</h2>
+  <p>A vector has a size and a direction: a displacement, a velocity, a force. Wednesday is about splitting a vector into two perpendicular pieces, its <b>components</b>.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Write a vector with an arrow, \( \vec A \); its size (magnitude) is \(A\), always positive.</li>
+    <li>The components \(A_x\) and \(A_y\) are how far the arrow reaches along each axis. They carry signs: left or down is negative.</li>
+    <li>With θ measured from the +x axis:
+      \[ A_x = A\cos\theta \qquad A_y = A\sin\theta \]</li>
+    <li>Going back:
+      \[ A = \sqrt{A_x^2 + A_y^2} \qquad \tan\theta = \dfrac{A_y}{A_x} \]</li>
+    <li>If the angle is marked from a different axis, sine and cosine swap. Draw the triangle and find the side <b>next to</b> the angle: that side gets the cosine.</li>
+  </ul>
+  <p><b>Example:</b> A 5.0 m displacement points 37° above the +x axis.</p>
+  <p>\[ A_x = (5.0\ \text{m})\cos 37^\circ = 4.0\ \text{m} \qquad A_y = (5.0\ \text{m})\sin 37^\circ = 3.0\ \text{m} \]</p>
+  <!--VIDEO:todo|Vectors intro (Seth, recorded: upload to YouTube)-->
+  <!--VIDEO:todo|Resolving a vector into components (Seth, recorded: upload to YouTube)-->
+  <h3>2. Five in a row</h3>
+  <!--SIM:drills/components-->
+  <ol class="steps">
+    <li>Master <b>level 1</b>: draw the x and y component arrows. Five right in a row.</li>
+    <li>Master <b>level 2</b>: sine or cosine, and which sign?</li>
+    <li>A miss only resets the count. Read the reason it gives, then go again.</li>
+  </ol>
+  <details class="calc"><summary>Calculus: why components matter later</summary><div>
+    <p>A vector equation is really one equation per component. Derivatives work the same way:</p>
+    <p>\[ \vec v = \dfrac{d\vec r}{dt} \quad\text{means}\quad v_x = \dfrac{dx}{dt},\ \ v_y = \dfrac{dy}{dt} \]</p>
+  </div></details>
+  <!--OPENSTAX:2.2-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on components. The drill counts separately, once it is in Moodle.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( g = 9.8\ \text{m/s}^2 \), downward, for everything in free fall.</li>
+    <li>\( \sin\theta = \dfrac{\text{opposite}}{\text{hypotenuse}} \qquad \cos\theta = \dfrac{\text{adjacent}}{\text{hypotenuse}} \qquad \tan\theta = \dfrac{\text{opposite}}{\text{adjacent}} \)</li>
+    <li>With θ from the +x axis: \( A_x = A\cos\theta \), \( A_y = A\sin\theta \).</li>
+    <li>\( A = \sqrt{A_x^2 + A_y^2} \)</li>
+    <li>The side next to the angle gets the cosine.</li>
+  </ul>
+</section>

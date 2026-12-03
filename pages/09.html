@@ -1,0 +1,92 @@
+<!-- Homework 9: after class 9 (Flex / review: Kinematics), before class 10 (Test 1: Kinematics).
+     A test-preparation page: "Look back" is a checklist of the unit's skills, each with one sim or drill to practise on.
+     No new idea, so no "Get ready". Nothing here may resemble or reveal the test.
+     Graded questions (7 mixed review): moodle/src/hw09.py. -->
+<!--QUESTION:If you know how something is moving right now, can you say where it will be later?-->
+<section id="back">
+  <h2>Look back: the whole kinematics unit</h2>
+  <p>Monday is Test 1. Work down this checklist: for each skill, ask whether you could do it with your notes closed.</p>
+  <ul class="know">
+    <li><b>Units and significant figures:</b> convert by multiplying by 1, check the units of every answer, keep the precision of the least precise number.</li>
+    <li><b>x–t and v–t graphs:</b> slope of x–t is velocity, slope of v–t is acceleration, area under v–t is displacement.</li>
+    <li><b>Constant acceleration:</b> list what you know (\(x_0, x, v_0, v, a, t\)) and pick the equation that leaves out the one you neither know nor want.</li>
+    <li><b>Free fall:</b> \( a_y = -g \) for the whole flight, top included.</li>
+    <li><b>Vector components:</b> \( A_x = A\cos\theta \), \( A_y = A\sin\theta \) with θ from the +x axis, and the signs from the picture.</li>
+    <li><b>2D motion and projectiles:</b> x and y are two separate 1D problems that share the time \(t\).</li>
+    <li><b>Relative motion:</b> velocities add as vectors, \( \vec v_{AC} = \vec v_{AB} + \vec v_{BC} \).</li>
+    <li><b>Circular motion:</b> at constant speed the acceleration points to the centre, with size \( \dfrac{v^2}{r} \).</li>
+  </ul>
+  <!--VIDEO:todo|Kinematics in one sitting: which equation, which sign (Seth, 3 minutes or less)-->
+  <p>Below is one thing to practise for each skill. Spend your time on the ones that feel shaky.</p>
+
+  <h3>1. Units and significant figures</h3>
+  <p>Go back to the look-back part of <a href="01.html#back">Homework 1</a> and redo its conversion with different numbers: 54 km/h, then 110 km/h.</p>
+  <!-- GAME WANTED: a units streak drill (convert with prefixes and km/h to m/s, then round to the right number of significant figures) -->
+
+  <h3>2. Position and velocity graphs</h3>
+  <!--SIM:motion-lab?activity=match&task=sketch&target=turn-x&sketch=v-->
+  <ol class="steps">
+    <li>Watch the cart, then sketch its <b>velocity</b> graph and press Check.</li>
+    <li>Before you draw: where does the velocity cross zero, and is the slope of your sketch steady?</li>
+  </ol>
+
+  <h3>3. Constant acceleration</h3>
+  <!--SIM:motion-lab?activity=cars&preset=chase-->
+  <ol class="steps">
+    <li>A police car starts from rest at 2.5 m/s² just as a speeder at a steady 20 m/s passes 30 m ahead of it.</li>
+    <li>Write \(x(t)\) for each car and find when they meet. Then run it and check.</li>
+  </ol>
+
+  <h3>4. Free fall</h3>
+  <!--SIM:motion-lab?activity=toss&game=shelf-->
+  <ol class="steps">
+    <li>Toss the ball so its highest point is exactly at the shelf. Only your first toss scores, so calculate first.</li>
+    <li>Then switch to <i>Mystery planet</i> and find g from the flight.</li>
+  </ol>
+
+  <h3>5. Vector components</h3>
+  <!--SIM:drills/components-->
+  <ol class="steps">
+    <li>Go for gold (five in a row) on <b>level 3</b>, <i>Find the components</i>.</li>
+    <li>If level 3 breaks your streak, drop back to level 2 until sine or cosine is automatic.</li>
+  </ol>
+
+  <h3>6. 2D motion and projectiles</h3>
+  <!--SIM:motion-lab?activity=launch&game=target-->
+  <ol class="steps">
+    <li>The launcher on level ground fires at the angle θ shown, and the bucket is a distance \(D\) away. Find the launch speed on paper, type it and press ▶ Launch.</li>
+    <li>Only your first launch at each target scores. Then choose <i>Basket on a wall</i>, and after that <i>Off the cliff</i>.</li>
+  </ol>
+
+  <h3>7. Relative motion</h3>
+  <!--SIM:relative-velocity?vBoat=5&angBoat=90&vRiver=2&width=60-->
+  <ol class="steps">
+    <li>The boat heads straight across a 60 m river at 5 m/s while the current runs at 2 m/s. Predict how far downstream it lands, and its speed over the ground.</li>
+    <li>Then find the heading that lands it straight across.</li>
+  </ol>
+
+  <h3>8. Circular motion</h3>
+  <!--SIM:drills/circular-->
+  <ol class="steps">
+    <li>Go for gold on <b>level 1</b>, <i>Which way?</i>: the velocity and the acceleration.</li>
+    <li>Then try <b>level 2</b>, <i>Let go</i>: which way does the object go when the string breaks?</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–7</b> are a mixed review of the unit, one skill at a time.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me: the kinematics unit</h2>
+  <ul>
+    <li>SI units: m, kg, s. Prefixes: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶. Also 1 h = 3600 s.</li>
+    <li>Multiply or divide: keep as many significant figures as the least precise number.</li>
+    <li>\( v_\text{avg} = \dfrac{\Delta x}{\Delta t} \qquad a = \dfrac{\Delta v}{\Delta t} \)</li>
+    <li>Slope of x–t is velocity. Slope of v–t is acceleration. Area under v–t is displacement.</li>
+    <li>Constant acceleration:
+      \[ v = v_0 + a t \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \qquad v^2 = v_0^2 + 2a\,(x - x_0) \]</li>
+    <li>\( g = 9.8\ \text{m/s}^2 \), downward, for everything in free fall.</li>
+    <li>With θ from the +x axis: \( A_x = A\cos\theta \), \( A_y = A\sin\theta \), \( A = \sqrt{A_x^2 + A_y^2} \).</li>
+    <li>Projectile: \( a_x = 0 \), \( a_y = -g \); the time is the same for x and y.</li>
+    <li>Relative velocity: \( \vec v_{AC} = \vec v_{AB} + \vec v_{BC} \).</li>
+    <li>Uniform circular motion: \( a = \dfrac{v^2}{r} \), toward the centre; \( v = \dfrac{2\pi r}{T} \).</li>
+  </ul>
+</section>

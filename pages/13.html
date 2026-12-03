@@ -1,0 +1,72 @@
+<!-- Homework 13: after class 13 (Mass, weight & apparent weight), before class 14 (Friction).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw13.py. The elevator bench below is a Forces Lab share link (lab=…), checked against the engine. -->
+<!--QUESTION:What is actually pushing you forward when you walk?-->
+<section id="back">
+  <h2>Look back: weight and apparent weight</h2>
+  <ul class="know">
+    <li><b>Mass</b> \(m\), in kg, is how much stuff an object has. It is the same on the Earth, the Moon or in space.</li>
+    <li><b>Weight</b> is the pull of gravity, a force in newtons:
+      \[ w = mg \]
+      On the Moon, \( g = 1.62\ \text{m/s}^2 \): same mass, about a sixth of the weight.</li>
+    <li>A bathroom scale reads the <b>normal force</b> it pushes up with. That reading is your <b>apparent weight</b>.</li>
+    <li>In an elevator, take \(y\) up. Newton’s 2nd law for you gives
+      \[ n - mg = m a_y \qquad\Rightarrow\qquad n = m\,(g + a_y) \]
+      Acceleration up (\(a_y > 0\)): you feel heavier. Acceleration down: lighter.</li>
+    <li>It is the <b>acceleration</b> that matters, not the velocity. Moving at a steady speed, up or down, the scale reads \(mg\).</li>
+    <li>In free fall, \( a_y = -g \), so \( n = 0 \): you feel weightless, but gravity still pulls with \(mg\).</li>
+  </ul>
+  <!--VIDEO:todo|A bathroom scale in an elevator: why it reads more or less than mg (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): ride the elevator</h3>
+  <!--SIM:forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCw2LDAsMF0sWyJibG9jayIsMiwwLDEsNTAsMS4yLDAuMywwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLDAsMS40NSw2MCwwLjQsMC42LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwyLDEyMTAsOTAsMF1dfQ&hide=1-->
+  <ol class="steps">
+    <li>Block 1 (50 kg) is the elevator floor. Block 2 (60 kg) is a person standing on it. A 1210 N force pushes the elevator up.</li>
+    <li>The forces start hidden. Predict the acceleration of both blocks, then the normal force on the person. Draw the person’s free-body diagram first.</li>
+    <li>Press <b>Show forces</b> and click Block 2 to check. Press ▶ Run to watch it rise.</li>
+    <li>Click the force arrow under the elevator and change its <b>Magnitude F</b> to 1078 N, then to 0 N. Predict the normal force on the person each time before you look.</li>
+  </ol>
+  <!--OPENSTAX:5.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: weight on the Moon, a scale in an elevator, which way the elevator accelerates, and the elevator bench above.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: friction</h2>
+  <p>Wednesday is about friction: the part of a contact force that points <b>along</b> the surface. It often helps things go, not just stop.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>When two surfaces touch, each pushes on the other with two parts: the <b>normal force</b> \(n\), straight out of the surface, and <b>friction</b> \(f\), along it.</li>
+    <li><b>Kinetic friction</b> acts when the surfaces slide over each other. It points against the sliding:
+      \[ f_k = \mu_k\, n \]</li>
+    <li><b>Static friction</b> acts when they do not slide. It is only as big as it needs to be to stop them slipping, up to a limit:
+      \[ f_s \le \mu_s\, n \]
+      Push harder than \( \mu_s n \) and it starts to slide. Usually \( \mu_s > \mu_k \).</li>
+    <li>Static friction points against the way the surfaces <b>would</b> slip. Ask: “if there were no friction, which way would this surface slide?” Friction on it points the other way.</li>
+    <li><b>Static friction can push things forward.</b> When you walk, your foot pushes back on the floor and would slip backward. So the floor’s friction on your foot points <b>forward</b>: it is the force that speeds you up. The same goes for a car’s drive wheels.</li>
+    <li>A box on a truck bed: the truck speeds up, and the box would slide back across the bed. Friction on the box points forward. It is the <b>only</b> sideways force on the box, so it is what makes the box speed up with the truck.</li>
+  </ul>
+  <p><b>Example:</b> A 12 kg box rides on a truck bed with \( \mu_s = 0.40 \). The truck speeds up at 2.5 m/s². The friction on the box must give it that acceleration:</p>
+  <p>\[ f_s = ma = (12\ \text{kg})(2.5\ \text{m/s}^2) = 30\ \text{N, forward} \]</p>
+  <p>The most static friction can give is \( \mu_s mg = (0.40)(12\ \text{kg})(9.8\ \text{m/s}^2) = 47\ \text{N} \). So the box stays put. Above \( \mu_s g = 3.9\ \text{m/s}^2 \) it would slide.</p>
+  <!--VIDEO:todo|Intro to static friction (Seth, recorded: upload to YouTube)-->
+  <h3>2. Which way does friction point?</h3>
+  <!-- GAME WANTED: a box on an accelerating truck bed; students drag the friction arrow on the box (and on the bed) before pressing Go, then see whether the box rides along or slips -->
+  <!--SIM:drills/forces-->
+  <ol class="steps">
+    <li>Master <b>level 2</b>, <i>Static friction: the surprising cases</i>: a runner’s foot, a car’s drive wheel, a box on a truck bed, a block resting on a ramp.</li>
+    <li>For each one ask first: with no friction at all, which way would this surface slip? Friction on it points the other way.</li>
+    <li>Some answers point forward. A miss only resets the count, so read the reason and go again.</li>
+  </ol>
+  <!--OPENSTAX:6.2-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on friction: which way it points when you walk, a crate on a truck, and a sliding box. The drill counts separately, once it is in Moodle.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Weight: \( w = mg \), with \( g = 9.8\ \text{m/s}^2 \) on Earth.</li>
+    <li>A scale reads the normal force: in an elevator, \( n = m\,(g + a_y) \) with \(y\) up.</li>
+    <li>Kinetic friction: \( f_k = \mu_k n \), against the sliding.</li>
+    <li>Static friction: \( f_s \le \mu_s n \), only as big as needed, against the way it would slip.</li>
+    <li>Static friction can point forward: walking, driving, a box on a truck.</li>
+  </ul>
+</section>

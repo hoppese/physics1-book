@@ -1,0 +1,67 @@
+<!-- Homework 11: after class 11 (Force, Newton's 1st law & free-body diagrams), before class 12 (Newton's 2nd law: dynamics along a line).
+     Class 12 is a Friday: Paddy Friday teaser (full barrel against Paddy on one rope). No answer on the page.
+     Graded questions: moodle/src/hw11.py. -->
+<!--QUESTION:How much does a given force change the motion?-->
+<section id="back">
+  <h2>Look back: forces and free-body diagrams</h2>
+  <ul class="know">
+    <li>A force is a push or pull <b>by</b> an agent <b>on</b> an object. Name the agent, or it is not a force.</li>
+    <li><b>Newton’s first law:</b> zero net force means constant velocity, and constant velocity (rest included) means zero net force.
+      \[ \sum \vec F = 0 \quad\Longleftrightarrow\quad \vec v \text{ constant} \]</li>
+    <li>The usual forces: weight \( w = mg \) (down), normal \(\vec n\) (perpendicular to the surface), tension \(\vec T\) (along the rope), friction \(\vec f\) (along the surface), applied \(\vec F\).</li>
+    <li>Free-body diagram: one object as a dot, every force <b>on</b> it as an arrow from the dot. Nothing it does to other things.</li>
+    <li>In equilibrium, each direction balances on its own: \( \sum F_x = 0 \) and \( \sum F_y = 0 \).</li>
+  </ul>
+  <!--VIDEO:todo|One object, every force: a free-body diagram from scratch (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): held up by friction</h3>
+  <!--SIM:forces-lab?preset=wall&hide=1-->
+  <ol class="steps">
+    <li>A hand presses a 2.0 kg block against a wall with 40 N, and the block does not slide down. The forces are hidden.</li>
+    <li>Draw its free-body diagram on paper. Which force stops it falling, and how big must it be?</li>
+    <li>Click the block and press <b>Show forces</b>. Then click the push, lower it a little at a time, and press ▶ Run after each change. Does the friction change while the block stays put?</li>
+  </ol>
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a puck on ice, the block above, a box after a shove, and a box pulled by a rope.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: Newton’s second law</h2>
+  <p>The first law says what happens when the forces balance. Friday is about what happens when they do not.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Newton’s second law:</b> the net force gives the acceleration, in the same direction, and a bigger mass accelerates less.
+      \[ \vec a = \dfrac{\vec F_\text{net}}{m} \qquad\text{or}\qquad \sum \vec F = m\vec a \]</li>
+    <li>This defines the newton: \( 1\ \text{N} = 1\ \text{kg·m/s}^2 \).</li>
+    <li>The acceleration points along the <b>net force</b>, not along the velocity. A cart moving right with a net force to the left slows down.</li>
+    <li>Along a line, use one axis: \( \sum F_x = m a_x \), with each force’s sign from its direction.</li>
+    <li>The recipe: draw the free-body diagram, choose +x along the motion, add the forces with signs, divide by m. Then kinematics gives v and x.</li>
+  </ul>
+  <p><b>Example:</b> A rope pulls a 25 kg sled across smooth ice with a horizontal 60 N. Starting from rest, how fast is it going after 3.0 s?</p>
+  <p>\[ a = \dfrac{\sum F_x}{m} = \dfrac{60\ \text{N}}{25\ \text{kg}} = 2.4\ \text{m/s}^2 \qquad v = a t = (2.4\ \text{m/s}^2)(3.0\ \text{s}) = 7.2\ \text{m/s} \]</p>
+  <details class="calc"><summary>Calculus: the second law as a differential equation</summary><div>
+    <p>Written with derivatives, the second law says \( m\,\dfrac{d^2x}{dt^2} = F_\text{net} \). When the net force is constant, integrating twice gives back \( x = x_0 + v_0 t + \tfrac12 a t^2 \).</p>
+  </div></details>
+  <!--VIDEO:todo|Intro to Newton’s 2nd law (Seth, recorded: upload to YouTube)-->
+  <h3>2. The net force: five in a row</h3>
+  <!--SIM:drills/forces-->
+  <ol class="steps">
+    <li>Master <b>level 3</b>, <i>The net force</i>: draw the net force, or press <b>The net force is zero</b>.</li>
+    <li>Steady speed in a straight line means zero. Otherwise the net force points along the acceleration, which is not always along the velocity.</li>
+    <li>Watch for the ball at the top of its toss and the elevator that is slowing down. A miss only resets the count.</li>
+  </ol>
+  <!--OPENSTAX:5.3-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the second law, including two blocks pushed together. The drill counts separately, once it is in Moodle.</p>
+  <h3>Paddy Friday</h3>
+  <p>Paddy (75 kg) holds one end of a rope that runs over a pulley 42 m up. On the other end hangs the barrel, full of bricks (180 kg), and he does not let go.</p>
+  <p>Which way does Paddy accelerate, which way does the barrel accelerate, and why? Draw a free-body diagram for each before Friday.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Newton’s first law: \( \sum \vec F = 0 \) exactly when the velocity is constant.</li>
+    <li>Newton’s second law: \( \sum \vec F = m\vec a \). Along a line: \( \sum F_x = m a_x \).</li>
+    <li>\( 1\ \text{N} = 1\ \text{kg·m/s}^2 \)</li>
+    <li>The acceleration points along the net force, not necessarily along the velocity.</li>
+    <li>Weight: \( w = mg \), straight down.</li>
+  </ul>
+</section>

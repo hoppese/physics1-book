@@ -1,0 +1,70 @@
+<!-- Homework 32: after class 32 (Torque, moment of inertia & rotational energy), before class 33 (Rotational dynamics & rolling motion), a Friday: Paddy Friday teaser (the pulley gets a mass: a 12 kg solid disk). No answer on the page.
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw32.py. Energy Track's rolling riders are real (Ball: I = 2/5 m r², Hollow ball: 2/3); Forces Lab pulleys are massless. -->
+<!--QUESTION:How much does a twist change a rotation?-->
+<section id="back">
+  <h2>Look back: torque, moment of inertia and rotational energy</h2>
+  <ul class="know">
+    <li>Torque is the turning effect of a force about an axis:
+      \[ \tau = rF\sin\phi = r_\perp F \]
+      Counterclockwise positive, clockwise negative. Add the torques with their signs to get the net torque.</li>
+    <li>A force whose line passes through the axis has no lever arm and no torque, however big it is.</li>
+    <li>The moment of inertia \( I = \sum m r^2 \) is rotation’s version of mass. Moving mass away from the axis raises \(I\) a lot, because \(r\) is squared.</li>
+    <li>Same mass \(M\), same radius \(R\): a hoop (\(MR^2\)) is harder to spin up than a solid disk (\( \tfrac12 MR^2 \)), which is harder than a solid ball (\( \tfrac25 MR^2 \)).</li>
+    <li>Spinning stores energy: \( K_\text{rot} = \tfrac12 I\omega^2 \). It counts in conservation of energy like any other kinetic energy.</li>
+  </ul>
+  <!--VIDEO:todo|Moment of inertia: same mass, different spread (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): where does the speed go?</h3>
+  <!-- GAME WANTED: a ramp race: pick two of hoop, disk, solid ball, hollow ball, sliding block (with masses and radii to change), predict the winner and the speed ratio, then race -->
+  <!--SIM:energy-track?track=halfPipe&rider=ice&hide=1-->
+  <ol class="steps">
+    <li>Press ▶ Run and read the ice cube’s speed \(v\) at the bottom of the half-pipe. It slides without turning.</li>
+    <li>A solid ball rolling without slipping carries \( K_\text{rot} = \tfrac25 \cdot \tfrac12 mv^2 \) along with \( \tfrac12 mv^2 \). Predict its speed at the bottom from the same start.</li>
+    <li>Click <b>Ball</b>, run it and check. Then predict for the <b>Hollow ball</b> (\( \tfrac23 \) instead of \( \tfrac25 \)) and check.</li>
+    <li>Press <b>Show energies</b> to see \(K_\text{tr}\) and \(K_\text{rot}\) share the energy.</li>
+  </ol>
+  <!--OPENSTAX:10.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a wrench, the moment of inertia of a barbell, a hoop against a disk, and a grinding wheel’s energy.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: rotational dynamics and rolling</h2>
+  <p>Force makes acceleration, \( F_\text{net} = ma \). Friday finds rotation’s version, then puts the two together in a rolling wheel.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Newton’s 2nd law for rotation:</b> a net torque gives an angular acceleration,
+      \[ \tau_\text{net} = I\alpha \]
+      The bigger \(I\), the smaller α for the same twist.</li>
+    <li>A pulley with mass needs a net torque to spin up. So the rope’s tension must be <b>different</b> on its two sides: the difference times the radius is that torque.</li>
+    <li>Solve as before: a free-body diagram for each hanging mass (\( F_\text{net} = ma \)), plus \( \tau_\text{net} = I\alpha \) for the pulley, linked by \( a = R\alpha \) when the rope does not slip.</li>
+    <li><b>Rolling without slipping:</b> the centre moves at \( v = R\omega \). Its kinetic energy has two parts:
+      \[ K = \tfrac12 mv^2 + \tfrac12 I\omega^2 \]</li>
+    <li>Down the same slope, the object with the smaller \( \dfrac{I}{MR^2} \) wins: more of its energy goes into moving forward. A solid ball beats a solid cylinder, which beats a hoop, whatever their masses and sizes.</li>
+  </ul>
+  <p><b>Example:</b> A playground merry-go-round is a solid disk, 150 kg and 1.5 m in radius. A parent pushes at the rim, at right angles, with 60 N.</p>
+  <p>\[ I = \tfrac12 (150\ \text{kg})(1.5\ \text{m})^2 = 169\ \text{kg·m}^2 \qquad \alpha = \dfrac{\tau}{I} = \dfrac{(1.5\ \text{m})(60\ \text{N})}{169\ \text{kg·m}^2} = 0.53\ \text{rad/s}^2 \]</p>
+  <!--VIDEO:todo|τ = Iα: a pulley that has mass (Seth, 3 minutes or less)-->
+  <h3>2. Give the pulley a mass</h3>
+  <!-- GAME WANTED: Forces Lab pulleys with a mass and radius (a solid disk), so tension differs on the two sides and τ = Iα can be checked on the bench -->
+  <!--SIM:forces-lab?preset=atwood-->
+  <ol class="steps">
+    <li>A 2 kg block and a 3 kg block hang over a pulley. In this sim the pulley has no mass. Predict their acceleration, then press ▶ Run and read it from the Motion graph.</li>
+    <li>Now imagine the pulley is a 2.0 kg solid disk. On paper, predict the new acceleration, using \( \tau_\text{net} = I\alpha \) for the pulley.</li>
+    <li>Find the tension on each side. Which side pulls harder, and why must it?</li>
+  </ol>
+  <h3>Paddy Friday</h3>
+  <p>So far the pulley 42 m above Paddy has had no mass; give it a real one, a 12 kg solid disk. As the 180 kg barrel of bricks yanks Paddy (75 kg) up, does he still rise at 4.04 m/s², or faster or slower, and by how much?</p>
+  <!--OPENSTAX:10.7-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the new ideas: spinning up a potter’s wheel, a race between two balls, and the share of a rolling ball’s energy that is spin.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( \tau = rF\sin\phi = r_\perp F \); add torques with signs.</li>
+    <li>\( I = \sum m r^2 \); hoop \(MR^2\), disk \( \tfrac12 MR^2 \), solid ball \( \tfrac25 MR^2 \).</li>
+    <li>\( K_\text{rot} = \tfrac12 I\omega^2 \)</li>
+    <li>\( \tau_\text{net} = I\alpha \), rotation’s \( F_\text{net} = ma \).</li>
+    <li>Rolling without slipping: \( v = R\omega \), \( K = \tfrac12 mv^2 + \tfrac12 I\omega^2 \).</li>
+  </ul>
+</section>

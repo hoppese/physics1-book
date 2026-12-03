@@ -1,0 +1,73 @@
+<!-- Homework 31: after class 31 (Rotational kinematics), before class 32 (Torque, moment of inertia & rotational energy).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw31.py. No rotation sims yet: both activities are hands-on predictions, with GAME WANTED notes. -->
+<!--QUESTION:What makes something start to turn?-->
+<section id="back">
+  <h2>Look back: rotational kinematics</h2>
+  <ul class="know">
+    <li>Each linear quantity has a rotational partner, linked through the radius:
+      \[ s = r\theta \qquad v = r\omega \qquad a_t = r\alpha \]
+      Angles must be in radians for these to work.</li>
+    <li>With α constant, the same equations as a line:
+      \[ \omega = \omega_0 + \alpha t \qquad \theta = \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \]</li>
+    <li>Revolutions to radians: multiply by \(2\pi\). Do the algebra in rad, rad/s and rad/s², then convert at the end.</li>
+    <li>A point on a wheel that is speeding up has two accelerations: \( a_t = r\alpha \) along its path, and \( a_c = \omega^2 r \) toward the axle. The total points somewhere between.</li>
+  </ul>
+  <!--VIDEO:todo|A wheel spinning down: θ, ω and α with steady α (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): spin down a chair</h3>
+  <!-- GAME WANTED: a spinning wheel bench: set ω₀ and a steady α, predict the turns or the time before it stops, first answer scores; with dots at different radii showing v = rω and a_t, a_c -->
+  <ol class="steps">
+    <li>Give an empty office chair (or a bicycle wheel, or a salad spinner) a good spin and let it coast to a stop.</li>
+    <li>Count the turns it makes and time how long it takes to stop.</li>
+    <li>Assume steady α. The average ω is half the starting ω, so \( \omega_0 = \dfrac{2\theta}{t} \) and \( \alpha = -\dfrac{\omega_0}{t} \). Work out both, in rad/s and rad/s².</li>
+    <li>Predict: if you spin it twice as fast, how many turns will it make? Try it.</li>
+  </ol>
+  <!--OPENSTAX:10.2-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a wind turbine’s tip, a wheel slowing down, which way a speeding-up point accelerates, and a potter’s wheel.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: torque, moment of inertia and rotational energy</h2>
+  <p>A force makes things speed up. Wednesday asks what makes things start to <b>turn</b>, and why some things are harder to spin than others.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>A force turns an object about an axis only if its line misses the axis. Push a door toward its hinges and nothing turns.</li>
+    <li><b>Torque</b> τ measures the turning effect, in N·m. With \(r\) the distance from the axis to where the force acts and φ the angle between \( \vec r \) and \( \vec F \):
+      \[ \tau = rF\sin\phi = r_\perp F \]
+      The <b>lever arm</b> \( r_\perp \) is the perpendicular distance from the axis to the line of the force.</li>
+    <li>Same force, bigger lever arm, bigger torque: that is why door handles sit far from the hinges. Counterclockwise torques count as positive, clockwise as negative.</li>
+    <li>The <b>moment of inertia</b> \(I\) says how hard it is to change an object’s spin. It depends on how the mass is spread out, not just how much there is:
+      \[ I = \sum m r^2 \]</li>
+    <li>For common shapes of mass \(M\) and radius \(R\): hoop \( MR^2 \); solid disk \( \tfrac12 MR^2 \); solid ball \( \tfrac25 MR^2 \); rod of length \(L\) about its middle \( \tfrac1{12} ML^2 \), about one end \( \tfrac13 ML^2 \).</li>
+    <li>A spinning object has <b>rotational kinetic energy</b>, even if it goes nowhere:
+      \[ K_\text{rot} = \tfrac12 I\omega^2 \]</li>
+  </ul>
+  <p><b>Example:</b> You pull on a 0.30 m wrench with 75 N, at right angles to the handle.</p>
+  <p>\[ \tau = rF\sin 90^\circ = (0.30\ \text{m})(75\ \text{N}) = 22.5\ \text{N·m} \]</p>
+  <p>Pull at 40° to the handle instead, and only the part of the force across the handle turns it: \( \tau = (0.30)(75)\sin 40^\circ = 14.5\ \text{N·m} \).</p>
+  <!--VIDEO:todo|Torque: where you push and which way (Seth, 3 minutes or less)-->
+  <h3>2. Predict, then push a door</h3>
+  <!-- GAME WANTED: a top view of a door (or a wrench): drag where and which way to push, predict which push swings it open fastest, then see the lever arm and the torque drawn; a round that asks for the force needed at a new point to match a torque -->
+  <ol class="steps">
+    <li>A door is 0.80 m wide. Pushing straight at the handle (at the far edge) with 20 N gives some torque. Predict the push needed at 0.40 m from the hinges, and at 0.10 m, for the same torque.</li>
+    <li>Now try it on a real door, pushing with one finger at each place. Does it match your prediction?</li>
+    <li>Push at the handle but straight toward the hinges. Predict the torque first, then try.</li>
+  </ol>
+  <details class="calc"><summary>Calculus: moments of inertia from an integral</summary><div>
+    <p>For a smooth object, the sum becomes an integral over its mass:</p>
+    <p>\[ I = \int r^2\,dm \qquad \text{rod about one end: } I = \int_0^L x^2 \dfrac{M}{L}\,dx = \tfrac13 ML^2 \]</p>
+  </div></details>
+  <!--OPENSTAX:10.6-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the new ideas: the torque of a dumbbell on your elbow, the best way to push a door, and the energy of a spinning bicycle wheel.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( s = r\theta \qquad v = r\omega \qquad a_t = r\alpha \), with θ in radians.</li>
+    <li>Steady α: \( \omega = \omega_0 + \alpha t \), \( \theta = \omega_0 t + \tfrac12\alpha t^2 \), \( \omega^2 = \omega_0^2 + 2\alpha\theta \).</li>
+    <li>\( \tau = rF\sin\phi = r_\perp F \), in N·m; counterclockwise positive.</li>
+    <li>\( I = \sum m r^2 \): mass farther from the axis counts for more.</li>
+    <li>\( K_\text{rot} = \tfrac12 I\omega^2 \)</li>
+  </ul>
+</section>

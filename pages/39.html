@@ -1,0 +1,71 @@
+<!--QUESTION:What makes a fluid push harder in one place than another? Why does a ship float, and why does fast-moving air push less?-->
+<!-- Homework 39: after class 39 (Fluid statics: pressure, depth & buoyancy), before class 40 (Fluid dynamics: continuity & Bernoulli).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     Graded questions: moodle/src/hw39.py. There are no fluids sims: both activities are predict-first kitchen experiments, with games asked for. -->
+<section id="back">
+  <h2>Look back: pressure, depth and buoyancy</h2>
+  <ul class="know">
+    <li>Pressure grows with depth: \( p = p_0 + \rho g h \). Same depth, same pressure, whatever the container’s shape.</li>
+    <li>Pascal’s principle: extra pressure spreads through a closed fluid, so a hydraulic lift gives \( \dfrac{F_1}{A_1} = \dfrac{F_2}{A_2} \).</li>
+    <li>Archimedes: the buoyant force is the weight of the fluid pushed aside,
+      \[ F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \]</li>
+    <li>Under water, a scale reads the <b>apparent weight</b>, \( mg - F_B \).</li>
+    <li>A floating object sinks until it has pushed aside its own weight of fluid. So the fraction under water is \( \dfrac{\rho_\text{object}}{\rho_\text{fluid}} \).</li>
+  </ul>
+  <!--VIDEO:todo|Archimedes: why a steel ship floats (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): rising or falling?</h3>
+  <!-- GAME WANTED: a buoyancy tank: drop blocks of chosen density and volume into water (or salt water, or oil), or into a floating boat, and predict whether they float, how deep they sit, and whether the water level rises or falls before pressing Go -->
+  <p>You need a bowl of water, a small plastic tub that floats in it, a stone, and an ice cube. Write each prediction down first.</p>
+  <ol class="steps">
+    <li>Float an ice cube in a full glass of water. Predict: as it melts, does the glass overflow, the level drop, or stay put? Leave it and see.</li>
+    <li>Put the stone in the floating tub and mark the water level on the bowl. Predict: you take the stone out of the tub and drop it in the water. Does the level rise, fall or stay the same?</li>
+    <li>Try it. Then explain with Archimedes: in the tub, the stone pushes aside its <b>weight</b> of water; on the bottom, only its <b>volume</b>.</li>
+  </ol>
+  <!--OPENSTAX:14.4-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a rock weighed under water, an iceberg, the melting ice cube, and a hydraulic lift.</p>
+</section>
+
+<section id="ahead">
+  <h2>Get ready: fluids in motion</h2>
+  <p>Wednesday the fluid starts to flow: water from a hose, blood through an artery, air over a roof. Two rules cover most of it.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Water hardly compresses, so whatever volume flows into a pipe each second must flow out. The <b>flow rate</b> is \( Q = Av \), in m³/s. Along a pipe:
+      \[ A_1 v_1 = A_2 v_2 \]
+      This is the <b>continuity equation</b>. Where the pipe narrows, the fluid speeds up.</li>
+    <li>What speeds it up? A push from behind: the pressure is higher where it is slow than where it is fast.</li>
+    <li><b>Bernoulli’s equation</b> is energy conservation for each cubic metre of flowing fluid:
+      \[ p_1 + \tfrac12 \rho v_1^2 + \rho g y_1 = p_2 + \tfrac12 \rho v_2^2 + \rho g y_2 \]
+      Here \( \tfrac12 \rho v^2 \) is kinetic energy per volume and \( \rho g y \) is gravitational energy per volume.</li>
+    <li>At one height: where the fluid is <b>faster</b>, its pressure is <b>lower</b>. That surprises nearly everyone.</li>
+    <li>It holds for a smooth flow with no friction (no viscosity). Real blood and real air come close enough for good estimates.</li>
+  </ul>
+  <p><b>Example:</b> A plaque narrows an artery to half its normal area. Blood flowing at 0.40 m/s must speed up to</p>
+  <p>\[ v_2 = v_1 \dfrac{A_1}{A_2} = (0.40\ \text{m/s})(2) = 0.80\ \text{m/s} \]</p>
+  <p>At the same height, Bernoulli gives the pressure drop in the narrow part:</p>
+  <p>\[ p_1 - p_2 = \tfrac12 \rho \left(v_2^2 - v_1^2\right) = \tfrac12 (1060\ \text{kg/m}^3)\left(0.64 - 0.16\right)\text{m}^2/\text{s}^2 = 254\ \text{Pa} \]</p>
+  <p>Lower pressure inside, the same pressure outside: the artery wall gets squeezed inward.</p>
+  <!--VIDEO:todo|Continuity and Bernoulli: faster means lower pressure (Seth, 3 minutes or less)-->
+  <h3>2. Predict first: fast air pushes less</h3>
+  <!-- GAME WANTED: a pipe-flow sim: drag the walls to narrow or widen a pipe (or raise it), with dye streaks for speed and pressure gauges along it; predict each gauge reading before revealing -->
+  <p>You need two sheets of paper, a garden hose or tap, and a spoon. Write each prediction down first.</p>
+  <ol class="steps">
+    <li>Hold the two sheets hanging side by side, about 4 cm apart. Predict: you blow hard down the gap between them. Do they fly apart or come together? Try it.</li>
+    <li>Hold one sheet by its edge just under your lower lip, so it droops. Predict: you blow straight out over the top of it. Does it droop further or rise?</li>
+    <li>Hang a spoon loosely by its handle and bring its curved back up to a thin stream from the tap. Predict: pushed away, or pulled in?</li>
+    <li>Cover half the end of a running hose with your thumb. Using \( A_1 v_1 = A_2 v_2 \), predict how much faster the water comes out.</li>
+  </ol>
+  <!--OPENSTAX:14.5-->
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on flowing fluids: a hose nozzle, the pressure in a narrow pipe, and where the pressure is lowest.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>\( p = p_0 + \rho g h \qquad F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \)</li>
+    <li>Floating: the fraction under water is \( \dfrac{\rho_\text{object}}{\rho_\text{fluid}} \).</li>
+    <li>Continuity: \( A_1 v_1 = A_2 v_2 \).</li>
+    <li>Bernoulli: \( p + \tfrac12 \rho v^2 + \rho g y \) is the same all along a smooth flow.</li>
+    <li>Same height: faster flow, lower pressure.</li>
+  </ul>
+</section>

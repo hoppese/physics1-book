@@ -1,0 +1,330 @@
+[
+ {
+  "dow": "Mon",
+  "d": "Jan 25",
+  "unit": "kin",
+  "kind": "L1",
+  "title": "Motion, units & significant figures",
+  "up": "1.1–1.6; 3.1"
+ },
+ {
+  "dow": "Wed",
+  "d": "Jan 27",
+  "unit": "kin",
+  "kind": "L2",
+  "title": "Position, velocity & the meaning of a slope",
+  "up": "3.1–3.2"
+ },
+ {
+  "dow": "Fri",
+  "d": "Jan 29",
+  "unit": "kin",
+  "kind": "L3",
+  "title": "Acceleration & the constant-acceleration equations",
+  "up": "3.3–3.4"
+ },
+ {
+  "dow": "Mon",
+  "d": "Feb 1",
+  "unit": "kin",
+  "kind": "L4",
+  "title": "Free fall & problem-solving practice",
+  "up": "3.5–3.6"
+ },
+ {
+  "dow": "Wed",
+  "d": "Feb 3",
+  "unit": "kin",
+  "kind": "L5",
+  "title": "Vectors & components",
+  "up": "2.1–2.3"
+ },
+ {
+  "dow": "Fri",
+  "d": "Feb 5",
+  "unit": "kin",
+  "kind": "L6",
+  "title": "Motion in two dimensions",
+  "up": "4.1–4.2"
+ },
+ {
+  "dow": "Mon",
+  "d": "Feb 8",
+  "unit": "kin",
+  "kind": "L7",
+  "title": "Projectile motion",
+  "up": "4.3"
+ },
+ {
+  "dow": "Wed",
+  "d": "Feb 10",
+  "unit": "kin",
+  "kind": "L8",
+  "title": "Relative motion & circular-motion kinematics",
+  "up": "4.4–4.5"
+ },
+ {
+  "dow": "Fri",
+  "d": "Feb 12",
+  "unit": "kin",
+  "kind": "FLEX",
+  "title": "Flex / review: Kinematics",
+  "up": ""
+ },
+ {
+  "dow": "Mon",
+  "d": "Feb 15",
+  "unit": "kin",
+  "kind": "T1",
+  "title": "Test 1: Kinematics",
+  "up": ""
+ },
+ {
+  "dow": "Wed",
+  "d": "Feb 17",
+  "unit": "force",
+  "kind": "L9",
+  "title": "Force, Newton’s 1st law & free-body diagrams",
+  "up": "5.1–5.2, 5.6–5.7"
+ },
+ {
+  "dow": "Fri",
+  "d": "Feb 19",
+  "unit": "force",
+  "kind": "L10",
+  "title": "Newton’s 2nd law: dynamics along a line",
+  "up": "5.3, 6.1"
+ },
+ {
+  "dow": "Mon",
+  "d": "Feb 22",
+  "unit": "force",
+  "kind": "L11",
+  "title": "Mass, weight & apparent weight",
+  "up": "5.4, 6.1"
+ },
+ {
+  "dow": "Wed",
+  "d": "Feb 24",
+  "unit": "force",
+  "kind": "L12",
+  "title": "Friction",
+  "up": "6.2"
+ },
+ {
+  "dow": "Fri",
+  "d": "Feb 26",
+  "unit": "force",
+  "kind": "L13",
+  "title": "Drag & terminal speed",
+  "up": "6.4"
+ },
+ {
+  "dow": "Mon",
+  "d": "Mar 1",
+  "unit": "force",
+  "kind": "L14",
+  "title": "Newton’s 3rd law & interacting objects",
+  "up": "5.5"
+ },
+ {
+  "dow": "Wed",
+  "d": "Mar 3",
+  "unit": "force",
+  "kind": "L15",
+  "title": "Ropes, pulleys & connected systems",
+  "up": "6.1"
+ },
+ {
+  "dow": "Fri",
+  "d": "Mar 5",
+  "unit": "force",
+  "kind": "L16",
+  "title": "Circular-motion dynamics",
+  "up": "6.3"
+ },
+ {
+  "dow": "Mon",
+  "d": "Mar 15",
+  "unit": "force",
+  "kind": "L17",
+  "title": "Circular motion: orbits, loops & apparent forces",
+  "up": "6.3"
+ },
+ {
+  "dow": "Wed",
+  "d": "Mar 17",
+  "unit": "force",
+  "kind": "FLEX",
+  "title": "Flex / review: Newton’s laws",
+  "up": ""
+ },
+ {
+  "dow": "Fri",
+  "d": "Mar 19",
+  "unit": "force",
+  "kind": "T2",
+  "title": "Test 2: Forces & Newton’s Laws",
+  "up": ""
+ },
+ {
+  "dow": "Mon",
+  "d": "Mar 22",
+  "unit": "enmo",
+  "kind": "L18",
+  "title": "Work & kinetic energy",
+  "up": "7.1–7.3"
+ },
+ {
+  "dow": "Wed",
+  "d": "Mar 24",
+  "unit": "enmo",
+  "kind": "L19",
+  "title": "Potential energy & conservative forces",
+  "up": "8.1–8.2"
+ },
+ {
+  "dow": "Fri",
+  "d": "Mar 26",
+  "unit": "enmo",
+  "kind": "L20",
+  "title": "Conservation of energy & energy diagrams",
+  "up": "8.3–8.4"
+ },
+ {
+  "dow": "Mon",
+  "d": "Mar 29",
+  "unit": "enmo",
+  "kind": "L21",
+  "title": "Elastic potential energy (Hooke’s law) & power",
+  "up": "7.4, 8.1"
+ },
+ {
+  "dow": "Wed",
+  "d": "Mar 31",
+  "unit": "enmo",
+  "kind": "L22",
+  "title": "Impulse & momentum",
+  "up": "9.1–9.2"
+ },
+ {
+  "dow": "Fri",
+  "d": "Apr 2",
+  "unit": "enmo",
+  "kind": "L23",
+  "title": "Conservation of momentum",
+  "up": "9.3"
+ },
+ {
+  "dow": "Mon",
+  "d": "Apr 5",
+  "unit": "enmo",
+  "kind": "L24",
+  "title": "Collisions & explosions in one dimension",
+  "up": "9.4"
+ },
+ {
+  "dow": "Wed",
+  "d": "Apr 7",
+  "unit": "enmo",
+  "kind": "L25",
+  "title": "Collisions in two dimensions & center of mass",
+  "up": "9.5–9.6"
+ },
+ {
+  "dow": "Fri",
+  "d": "Apr 9",
+  "unit": "enmo",
+  "kind": "T3",
+  "title": "Test 3: Energy & Momentum",
+  "up": ""
+ },
+ {
+  "dow": "Mon",
+  "d": "Apr 12",
+  "unit": "rot",
+  "kind": "L26",
+  "title": "Rotational kinematics",
+  "up": "10.1–10.3"
+ },
+ {
+  "dow": "Wed",
+  "d": "Apr 14",
+  "unit": "rot",
+  "kind": "L27",
+  "title": "Torque, moment of inertia & rotational energy",
+  "up": "10.4–10.6"
+ },
+ {
+  "dow": "Fri",
+  "d": "Apr 16",
+  "unit": "rot",
+  "kind": "L28",
+  "title": "Rotational dynamics (τ = Iα) & rolling motion",
+  "up": "10.7, 11.1"
+ },
+ {
+  "dow": "Mon",
+  "d": "Apr 19",
+  "unit": "rot",
+  "kind": "L29",
+  "title": "Angular momentum & its conservation",
+  "up": "11.2–11.3"
+ },
+ {
+  "dow": "Fri",
+  "d": "Apr 23",
+  "unit": "rot",
+  "kind": "L30",
+  "title": "Static equilibrium",
+  "up": "12.1–12.2"
+ },
+ {
+  "dow": "Mon",
+  "d": "Apr 26",
+  "unit": "rot",
+  "kind": "L31",
+  "title": "Newton’s law of universal gravitation",
+  "up": "13.1–13.2"
+ },
+ {
+  "dow": "Wed",
+  "d": "Apr 28",
+  "unit": "rot",
+  "kind": "L32",
+  "title": "Orbits, Kepler’s laws & gravitational energy",
+  "up": "13.3–13.5"
+ },
+ {
+  "dow": "Fri",
+  "d": "Apr 30",
+  "unit": "rot",
+  "kind": "T4",
+  "title": "Test 4: Rotation & Gravity",
+  "up": ""
+ },
+ {
+  "dow": "Mon",
+  "d": "May 3",
+  "unit": "fluth",
+  "kind": "L33",
+  "title": "Fluid statics: pressure, depth & buoyancy",
+  "up": "14.1–14.4"
+ },
+ {
+  "dow": "Wed",
+  "d": "May 5",
+  "unit": "fluth",
+  "kind": "L34",
+  "title": "Fluid dynamics: continuity & Bernoulli",
+  "up": "14.5–14.6"
+ },
+ {
+  "dow": "Fri",
+  "d": "May 7",
+  "unit": "fluth",
+  "kind": "L35",
+  "title": "Thermal physics: temperature, heat & the laws of thermodynamics",
+  "up": "Vol 2: 1.1–1.4, 2.1–2.2, 3.1–3.3, 4.1–4.4"
+ }
+]
