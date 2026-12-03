@@ -289,7 +289,7 @@
     load(d.html); parts.forEach((p) => { if (p.nodeType === 1) p.contentEditable = 'false'; }); qBox.contentEditable = 'false';
     document.querySelectorAll('.ed-chip input, .ed-chip .ed-x').forEach((e) => { e.disabled = true; });
     if (!pbar) { pbar = $('div', { class: 'ed-bar ed-pbar' }); document.body.append(pbar); pbar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; if (c === 'older') view(viewing.vs, viewing.i + 1); else if (c === 'newer') view(viewing.vs, viewing.i - 1); else if (c === 'back') leave(); else if (c === 'restore') restore_(); }); }
-    pbar.innerHTML = `<span class="ed-vlabel"><b>${when(v.when)}</b> · ${plain(v.who)}: ${plain(what(v))}<small>${!x.before ? 'This is the first version of the page.' : d.changes ? `${d.changes} change${d.changes > 1 ? 's' : ''} in this save: <ins>added</ins> <del>removed</del>` : 'Only spacing changed in this save.'}</small></span><span class="ed-grow"></span>`
+    pbar.innerHTML = `<span class="ed-vlabel"><span><b>${when(v.when)}</b> · ${plain(v.who)}: ${plain(what(v))}</span><small>${!x.before ? 'This is the first version of the page.' : d.changes ? `${d.changes} change${d.changes > 1 ? 's' : ''} in this save: <ins>added</ins> <del>removed</del>` : 'Only spacing changed in this save.'}</small></span><span class="ed-grow"></span>`
       + `<button type="button" data-c="older" ${i >= vs.length - 1 ? 'disabled' : ''} title="The version before this one">← Older</button><button type="button" data-c="newer" ${i === 0 ? 'disabled' : ''} title="The version after this one">Newer →</button>`
       + `<button type="button" data-c="restore" title="Put the page back the way it was in this version. You can still Undo, and nothing is saved until you press Save.">Restore this version</button><button type="button" data-c="back" class="ed-save">Back to editing</button>`;
     document.body.classList.add('ed-viewing');
@@ -298,7 +298,7 @@
   function leave() { if (!viewing) return; viewing = null; document.body.classList.remove('ed-viewing'); if (pbar) { pbar.remove(); pbar = null; } const y = scrollY; load(stack[at]); scrollTo(0, y); setTimeout(() => scrollTo(0, y), 120); show(); }
   function restore_() {
     const v = viewing.vs[viewing.i], src = viewing.source; leave();
-    const y = scrollY; load(src); snap(); restored = { src: stack[at], label: when(v.when) }; scrollTo(0, y); setTimeout(() => scrollTo(0, y), 120);
+    const y = scrollY; load(src); snap(); restored = { src: stack[at], label: new Date(v.when * 1000).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) }; scrollTo(0, y); setTimeout(() => scrollTo(0, y), 120);
     show(dirty ? `The page is now as it was on ${when(v.when)}. Press Save to keep it, or Undo to go back.` : 'That version is the same as the saved page.');
   }
   // what a save changed, in words, for the history: the headings of the parts that differ
