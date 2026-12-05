@@ -2,7 +2,7 @@
 <!-- Homework 18: after class 18 (Circular-motion dynamics, Fri Mar 5), before class 19 (Circular motion: orbits, loops & apparent forces, Mon Mar 15).
      Spring break falls in between, so this one is due after the break.
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
-     Graded questions: moodle/src/hw18.py. Circular Motion numbers checked against its model (conical T = 5.66 N; Ferris n = 563 N top, 652 N bottom). -->
+     Graded questions: moodle/src/hw18.py. Circular Motion numbers checked against its model (conical F_T = 5.66 N; Ferris F_N = 563 N top, 652 N bottom). -->
 <section id="back">
   <h2>Look back: what makes things go round</h2>
   <ul class="know">
@@ -10,9 +10,9 @@
       \[ \sum F_r = \dfrac{m v^2}{r} \]</li>
     <li>Name the real force that does it: tension, static friction, the normal force, gravity. Never draw a separate “centripetal force”.</li>
     <li>Flat curve: static friction alone points inward, so \( v_\text{max} = \sqrt{\mu_s g r} \).</li>
-    <li>Banked curve: the normal force leans in toward the centre. At the <b>design speed</b> no friction is needed: \( n\cos\theta = mg \) and \( n\sin\theta = \dfrac{m v^2}{r} \), so
+    <li>Banked curve: the normal force leans in toward the centre. At the <b>design speed</b> no friction is needed: \( F_\text{N}\cos\theta = mg \) and \( F_\text{N}\sin\theta = \dfrac{m v^2}{r} \), so
       \[ v = \sqrt{g r \tan\theta} \]</li>
-    <li>Conical pendulum (a ball swinging in a level circle, its string at θ from the vertical): \( T\cos\theta = mg \) holds it up, and \( T\sin\theta = \dfrac{m v^2}{r} \) turns it, with \( r = L\sin\theta \).</li>
+    <li>Conical pendulum (a ball swinging in a level circle, its string at θ from the vertical): \( F_\text{T}\cos\theta = mg \) holds it up, and \( F_\text{T}\sin\theta = \dfrac{m v^2}{r} \) turns it, with \( r = L\sin\theta \).</li>
   </ul>
   <p><b>Example:</b> A curve of radius 45 m is banked at 20°. The speed that needs no friction at all is</p>
   <p>\[ v = \sqrt{(9.8\ \text{m/s}^2)(45\ \text{m})\tan 20^\circ} = 12.7\ \text{m/s} \]</p>
@@ -34,16 +34,16 @@
   <h3>1. The idea</h3>
   <ul class="know">
     <li>In a vertical circle, \( \sum F_r = \dfrac{m v^2}{r} \) still holds. At the <b>top</b>, gravity points to the centre; at the <b>bottom</b>, it points away.</li>
-    <li>A rider on a Ferris wheel at a steady speed. The seat’s push \(n\) is the weight they feel:
-      \[ \text{top: } mg - n = \dfrac{m v^2}{r} \qquad \text{bottom: } n - mg = \dfrac{m v^2}{r} \]
+    <li>A rider on a Ferris wheel at a steady speed. The seat’s push \(F_\text{N}\) is the weight they feel:
+      \[ \text{top: } mg - F_\text{N} = \dfrac{m v^2}{r} \qquad \text{bottom: } F_\text{N} - mg = \dfrac{m v^2}{r} \]
       Lighter at the top, heavier at the bottom. A car over a hilltop is like the top.</li>
-    <li>At the top of a loop the track pushes down too: \( n + mg = \dfrac{m v^2}{r} \). The slowest a car can go there is when \( n = 0 \) and gravity does it all:
+    <li>At the top of a loop the track pushes down too: \( F_\text{N} + mg = \dfrac{m v^2}{r} \). The slowest a car can go there is when \( F_\text{N} = 0 \) and gravity does it all:
       \[ v_\text{top} = \sqrt{g r} \]</li>
     <li>There is no “centrifugal force”: nothing pushes you outward. Your body keeps going straight (the 1st law) while the car turns, until the door pushes you <b>inward</b>. That push is what you feel.</li>
-    <li>An orbit is free fall. Gravity is the only force on a satellite, and it supplies \( \dfrac{m v^2}{r} \). Astronauts float because they and the station fall together, so nothing pushes on them (like the falling elevator, \( n = 0 \)).</li>
+    <li>An orbit is free fall. Gravity is the only force on a satellite, and it supplies \( \dfrac{m v^2}{r} \). Astronauts float because they and the station fall together, so nothing pushes on them (like the falling elevator, \( F_\text{N} = 0 \)).</li>
   </ul>
   <p><b>Example:</b> A 62 kg rider goes round an 18 m Ferris wheel at 3.6 m/s, so \( \dfrac{v^2}{r} = 0.72\ \text{m/s}^2 \).</p>
-  <p>\[ n_\text{top} = m\left(g - \dfrac{v^2}{r}\right) = 563\ \text{N} \qquad n_\text{bottom} = m\left(g + \dfrac{v^2}{r}\right) = 652\ \text{N} \]</p>
+  <p>\[ F_{\text{N},\text{top}} = m\left(g - \dfrac{v^2}{r}\right) = 563\ \text{N} \qquad F_{\text{N},\text{bottom}} = m\left(g + \dfrac{v^2}{r}\right) = 652\ \text{N} \]</p>
   <p>Her real weight, mg, is 608 N all the way round.</p>
   <!--VIDEO:todo|Loops, Ferris wheels and the force that isn’t there (Seth, 3 minutes or less)-->
   <h3>2. Ride the Ferris wheel</h3>
