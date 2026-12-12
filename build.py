@@ -16,6 +16,14 @@ row before an equation, a list, a sim or a drill; a short video in each part; th
                              the course is algebra-based (algebra and calculus students together), never required
   <!--QUESTION:…-->          the big question this homework serves, shown at the top of the page
   <!--VIDEO:youtube-id|title-->  a video loaded on request; 'todo' shows a marked "Video to come" space and is listed
+  <details class="deeper"><summary>Dig deeper: title</summary><div>…</div></details>   (the editor's "Dig deeper" button)
+                             what a curious or stuck student might want (a derivation, the why, an extra example), kept
+                             out of the main text (Seth, 2026-12-12: pages short, extras folded). Write it right after the
+                             paragraph, list or figure it belongs to. The build makes it a closed "DIG DEEPER · title"
+                             block: on a wide screen in the margin to the right, level with that element; on a narrow
+                             screen an ordinary fold after it; printed, the title only. See dig_layout and hw.css.
+                             A details.deeper whose summary does not start "Dig deeper" (e.g. "Check your answer") stays
+                             an ordinary fold in the text. The style check skips the text inside Dig deeper folds.
 The schedule (tools/course.json) is read from the Spring 2027 course map (course-map/course-map-spring-27.html).
 """
 import html, json, os, re, sys
@@ -110,10 +118,79 @@ document.querySelectorAll('details.osx').forEach((d) => d.addEventListener('togg
 }));
 </script>'''
 
+from html.parser import HTMLParser
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+class _Tree(HTMLParser):
+    """Element spans (start and end offsets in the text) with their children: enough to find a fold's previous sibling.
+    (The same as the astronomy guides' build: astro-labs/planetarium/tools/guide/build.py.)"""
+    def __init__(self, text):
+        super().__init__(convert_charrefs=False)
+        self.text, self.lines = text, [0]
+        for ln in text.split('\n')[:-1]: self.lines.append(self.lines[-1] + len(ln) + 1)
+        self.root = dict(tag='', attrs={}, kids=[]); self.stack = [self.root]
+        self.feed(text); self.close()
+    def _at(self): l, c = self.getpos(); return self.lines[l - 1] + c
+    def handle_starttag(self, tag, attrs):
+        a = self._at(); n = dict(tag=tag, attrs=dict(attrs), start=a, open_end=a + len(self.get_starttag_text()), kids=[])
+        if tag in VOID: n['end'] = n['open_end']; self.stack[-1]['kids'].append(n)
+        else: self.stack.append(n)
+    def handle_startendtag(self, tag, attrs):
+        a = self._at(); self.stack[-1]['kids'].append(dict(tag=tag, attrs=dict(attrs), start=a, end=a + len(self.get_starttag_text()), kids=[]))
+    def handle_endtag(self, tag):
+        if not any(n['tag'] == tag for n in self.stack[1:]): return
+        a = self._at(); close = self.text.index('>', a) + 1
+        while True:
+            n = self.stack.pop(); n['close_start'], n['end'] = (a, close) if n['tag'] == tag else (n.get('close_start', a), a)
+            self.stack[-1]['kids'].append(n)
+            if n['tag'] == tag: break
+
+DIG = re.compile(r'\s*Dig deeper\s*[:·]?\s*', re.I)
+def dig_layout(body):
+    """Each Dig deeper fold (<details class="deeper"><summary>Dig deeper: title</summary><div>…</div></details>) ->
+    <div class="dig-pair"><details class="dig">…</details>(the element it follows)</div>. The fold comes first so that on a
+    wide screen it floats into the right margin level with the top of that element; on a narrow screen the pair is a
+    flex column that shows it after the element (hw.css, "Dig deeper"). After a sim the fold stays after it (a sim can be
+    wider than the text and would cover the margin). Several folds in a row share one spot. Run on the built body."""
+    tree = _Tree(body)
+    def summary(n): return next((k for k in n['kids'] if k['tag'] == 'summary'), None)
+    def is_dig(n):
+        if n['tag'] != 'details' or 'deeper' not in (n['attrs'].get('class') or '').split(): return False
+        s = summary(n); return bool(s and 'close_start' in s and DIG.match(re.sub(r'<[^>]+>', '', body[s['open_end']:s['close_start']])))
+    groups = []
+    def walk(n):
+        kids = n['kids']; i = 0
+        while i < len(kids):
+            if is_dig(kids[i]):
+                j = i
+                while j < len(kids) and is_dig(kids[j]): j += 1
+                groups.append((kids[i - 1] if i else None, kids[i:j])); i = j
+            else: walk(kids[i]); i += 1
+    walk(tree.root)
+    for prev, digs in sorted(groups, key=lambda g: -g[1][0]['start']):
+        out = ''
+        for d in digs:
+            s = summary(d)
+            title = DIG.sub('', body[s['open_end']:s['close_start']], count=1).strip() or 'More'
+            rest = [k for k in d['kids'] if k is not s]
+            inner = (body[rest[0]['open_end']:rest[0]['close_start']] if len(rest) == 1 and rest[0]['tag'] == 'div' and not rest[0]['attrs'] and 'close_start' in rest[0]
+                     else body[s['end']:d['close_start']])
+            out += (f'<details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">{title}</span></summary>'
+                    f'<div class="dig-body">{inner}</div></details>')
+        after = bool(prev and 'sim' in (prev['attrs'].get('class') or '').split())
+        a = prev['start'] if prev else digs[0]['start']
+        keep = body[prev['start']:prev['end']] if prev else ''
+        body = body[:a] + '<div class="dig-pair' + (' after' if after else '') + '">' + (keep + out if after else out + keep) + '</div>' + body[digs[-1]['end']:]
+    return body
+
+def without_dig(body):
+    """The page without its Dig deeper folds: what is always on screen (for the style check)."""
+    return re.sub(r'<details class="deeper"><summary>\s*Dig deeper.*?</details>', '', body, flags=re.S | re.I)
+
 def lint(k, body):
     """Seth's rule (2026-11-30): never more than 2 sentences in a row before an equation, a list, a sim or a drill;
-    and every page ends with a 'Memorize me' section."""
+    and every page ends with a 'Memorize me' section. Text inside Dig deeper folds is not checked (it is optional)."""
     out = []
+    body = without_dig(body)
     for m in re.finditer(r'<p(?: class="[^"]*")?>(.*?)</p>', body, re.S):
         if 'class="credit"' in m.group(0): continue
         runs = re.split(r'\\\(.*?\\\)|\\\[.*?\\\]', m.group(1), flags=re.S)   # display or inline maths breaks a run
@@ -144,6 +221,7 @@ def main():
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'homework {k}: {vt}')
             body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
+            body = dig_layout(body)
         else:
             question = ''
             body = ('<section id="outline"><h2>Not written yet</h2><p class="muted">Until this homework is written, here is what the schedule says to do before the next class.</p><ul>'
