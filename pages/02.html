@@ -11,6 +11,7 @@
     <li><b>From x–t to v–t:</b> straight sloped pieces of x–t become flat (constant) pieces of v–t; flat pieces of x–t become v = 0; sloping down means v is negative.</li>
     <li>A <b>curved</b> x–t graph means the velocity is changing: getting steeper means speeding up.</li>
   </ul>
+  <figure class="fig medium"><img src="img/hw02-chord-tangent.svg" alt="A curved position against time graph that gets steeper. A straight line joins two points on it: its slope is the average velocity between them. A dashed line just touches the curve at the first point: its slope is the velocity at that moment."><figcaption>A chord and a tangent on a curved position graph.</figcaption></figure>
   <details class="calc"><summary>Calculus: the tangent slope is the derivative</summary><div>
     <p>The instantaneous velocity is the limit of the average velocity as the time interval shrinks to zero: \( v = \displaystyle\lim_{\Delta t \to 0} \dfrac{\Delta x}{\Delta t} = \dfrac{dx}{dt} \). Graphically, the chord becomes the tangent.</p>
   </div></details>
@@ -36,6 +37,7 @@
   <p><b>Example:</b> A cart starts from rest and speeds up steadily to 3.0 m/s in 4.0 s. Its acceleration is
     \( a = \dfrac{3.0\ \text{m/s} - 0}{4.0\ \text{s}} = 0.75\ \text{m/s}^2 \). Its v–t graph is a straight line from 0 to 3.0 m/s; the area under it is a triangle,
     \( \tfrac12 \times 4.0\ \text{s} \times 3.0\ \text{m/s} = 6.0\ \text{m} \): that is how far it went.</p>
+    <figure class="fig medium"><img src="img/hw02-cart-vt-graph.svg" alt="A velocity against time graph. A straight line rises from zero at t = 0 to 3.0 m/s at t = 4.0 s; its slope is the acceleration, 0.75 m/s². The triangle under the line is shaded: its area, 6.0 m, is how far the cart went."><figcaption>The cart’s velocity graph.</figcaption></figure>
   <details class="calc"><summary>Calculus: acceleration as a derivative, displacement as an integral</summary><div>
     <p>\( a = \dfrac{dv}{dt} = \dfrac{d^2x}{dt^2} \), and the area under the v–t graph is the integral \( \Delta x = \displaystyle\int_{t_1}^{t_2} v\,dt \). For the cart, \( v = (0.75\ \text{m/s}^2)\,t \), so \( \Delta x = \displaystyle\int_0^{4.0} 0.75\,t\,dt = \tfrac12 (0.75)(4.0)^2 = 6.0\ \text{m} \): the triangle again.</p>
   </div></details>

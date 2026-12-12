@@ -56,11 +56,6 @@ details.calc > summary::before { content: "∫"; display: inline-grid; place-ite
 #memorize ul { padding-left: 20px; display: grid; gap: 8px; }
 .bigq { font: 600 20px/1.3 'Source Serif 4', Georgia, serif; margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--acc); background: var(--acc-soft); border-radius: 0 8px 8px 0; }
 .bigq b { display: block; font: 700 13px 'Source Sans 3', sans-serif; color: var(--acc); }
-/* figures (added with the editor: homework/edit) */
-figure.fig { margin: 18px auto; text-align: center; }
-figure.fig img { max-width: 100%; height: auto; border-radius: 8px; }
-figure.fig.small { max-width: 300px; } figure.fig.medium { max-width: 520px; }
-figure.fig figcaption { color: var(--muted); font-size: 15px; margin-top: 6px; }
 /* an equation wider than a phone scrolls sideways in its own line instead of widening the page */
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 /* Dig deeper (build.py, dig_layout): what a curious or stuck student might want, folded out of the main text.
@@ -95,3 +90,16 @@ details.dig[open] { border-left-color: var(--acc); }
   details.dig:not([open]) .dig-t::after { content: ""; }
   .dig-pair { display: block; }
 }
+/* figures: <figure class="fig [small|medium]"><img src="img/…" alt="…"><figcaption>…</figcaption></figure>, one line in the
+   page source after the paragraph it belongs to. Drawn figures (tools/figs) are SVGs with their own size (width/height =
+   viewBox) and their own light/dark colours; photos from the editor use the same classes. The image shows at its natural
+   size, never wider than its class (small 300px, medium 520px, none = the text column) and never wider than the column. */
+figure.fig { display: block; margin: 20px auto; max-width: 100%; text-align: center; }
+figure.fig.small { max-width: min(300px, 100%); } figure.fig.medium { max-width: min(520px, 100%); }
+figure.fig img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+figure.fig img:not([src$=".svg"]) { border-radius: 8px; }
+figure.fig figcaption { color: var(--muted); font-size: 14.5px; line-height: 1.4; margin: 8px auto 0; max-width: 34em; text-wrap: balance; }
+.dig-pair > figure.fig { margin-left: auto; margin-right: auto; }
+details > div > figure.fig:first-child, .dig-body > figure.fig:first-child { margin-top: 8px; }
+.dig-body figure.fig { margin: 10px auto; } .dig-body figure.fig figcaption { font-size: 13.5px; }
+@media print { figure.fig { break-inside: avoid; } }
