@@ -7,11 +7,13 @@
   <ul class="know">
     <li>When the acceleration is <b>constant</b>, three equations describe the whole motion:
       \[ v = v_0 + a t \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \qquad v^2 = v_0^2 + 2a\,(x - x_0) \]</li>
-    <li>The first is the slope of the v–t line; the second is the area under it; the third combines them to get rid of \(t\).</li>
     <li><b>Pick the equation by what you don’t know and don’t care about.</b> No time given or asked for? Use the third.</li>
     <li>Choose a positive direction first and keep the signs: a car braking while moving in +x has a negative \(a\).</li>
     <li>“From rest” means \(v_0 = 0\). “Stops” means \(v = 0\) at the end.</li>
   </ul>
+  <details class="deeper"><summary>Dig deeper: where the three equations come from</summary><div>
+    <p>The first is the slope of the v–t line; the second is the area under it. The third combines them to get rid of \(t\).</p>
+  </div></details>
   <details class="calc"><summary>Calculus: where the equations come from</summary><div>
     <p>Start from a constant acceleration and integrate twice: \( v = v_0 + \displaystyle\int_0^t a\,dt' = v_0 + a t \), then \( x = x_0 + \displaystyle\int_0^t (v_0 + a t')\,dt' = x_0 + v_0 t + \tfrac12 a t^2 \). Eliminating \(t\) between them gives the third. The algebra version is the same thing drawn as the slope and the area of the v–t line.</p>
   </div></details>
@@ -32,7 +34,7 @@
 
 <section id="ahead">
   <h2>Get ready: free fall</h2>
-  <p>Monday is about things that fly up and fall down with nothing but gravity acting on them. It is constant acceleration again, with one number you already know.</p>
+  <p>Monday is about things that move with only gravity acting on them. It is constant acceleration again.</p>
   <h3>1. The idea</h3>
   <ul class="know">
     <li>Near the Earth’s surface, without air resistance, <b>everything</b> falls with the same acceleration, \(g = 9.8\ \text{m/s}^2\), downward, whatever its mass.</li>
@@ -52,8 +54,10 @@
     <li>A shelf sits some height above your hand. Work out the launch speed that makes the ball <b>just</b> reach it, type it in, then toss. Only your first toss at each shelf counts, so calculate before you throw.</li>
     <li>Watch the v–t graph during the flight. What is its slope? Does it change at the top?</li>
     <li>Try a new shelf twice as high. Do you need twice the launch speed? (Check before you toss.)</li>
-    <li>For a challenge: switch to <i>Mystery planet</i>, read the graphs of a toss, and work out that planet’s g.</li>
   </ol>
+  <details class="deeper"><summary>Dig deeper: a mystery planet</summary><div>
+    <p>Switch to <i>Mystery planet</i>, read the graphs of a toss, and work out that planet’s g.</p>
+  </div></details>
   <!--OPENSTAX:3.5-->
   <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the idea above and the shelf.</p>
 </section>

@@ -33,13 +33,15 @@
     <li>Water hardly compresses, so whatever volume flows into a pipe each second must flow out. The <b>flow rate</b> is \( Q = Av \), in m³/s. Along a pipe:
       \[ A_1 v_1 = A_2 v_2 \]
       This is the <b>continuity equation</b>. Where the pipe narrows, the fluid speeds up.</li>
-    <li>What speeds it up? A push from behind: the pressure is higher where it is slow than where it is fast.</li>
     <li><b>Bernoulli’s equation</b> is energy conservation for each cubic metre of flowing fluid:
       \[ p_1 + \tfrac12 \rho v_1^2 + \rho g y_1 = p_2 + \tfrac12 \rho v_2^2 + \rho g y_2 \]
       Here \( \tfrac12 \rho v^2 \) is kinetic energy per volume and \( \rho g y \) is gravitational energy per volume.</li>
-    <li>At one height: where the fluid is <b>faster</b>, its pressure is <b>lower</b>. That surprises nearly everyone.</li>
-    <li>It holds for a smooth flow with no friction (no viscosity). Real blood and real air come close enough for good estimates.</li>
+    <li>At one height: where the fluid is <b>faster</b>, its pressure is <b>lower</b>.</li>
   </ul>
+  <details class="deeper"><summary>Dig deeper: Why faster means lower pressure</summary><div>
+    <p>What speeds the fluid up? A push from behind: the pressure is higher where it is slow than where it is fast.</p>
+    <p>Bernoulli holds for a smooth flow with no friction (no viscosity). Real blood and real air come close enough for good estimates.</p>
+  </div></details>
   <p><b>Example:</b> A plaque narrows an artery to half its normal area. Blood flowing at 0.40 m/s must speed up to</p>
   <p>\[ v_2 = v_1 \dfrac{A_1}{A_2} = (0.40\ \text{m/s})(2) = 0.80\ \text{m/s} \]</p>
   <p>At the same height, Bernoulli gives the pressure drop in the narrow part:</p>
@@ -62,7 +64,7 @@
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
-    <li>\( p = p_0 + \rho g h \qquad F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \)</li>
+    <li>\( p = p_0 + \rho g h \), \( F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \)</li>
     <li>Floating: the fraction under water is \( \dfrac{\rho_\text{object}}{\rho_\text{fluid}} \).</li>
     <li>Continuity: \( A_1 v_1 = A_2 v_2 \).</li>
     <li>Bernoulli: \( p + \tfrac12 \rho v^2 + \rho g y \) is the same all along a smooth flow.</li>
