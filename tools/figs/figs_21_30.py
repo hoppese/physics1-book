@@ -194,29 +194,37 @@ def hw25_landing_graph():
 def hw26_skaters():
     """Page 26, the Example in "Get ready: conservation of momentum": a 60 kg skater and a 90 kg skater push off each
     other from rest; the 60 kg skater glides away at 1.8 m/s and the 90 kg skater at 1.2 m/s the other way (the
-    text's v = −1.2 m/s). Velocities to scale, 30 units per m/s. Class medium."""
-    fig = kit.Fig('hw26-skaters', 420, 226,
-                  'Top, before: two skaters, drawn as blocks marked 60 kg and 90 kg, stand together at rest on ice. '
-                  'Bottom, after: they have moved apart. The 60 kg skater moves right at 1.8 m/s; the 90 kg skater '
-                  'moves left at 1.2 m/s, a shorter arrow.')
+    text's v = −1.2 m/s). Before: palm to palm at rest; after: gliding backward, apart, still facing each other.
+    The 90 kg skater is drawn taller and broader. Velocities to scale, 30 units per m/s. Class medium."""
+    fig = kit.Fig('hw26-skaters', 420, 312,
+                  'Top, before: two skaters stand on ice facing each other, palms together, at rest: a bigger 90 kg '
+                  'skater on the left and a smaller 60 kg skater on the right. Bottom, after the push: they glide '
+                  'apart. The 60 kg skater moves right at 1.8 m/s; the 90 kg skater moves left at 1.2 m/s, a '
+                  'shorter arrow.')
     k = 30
-    a = dict(w=54, h=44)            # 60 kg
-    b = dict(w=64, h=56)            # 90 kg
-    def pair(xa, xb, y):
-        return (fig.block(xa, y, a['w'], a['h']) + fig.block(xb, y, b['w'], b['h'])
-                + fig.math(xa, y - a['h'] / 2, '60 kg', 'middle', size=15, valign='middle', halo=False)
-                + fig.math(xb, y - b['h'] / 2, '90 kg', 'middle', size=15, valign='middle', halo=False))
-    y1, y2 = 96, 198
-    fig.add(fig.text(14, 22, 'Before: at rest', 'pt'), fig.text(14, 130, 'After the push', 'pt'))
-    fig.add(fig.line(10, 112, 410, 112, 'rule', 1.2, cap='butt'))
-    fig.add(fig.ground(20, 400, y1), fig.ground(20, 400, y2))
-    # before: side by side, touching (90 kg on the left, 60 kg on the right)
-    fig.add(pair(210 + a['w'] / 2, 210 - b['w'] / 2, y1))
-    # after
-    xa, xb = 296, 126
-    fig.add(pair(xa, xb, y2))
-    fig.add(fig.vec(xa + a['w'] / 2 + 4, y2 - a['h'] / 2, 0, 1.8 * k, 'vel', '1.8 m/s', lab=(0, -20)),
-            fig.vec(xb - b['w'] / 2 - 4, y2 - b['h'] / 2, 180, 1.2 * k, 'vel', '1.2 m/s', lab=(0, -20)))
+    A = dict(height=74, fill='person2')                  # 60 kg
+    B = dict(height=84, fill='person', build=1.18)       # 90 kg
+
+    def ice(y):                                          # a sheet of ice: a pale strip under a thin line
+        return fig.rect(16, y, 388, 7, None, 'glass', 0) + fig.line(16, y, 404, y, 'edge', 1.3, cap='butt')
+
+    def mass(p, s):
+        return fig.math(p.box[0] / 2 + p.box[2] / 2, p.box[1] - 9, s, 'middle', size=16)
+
+    y1, y2 = 134, 296
+    fig.add(fig.text(14, 22, 'Before: at rest', 'pt'), fig.text(14, 176, 'After the push', 'pt'))
+    fig.add(fig.line(10, 154, 410, 154, 'rule', 1.2, cap='butt'))
+    fig.add(ice(y1), ice(y2))
+    # before: palm to palm at x = 210 (90 kg on the left, facing right; 60 kg on the right, facing left)
+    pair = fig.push_off(210, y1, left=B, right=A)
+    fig.add(pair, mass(pair.right, '60 kg'), mass(pair.left, '90 kg'))
+    # after: upright on their skates, gliding backward, apart
+    a2 = fig.person(300, y2, pose='skate_rest', facing='left', **A)
+    b2 = fig.person(120, y2, pose='skate_rest', facing='right', **B)
+    fig.add(b2, a2, mass(a2, '60 kg'), mass(b2, '90 kg'))
+    vy = y2 - 46
+    fig.add(fig.vec(a2.box[2] + 6, vy, 0, 1.8 * k, 'vel', '1.8 m/s', lab=(0, -20)),
+            fig.vec(b2.box[0] - 6, vy, 180, 1.2 * k, 'vel', '1.2 m/s', lab=(0, -20)))
     return fig.save()
 
 

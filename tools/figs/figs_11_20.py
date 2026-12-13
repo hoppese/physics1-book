@@ -17,22 +17,24 @@ def hw11_sled():
     Lengths 0.3 units per newton: F_T = 60 N; F_N = F_G = mg (245 N for 25 kg; the ice is smooth, so no friction).
     Class medium."""
     fig = kit.Fig('hw11-sled', 440, 250,
-                  'Left: a 25 kg sled on smooth ice, pulled to the right by a horizontal rope with 60 N. Right: its '
+                  'Left: a 25 kg wooden sled on steel runners, on smooth ice, pulled to the right by a horizontal rope with 60 N. Right: its '
                   'free-body diagram: the normal force F_N up and the force of gravity F_G down, equal in length, and '
                   'a shorter tension F_T pointing right. The acceleration is drawn beside it, also to the right.')
     fig.add(fig.panels(('The sled on ice', 'Its free-body diagram'), splits=[250], y=18, top=36, bottom=236))
     gy = 176
-    fig.add(fig.ground(16, 236, gy))
-    # the sled: a box on two runners
-    bx, bw = 92, 76
-    fig.add(fig.path(f'M{bx - bw / 2 - 6} {gy - 3} H{bx + bw / 2} Q{bx + bw / 2 + 12} {gy - 3} {bx + bw / 2 + 12} {gy - 14}',
-                     'edge', None, 2.2))
-    fig.add(fig.line(bx - 24, gy - 3, bx - 24, gy - 12, 'edge', 2), fig.line(bx + 24, gy - 3, bx + 24, gy - 12, 'edge', 2))
-    blk = fig.block(bx, gy - 12, bw, 40, kind='box')
-    fig.add(blk, fig.math(bx, gy - 26, '25 kg', 'middle', size=16, halo=False))
-    ry = gy - 30
-    fig.add(fig.rope(bx + bw / 2, ry, 190, ry, 2.6))
-    fig.add(fig.vec(190, ry, 0, 36, 'force', '60 N', lab=(-20, -20)))
+    fig.add(fig.rect(16, gy, 220, 7, None, 'glass', 0), fig.line(16, gy, 236, gy, 'edge', 1.3, cap='butt'))   # ice
+    # the sled: a wooden deck of slats on struts, steel runners curling up at the front, the rope tied there
+    x0, x1, dy = 46, 140, gy - 20
+    fig.add(*[fig.line(x, gy - 3, x - 4, dy + 4, 'edge', 2.2) for x in (58, 92, 126)])
+    fig.add(fig.path(f'M{x0 - 4} {gy - 2} H{x1} Q{x1 + 14} {gy - 2} {x1 + 14} {gy - 14} Q{x1 + 14} {dy - 2} {x1 + 2} {dy - 2}',
+                     'edge', None, 2.6, extra='stroke-linecap:round;stroke-linejoin:round'))
+    fig.add(fig.rect(x0, dy - 4, x1 - x0, 8, 'woodline', 'wood', 1.2, 2))
+    fig.add(*[fig.line(x, dy - 4, x, dy + 4, 'woodline', 1) for x in (70, 94, 118)])
+    fig.keepout(x0 - 4, dy - 6, x1 + 16, gy)
+    fig.add(fig.math((x0 + x1) / 2, dy - 16, '25 kg', 'middle', size=16))
+    ry = gy - 14
+    fig.add(fig.rope(x1 + 14, ry, 196, ry, 2.6))
+    fig.add(fig.vec(196, ry, 0, 36, 'force', '60 N', lab=(-20, -20)))
     fig.add(fig.text(70, 214, 'smooth ice', 'ds', 'middle'))
     k = 0.3                                       # units per newton
     fig.add(fig.fbd(330, 130, [('\\vec{F}_N', 90, 245 * k), ('\\vec{F}_G', 270, 245 * k), ('\\vec{F}_T', 0, 60 * k)],
@@ -189,14 +191,10 @@ def hw18_banked():
                   'lines split F_N into F_N cos θ, straight up and as long as F_G, and F_N sin θ, toward the '
                   'centre. The acceleration, beside it, points toward the centre.')
     fig.add(fig.panels(('A banked curve, from behind', 'Its free-body diagram'), splits=[214], y=18, top=36, bottom=248))
-    # the road: a wedge rising to the right; the car's back as a rounded box sitting on it
+    # the road: a wedge rising to the right; the car, seen from behind, tilted with it
     ramp = fig.incline(36, 196, 160, th, 'θ', ground_ext=(18, 12))
     fig.add(ramp)
-    cxr, cyr = ramp.at(92)
-    for d in (-24, 24):                        # two tyres on the road, the body on top of them
-        wx, wy = kit.pt(cxr, cyr, th, d, 7)
-        fig.add(fig.circle(wx, wy, 7, None, 'tire'))
-    fig.add(fig.block(*kit.pt(cxr, cyr, th, 0, 9), 74, 32, ang=th, kind='box', label='car'))
+    fig.add(fig.car_rear(*ramp.at(96), 78, ang=th))
     fig.add(fig.vec(74, 68, 180, 48, 'muted', None), fig.text(52, 90, 'to the centre', 'ds', 'middle'))
     fig.keepout(14, 52, 100, 96)
     # the free-body diagram

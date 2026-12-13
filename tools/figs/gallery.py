@@ -117,6 +117,33 @@ def _(g):
     g.add(t, g.block((t.bed[0] + t.bed[1]) / 2, t.bed[2], 34, 26, kind='crate'))
 
 
+@tile('car_rear(): a car seen from behind, tilted with a banked road', 340, 200)
+def _(g):
+    r = g.incline(40, 170, 240, 18, 'θ', ground_ext=(20, 20))
+    g.add(r, g.car_rear(*r.at(140), 80, ang=18))
+
+
+@tile('person(): standing (front, side), skating, at rest on skates', 520, 150,
+      'A flat pictogram: no face, no outline; fill="person" or "person2" tells two people apart; build > 1 is heavier.')
+def _(g):
+    g.add(g.ground(10, 510, 130))
+    g.add(g.person(50, 130, 100, 'front'), g.person(150, 130, 100, 'stand', fill='person2'),
+          g.person(260, 130, 90, 'skate'), g.person(380, 130, 90, 'skate_rest', fill='person2'),
+          g.person(460, 130, 100, 'stand', facing='left', build=1.2))
+
+
+@tile('push_off(): two skaters palm to palm', 340, 150)
+def _(g):
+    g.add(g.ground(10, 330, 130))
+    g.add(g.push_off(170, 130, dict(height=86, build=1.18), dict(height=76, fill='person2')))
+
+
+@tile('person(): a diver laid out and tucked (anchor="centre", ang)', 340, 170)
+def _(g):
+    g.add(g.person(90, 85, 100, 'layout', ang=-58, anchor='centre'), g.com(90, 85, 5))
+    g.add(g.person(250, 85, 100, 'tuck', ang=-30, anchor='centre'))
+
+
 @tile('axes_xy(): coordinate axes (also tilted)', 300, 170)
 def _(g):
     g.add(g.axes_xy(70, 100, 70, 60), g.axes_xy(210, 110, 70, 60, ang=25))

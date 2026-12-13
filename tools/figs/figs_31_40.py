@@ -4,8 +4,7 @@
 
 One function per figure, named after its file. Each uses only the numbers, names and symbols its page already
 states, and its docstring says which page and which paragraph it belongs to. Run, then `python3 build.py`.
-Pages 33 (a diver cannot be drawn without a person; the sims show the loop and the satellite) and 38's pressure
-example (one number, nothing to picture) get no figure.
+Page 38's pressure example (one number, nothing to picture) gets no figure.
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +66,30 @@ def hw32_merry_go_round():
             fig.vec(cx + R, cy, 90, 70, 'force', 'F = 60 N', lab=(-4, -16)),
             fig.text(cx, cy + R + 24, 'solid disk, 150 kg', 'ds', 'middle'),
             fig.note('top view'))
+    return fig.save()
+
+
+def hw33_diver():
+    """Page 33, the Example in "Get ready: angular momentum": a diver leaves the board laid out (I = 14 kg·m²,
+    0.80 rev/s) and tucks (I = 4.0 kg·m², 2.8 rev/s, the text's result). The same person drawn at the same scale both
+    ways, turning about her centre of mass: tucking pulls her mass in toward the axis. "Laid out" and "tuck" are
+    diving words a student may not know; the picture says what they are. Class medium."""
+    fig = kit.Fig('hw33-diver', 420, 236,
+                  'The same diver drawn twice at the same scale, turning about her centre of mass. Left, laid out: '
+                  'body straight, I = 14 kg·m², turning at 0.80 rev/s. Right, tucked: knees pulled to the chest and '
+                  'hugged, so her mass is closer to the axis; I = 4.0 kg·m², turning at 2.8 rev/s.')
+    fig.add(fig.panels(('Laid out', 'Tucked'), splits=[236], y=18, top=36, bottom=228))
+    H = 96                                    # her standing height, the same in both
+    # laid out: straight body, turned part-way through a somersault; the axis marked at her centre of mass
+    c1 = (118, 112)
+    p1 = fig.person(*c1, H, 'layout', ang=-58, anchor='centre')
+    fig.add(fig.arc_arrow(*c1, 60, 150, 30, 'ink', 2), p1, fig.com(*c1, 5))
+    # tucked: the same person folded up, so it turns faster (a longer arc arrow, the same time)
+    c2 = (328, 116)
+    p2 = fig.person(*c2, H, 'tuck', ang=-30, anchor='centre')
+    fig.add(fig.arc_arrow(*c2, 40, 170, -60, 'ink', 2), p2, fig.com(c2[0] - 2, c2[1] + 4, 5))
+    for x, I, w in ((118, 'I = 14 kg·m^2', 'ω = 0.80 rev/s'), (328, 'I = 4.0 kg·m^2', 'ω = 2.8 rev/s')):
+        fig.add(fig.math(x, 196, I, 'middle', size=17), fig.math(x, 220, w, 'middle', size=17))
     return fig.save()
 
 
@@ -308,6 +331,6 @@ def hw40_leaky_bottle():
 
 
 if __name__ == '__main__':
-    for fn in (hw31_wrench, hw32_merry_go_round, hw34_forearm, hw35_apple_moon, hw36_newtons_cannon, hw37_door,
+    for fn in (hw31_wrench, hw32_merry_go_round, hw33_diver, hw34_forearm, hw35_apple_moon, hw36_newtons_cannon, hw37_door,
                hw38_buoyancy, hw39_artery, hw40_leaky_bottle):
         print(fn())

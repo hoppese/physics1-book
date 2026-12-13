@@ -52,6 +52,8 @@ PALETTE = {
     'tire': ('#2c2f33', '#454c54'), 'rim': ('#c3c9cf', '#8a939c'),
     'rope': ('#c8a96e', '#a08756'), 'rope2': ('#7a5f32', '#d9c08f'),
     'cord': ('#3b3f44', '#c3cad1'),
+    'person': ('#4d5965', '#b3bfca'), 'person2': ('#9a8670', '#8f7b66'),   # people: two neutral tones
+    'tail': ('#ff6f5e', '#ff7a6a'),     # a car's tail lights
 }
 # what each vector role looks like: shaft width, head length, head half-width
 VSTYLE = {'force': (2.6, 13, 5.2), 'vel': (2.4, 12, 4.8), 'acc': (2.4, 12, 4.8), 'disp': (2.2, 11, 4.4),
@@ -297,6 +299,129 @@ def _seg_hits_box(x1, y1, x2, y2, b):
 
 def _box_overlap(a, b, pad=0):
     return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
+
+
+# ---- people (pictogram figures) -------------------------------------------------------------------------------------
+# A person is drawn the way signage and good textbooks draw one: flat solid shapes, no outline, no face. Every limb is
+# a chain of tapered capsules (two circles and their outer tangents); parts nearer the viewer are cut out of the parts
+# behind them by a thin gap of page colour (an SVG mask), so the figure reads without outlines. Proportions in heads
+# (h = height / 7.5), measured from the soles: knee 2.0, hip 3.9, shoulder top 6.25, head 6.5 to 7.5.
+
+def _hull(circles, n=72):
+    """The convex hull of some circles [(x, y, r), ...] as a closed path (points sampled round each circle)."""
+    pts = []
+    for x, y, r in circles:
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            pts.append((x + r * math.cos(a), y + r * math.sin(a)))
+    pts = sorted(set((round(px, 3), round(py, 3)) for px, py in pts))
+    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 0:
+            hi.pop()
+        hi.append(p)
+    hull = lo[:-1] + hi[:-1]
+    return 'M' + ' L'.join(f'{f(x)} {f(y)}' for x, y in hull) + ' Z'
+
+
+def _dn(a):
+    """Unit vector of a limb at angle a (degrees) from straight down, + = forward (toward +x); y is UP here."""
+    r = math.radians(a)
+    return math.sin(r), -math.cos(r)
+
+
+def _ik(s, t, l1, l2, bend=1):
+    """Two-link reach from s toward t (lengths l1, l2): returns the middle joint. bend=+1 bends one way, -1 the other."""
+    dx, dy = t[0] - s[0], t[1] - s[1]
+    d = max(1e-6, min(math.hypot(dx, dy), l1 + l2 - 1e-6))
+    a = math.atan2(dy, dx)
+    c = max(-1, min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))
+    b = a + bend * math.acos(c)
+    return s[0] + l1 * math.cos(b), s[1] + l1 * math.sin(b)
+
+
+# the poses: angles in degrees. trunk = lean from vertical (+ forward); legs/arms = (near, far);
+# leg = (thigh angle from straight down, + forward; knee bend, + = shin swings back; foot: + toes up)
+# arm = (upper-arm angle from straight down, + forward; elbow bend, + = forearm swings forward/up), or ('reach', (x, y))
+POSES = {
+    'stand':      dict(trunk=0, head=0, legs=((3, 4, 0), (-3, 4, 0)), arms=((6, 8), (-4, 6))),
+    'skate':      dict(trunk=24, head=-12, legs=((22, 42, 6), (-52, 6, -12)), arms=((-30, 18), (38, 30)), skates=True),
+    'skate_rest': dict(trunk=4, head=0, legs=((8, 12, 0), (-6, 8, 0)), arms=((18, 22), (10, 18)), skates=True),
+    'push':       dict(trunk=10, head=-6, legs=((12, 10, 0), (-20, 6, -2)), arms=((80, 4), (74, 8)), skates=True),
+    'tuck':       dict(trunk=10, head=25, legs=((120, 150, -85), (116, 148, -85)), arms=('hug', 'hug'), fold=True, sm=0.65),
+    'layout':     dict(trunk=0, head=0, legs=((0, 0, -62), (0, 0, -62)), arms=((4, 4), (4, 4))),
+}
+
+
+def _person_parts(pose, build=1.0, reach=None):
+    """The shapes of a side-view person, in heads, y UP, pelvis at (0, 0), facing +x. Returns (layers, joints):
+    layers = [back, middle, front], each a list of circle-lists (each drawn as one hull); joints = named points."""
+    P = POSES[pose] if isinstance(pose, str) else pose
+    bw = build
+    t = math.radians(P['trunk'])
+    up = (math.sin(t), math.cos(t))
+    along = lambda d, side=0: (up[0] * d + up[1] * side, up[1] * d - up[0] * side)   # side: + = forward of the trunk
+    torso = [(*along(0.05, -0.06), 0.53 * bw), (*along(1.2, 0.0), 0.52 * bw), (*along(1.88, 0.02), 0.56 * bw)]
+    sh = along(2.0, 0.02)                       # shoulder joint
+    ht = math.radians(P['trunk'] + P.get('head', 0))
+    hc = (sh[0] + 1.02 * math.sin(ht), sh[1] + 1.02 * math.cos(ht))   # head centre: a clear gap above the shoulders
+    J = dict(pelvis=(0, 0), shoulder=sh, head=hc)
+
+    def leg(spec, side):
+        a, k, ft = spec
+        hip = along(-0.02, 0.06 if side else -0.06)
+        kn = (hip[0] + 1.86 * _dn(a)[0], hip[1] + 1.86 * _dn(a)[1])
+        sa = a - k
+        an = (kn[0] + 1.84 * _dn(sa)[0], kn[1] + 1.84 * _dn(sa)[1])
+        fa = sa + 90 + ft                       # the foot points forward, at right angles to the shin
+        toe = (an[0] + 0.78 * _dn(fa)[0], an[1] + 0.78 * _dn(fa)[1])
+        heel = (an[0] - 0.12 * _dn(fa)[0] - 0.05 * _dn(sa)[0], an[1] - 0.12 * _dn(fa)[1] - 0.05 * _dn(sa)[1])
+        return ([[(*hip, 0.44 * bw), (*kn, 0.28 * bw)], [(*kn, 0.28 * bw), (*an, 0.17 * bw)],
+                 [(*heel, 0.17 * bw), (*an, 0.17 * bw), (*toe, 0.13 * bw)]], dict(knee=kn, ankle=an, toe=toe, heel=heel, fdir=fa))
+
+    def arm(spec, side):
+        s = (sh[0], sh[1])
+        if spec == 'hug':                       # hands round the shins (for a tuck)
+            wr = J['shin_mid']                  # elbows out to the sides: from the side the arm looks straight
+            el = ((s[0] + wr[0]) / 2, (s[1] + wr[1]) / 2)
+        elif spec[0] == 'reach':
+            el = _ik(s, spec[1], 1.32, 1.3, -1)
+            dx, dy = spec[1][0] - el[0], spec[1][1] - el[1]
+            n = math.hypot(dx, dy) or 1
+            wr = (el[0] + 1.3 * dx / n, el[1] + 1.3 * dy / n)
+        else:
+            a, e = spec
+            el = (s[0] + 1.32 * _dn(a)[0], s[1] + 1.32 * _dn(a)[1])
+            wr = (el[0] + 1.3 * _dn(a + e)[0], el[1] + 1.3 * _dn(a + e)[1])
+        return [[(*s, 0.29 * bw), (*el, 0.21 * bw)], [(*el, 0.21 * bw), (*wr, 0.18 * bw)]], dict(elbow=el, hand=wr)
+
+    ln, jn = leg(P['legs'][0], 1)
+    lf, jf = leg(P['legs'][1], 0)
+    J.update(knee=jn['knee'], ankle=jn['ankle'], toe=jn['toe'], knee2=jf['knee'], ankle2=jf['ankle'], toe2=jf['toe'])
+    sm = P.get('sm', 0.5); J['shin_mid'] = (jn['knee'][0] * sm + jn['ankle'][0] * (1 - sm), jn['knee'][1] * sm + jn['ankle'][1] * (1 - sm))
+    an_, jan = arm(P['arms'][0], 1)
+    af, jaf = arm(P['arms'][1], 0)
+    J.update(hand=jan['hand'], hand2=jaf['hand'], elbow=jan['elbow'])
+    blades = []
+    if P.get('skates'):
+        for j in (jn, jf):
+            fa, sa_ = j['fdir'], None
+            d = _dn(fa)
+            nrm = (d[1], -d[0])                 # the sole's normal, pointing down (y up)
+            if nrm[1] > 0:
+                nrm = (-nrm[0], -nrm[1])
+            off = 0.3
+            a0 = (j['heel'][0] - 0.1 * d[0] + off * nrm[0], j['heel'][1] - 0.1 * d[1] + off * nrm[1])
+            a1 = (j['toe'][0] + 0.12 * d[0] + off * nrm[0], j['toe'][1] + 0.12 * d[1] + off * nrm[1])
+            blades.append((a0, a1, j['heel'], j['toe'], nrm))
+    groups = [('far_arm', af), ('far_leg', lf), ('torso', [torso]), ('head', [[(*hc, 0.5)]]), ('near_leg', ln), ('near_arm', an_)]
+    layers = groups
+    return layers, J, blades
 
 
 class Fig:
@@ -851,10 +976,175 @@ class Fig:
         self.keepout(x - w / 2, Y(0.38), x + w / 2, y)
         return Part(s, bed=(xs[0], xs[1], Y(0.165)), centre=(x, Y(0.2)))
 
+    def car_rear(self, x, y, w=80, ang=0, role='paint'):
+        """A car seen from behind (the side-view car() turned round): (x, y) = the middle of the road between its
+        tyres; w = its width. ang tilts it with the road (a banked curve), about (x, y). Body, rear window, tail
+        lights, bumper, number plate and two tyres. Returns a Part with .centre (about where its centre of mass is)
+        and .top."""
+        P = lambda u, v: pt(x, y, ang, u * w, v * w)          # u across (right +), v up from the road
+        poly = lambda pts: 'M' + ' L'.join(f'{f(a)} {f(b)}' for a, b in pts) + ' Z'
+
+        def rr(u0, v0, u1, v1, r):                             # a rounded rectangle in car coordinates
+            r = min(r, (u1 - u0) / 2, (v1 - v0) / 2)
+            pts = []
+            for cu, cv, a0 in ((u1 - r, v0 + r, -90), (u1 - r, v1 - r, 0), (u0 + r, v1 - r, 90), (u0 + r, v0 + r, 180)):
+                for i in range(7):
+                    a = math.radians(a0 + 15 * i)
+                    pts.append(P(cu + r * math.cos(a), cv + r * math.sin(a)))
+            return poly(pts)
+
+        def trap(v0, v1, hw0, hw1, r):                         # a cabin: wider at v0, narrower at v1, round top corners
+            pts = [P(-hw0, v0), P(hw0, v0)]
+            for i in range(7):
+                a = math.radians(15 * i)
+                pts.append(P(hw1 - r + r * math.cos(a), v1 - r + r * math.sin(a)))
+            for i in range(7):
+                a = math.radians(90 + 15 * i)
+                pts.append(P(-hw1 + r + r * math.cos(a), v1 - r + r * math.sin(a)))
+            return poly(pts)
+
+        dark = role + '2' if role + '2' in PALETTE else 'edge'
+        s = ''
+        for su in (-1, 1):                                     # tyres, standing on the road
+            s += self.path(rr(su * 0.36 - 0.085, 0, su * 0.36 + 0.085, 0.22, 0.035), None, 'tire', 0)
+        s += self.path(rr(-0.3, 0.07, 0.3, 0.16, 0.01), None, 'tire', 0)                       # the shadow underneath
+        s += self.path(trap(0.44, 0.76, 0.41, 0.31, 0.07), dark, role, 1.3)                     # cabin
+        s += self.path(trap(0.5, 0.7, 0.345, 0.27, 0.035), None, 'glass', 0)                    # rear window
+        for su in (-1, 1):                                     # wing mirrors
+            s += self.path(rr(min(su * 0.41, su * 0.5), 0.5, max(su * 0.41, su * 0.5), 0.56, 0.02), dark, role, 1)
+        s += self.path(rr(-0.5, 0.13, 0.5, 0.48, 0.06), dark, role, 1.3)                       # the body
+        s += self.line(*P(-0.38, 0.445), *P(0.38, 0.445), dark, 1)                              # boot lid
+        for su in (-1, 1):                                     # tail lights
+            s += self.path(rr(min(su * 0.32, su * 0.46), 0.33, max(su * 0.32, su * 0.46), 0.41, 0.02), dark, 'tail', 1)
+        s += self.path(rr(-0.47, 0.13, 0.47, 0.21, 0.035), None, 'metal2', 0)                   # bumper
+        s += self.path(rr(-0.11, 0.23, 0.11, 0.3, 0.01), 'edge', 'obj', 0.8)                    # number plate
+        corners = [P(u, v) for u in (-0.53, 0.53) for v in (0, 0.76)]
+        self.keepout(min(p[0] for p in corners), min(p[1] for p in corners), max(p[0] for p in corners), max(p[1] for p in corners))
+        return Part(s, centre=P(0, 0.33), top=P(0, 0.76))
+
     def com(self, x, y, r=6):
         """The centre-of-mass sign: a circle in quarters, two filled."""
         return (self.circle(x, y, r, 'ink', 'bg', 1.3)
                 + self.path(f'M{f(x)} {f(y)} V{f(y - r)} A{f(r)} {f(r)} 0 0 1 {f(x + r)} {f(y)} Z M{f(x)} {f(y)} V{f(y + r)} A{f(r)} {f(r)} 0 0 1 {f(x - r)} {f(y)} Z', None, 'ink', 0))
+
+    def person(self, x, y, height=80, pose='stand', facing='right', fill='person', build=1.0, ang=0, anchor='feet', hand_at=None):
+        """A person as a flat pictogram (no face, no outline), side view. (x, y) = the point under the feet (anchor
+        'feet'; with skates, under the blades) or the body's centre (anchor 'centre', for a diver turning in the air).
+        height = standing height in units (60-110 in figures); pose: 'stand', 'front' (standing, seen from the
+        front), 'skate' (gliding forward on one skate, the other leg back), 'skate_rest' (upright on skates), 'push'
+        (on skates, both arms straight forward: two of them facing each other meet palm to palm), 'tuck', 'layout', or a
+        dict like POSES' (angles of trunk, head, legs and arms).
+        fill = 'person' or 'person2' (two neutral tones to tell two people apart). build > 1 makes a heavier person
+        (wider, not taller). ang turns the whole figure (degrees, + = counterclockwise) about (x, y).
+        hand_at = (x, y): both hands reach for that point (the push-off: put it at the other skater's hand); place the
+        person so it is within reach. Returns a Part with .hand (the near hand's centre), .hand2, .hand_r (its
+        radius), .head, .top (the highest point), .centre and .box."""
+        h = height / 7.5
+        k = 1 if facing == 'right' else -1
+        if pose == 'front':
+            return self._person_front(x, y, h, fill, build)
+        layers, J, blades = _person_parts(pose, build)
+        # local (heads, y up) -> figure, before placing: find the lowest point to stand it on y
+        allc = [c for nm, L in layers for shape in L for c in shape]
+        if anchor == 'feet':
+            low = min(cy - r for cx, cy, r in allc)
+            if blades:
+                low = min(low, min(min(b[0][1], b[1][1]) for b in blades) - 0.045)
+            ox, oy = 0, low
+        else:
+            xs = [cx for cx, cy, r in allc]; ys = [cy for cx, cy, r in allc]
+            ox, oy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        a = math.radians(ang)
+        if hand_at:                                 # figure point -> local, then both arms reach for it
+            u, v = hand_at[0] - x, -(hand_at[1] - y)
+            tl = (ox + (u * math.cos(a) + v * math.sin(a)) / (k * h), oy + (-u * math.sin(a) + v * math.cos(a)) / h)
+            P2 = dict(POSES[pose] if isinstance(pose, str) else pose)
+            P2['arms'] = (('reach', tl), ('reach', tl))
+            layers, J, blades = _person_parts(P2, build)
+
+        def T(px, py):                              # heads, y up -> figure units, y down (with facing and turn)
+            u, v = k * (px - ox) * h, (py - oy) * h
+            return x + u * math.cos(a) - v * math.sin(a), y - (u * math.sin(a) + v * math.cos(a))
+
+        names = [nm for nm, L in layers]
+        shapes = [[[(*T(cx, cy), r * h) for cx, cy, r in shape] for shape in L] for nm, L in layers]
+        i = getattr(self, '_npeople', 0)
+        self._npeople = i + 1
+        gap = max(0.9, 0.11 * h)
+        paths = [[_hull(s) for s in L] for L in shapes]
+        pts = [(cx + dx * r, cy + dy * r) for L in shapes for s in L for cx, cy, r in s for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        x0, x1 = min(p[0] for p in pts) - 4, max(p[0] for p in pts) + 4
+        y0, y1 = min(p[1] for p in pts) - 4, max(p[1] for p in pts) + 4
+        out = []
+        # which parts are NOT cut by a part in front of them: the legs join the hips without a seam (except in a tuck,
+        # where the thighs lie across the body), the head is never cut
+        join = {('far_leg', 'torso'), ('torso', 'near_leg'), ('far_leg', 'head'), ('torso', 'head'), ('far_arm', 'head')}
+        if (POSES.get(pose) if isinstance(pose, str) else pose).get('fold'):
+            join = {('far_leg', 'torso'), ('far_leg', 'head'), ('torso', 'head'), ('far_arm', 'head')}
+        for li, L in enumerate(paths):
+            above = [d for lj, M in enumerate(paths[li + 1:], li + 1) if (names[li], names[lj]) not in join for d in M]
+            body = ''.join(f'<path d="{d}"/>' for d in L)
+            if above:
+                mid = self.id(f'pm{i}-{li}')
+                cut = ''.join(f'<path d="{d}" style="fill:#000;stroke:#000;stroke-width:{f(2 * gap)};stroke-linejoin:round"/>' for d in above)
+                self.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="{f(x0)}" y="{f(y0)}" width="{f(x1 - x0)}" '
+                                 f'height="{f(y1 - y0)}"><rect x="{f(x0)}" y="{f(y0)}" width="{f(x1 - x0)}" height="{f(y1 - y0)}" '
+                                 f'style="fill:#fff"/>{cut}</mask>')
+                out.append(f'<g mask="url(#{mid})" style="fill:{c(fill)}">{body}</g>')
+            else:
+                out.append(f'<g style="fill:{c(fill)}">{body}</g>')
+        for b0, b1, heel, toe, nrm in blades:      # a skate: a thin blade under the boot, held by two short posts
+            A, B = T(*b0), T(*b1)
+            w = max(1.4, 0.1 * h)
+            P0 = T(b0[0] + 0.2 * (b1[0] - b0[0]), b0[1] + 0.2 * (b1[1] - b0[1]))
+            P1 = T(b0[0] + 0.78 * (b1[0] - b0[0]), b0[1] + 0.78 * (b1[1] - b0[1]))
+            Q0 = T(b0[0] + 0.2 * (b1[0] - b0[0]) - nrm[0] * 0.22, b0[1] + 0.2 * (b1[1] - b0[1]) - nrm[1] * 0.22)
+            Q1 = T(b0[0] + 0.78 * (b1[0] - b0[0]) - nrm[0] * 0.22, b0[1] + 0.78 * (b1[1] - b0[1]) - nrm[1] * 0.22)
+            out.append(self.line(*A, *B, fill, w, cap='round') + self.line(*P0, *Q0, fill, w * 0.8, cap='round')
+                       + self.line(*P1, *Q1, fill, w * 0.8, cap='round'))
+        self.keepout(x0 + 4, y0 + 4, x1 - 4, y1 - 4)
+        g = lambda nm: T(*J[nm])
+        return Part(''.join(out), hand=g('hand'), hand2=g('hand2'), hand_r=0.18 * build * h, head=g('head'), top=(x, y0 + 4),
+                    centre=((x0 + x1) / 2, (y0 + y1) / 2), box=(x0 + 4, y0 + 4, x1 - 4, y1 - 4), h=h)
+
+
+    def push_off(self, x, y, left, right, pose='push'):
+        """Two people on skates facing each other, palm to palm, the palms meeting at x; y = the ice. left, right =
+        person() settings, e.g. dict(height=84, build=1.18) and dict(height=74, fill='person2'). Returns a Part with
+        .left and .right (each a person() Part: .box, .head, ...)."""
+        probe = Fig('probe', self.w, self.h, '')
+        pr = probe.person(0, y, pose=pose, facing='left', **right)
+        pl = probe.person(0, y, pose=pose, facing='right', **left)
+        r = self.person(x + pr.hand_r - pr.hand[0], y, pose=pose, facing='left', **right)
+        touch = (r.hand[0] - r.hand_r - pl.hand_r, r.hand[1])
+        l = self.person(touch[0] - pl.hand[0], y, pose=pose, facing='right', hand_at=touch, **left)
+        return Part(l + r, left=l, right=r)
+
+    def _person_front(self, x, y, h, fill, build):
+        """A standing person seen from the front (see person())."""
+        bw = build
+        Y = lambda v: y - v * h
+        X = lambda u: x + u * h
+        torso = [(X(-0.48 * bw), Y(5.93), 0.30 * h), (X(0.48 * bw), Y(5.93), 0.30 * h),
+                 (X(-0.46 * bw), Y(4.5), 0.3 * h), (X(0.46 * bw), Y(4.5), 0.3 * h),
+                 (X(-0.5 * bw), Y(3.85), 0.32 * h), (X(0.5 * bw), Y(3.85), 0.32 * h)]
+        legs = []
+        for s in (-1, 1):
+            hip, kn, an = (X(s * 0.42 * bw), Y(3.75)), (X(s * 0.36 * bw), Y(2.0)), (X(s * 0.33 * bw), Y(0.32))
+            legs.append([(*hip, 0.36 * h * bw), (*kn, 0.25 * h * bw)])
+            legs.append([(*kn, 0.25 * h * bw), (*an, 0.16 * h * bw)])
+            legs.append([(*an, 0.16 * h * bw), (X(s * 0.42 * bw), Y(0.16), 0.16 * h)])
+        arms = []
+        for s in (-1, 1):
+            shx = s * (0.78 * bw + 0.3)
+            sh, el, wr = (X(shx), Y(5.9)), (X(shx + s * 0.16), Y(4.62)), (X(shx + s * 0.26), Y(3.4))
+            arms.append([(*sh, 0.25 * h * bw), (*el, 0.19 * h * bw)])
+            arms.append([(*el, 0.19 * h * bw), (*wr, 0.165 * h * bw)])
+        head = [(x, Y(7.0), 0.5 * h)]
+        body = ''.join(f'<path d="{_hull(s)}"/>' for s in [torso] + legs + arms + [head])
+        self.keepout(X(-1.4 * bw), Y(7.5), X(1.4 * bw), y)
+        return Part(f'<g style="fill:{c(fill)}">{body}</g>', top=(x, Y(7.5)), head=(x, Y(7.0)), centre=(x, Y(3.75)),
+                    hand=(X(1.3), Y(3.4)), hand2=(X(-1.3), Y(3.4)), box=(X(-1.4), Y(7.5), X(1.4), y), h=h)
 
     # ================================================================================================================
     # physics diagrams

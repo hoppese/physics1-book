@@ -98,7 +98,13 @@ Every method returns SVG; some return a `Part` that also carries geometry (`.tip
 - **Text**: `math(x, y, s, anchor, role, size, valign)`, `text(x, y, s, cls)` (cls nm, ds, pt, nt), `note()`.
 - **Objects**: `dot`, `block(x, y, w, h, ang, kind='box'|'crate')`, `ground(x1, x2, y, side='down'|'up')`, `wall`,
   `incline(x, y, base, ang, label)` (`.at(d, up)` = point on the slope), `rope`, `cord`, `pulley`, `spring`,
-  `ball`, `wheel`, `cart`, `car`, `truck` (`.bed`), `com`. No person: draw a dot, a block or a sketch of the thing.
+  `ball`, `wheel`, `cart`, `car`, `car_rear(x, y, w, ang)` (from behind, tilts with a banked road), `truck` (`.bed`), `com`.
+- **People**: `person(x, y, height, pose, facing, fill, build, ang, anchor, hand_at)`: a flat pictogram (no face, no
+  outline, 7.5 heads tall; parts in front are cut from parts behind by a thin gap). Poses `stand`, `front`, `skate`,
+  `skate_rest`, `push`, `tuck`, `layout` (or a dict of joint angles, see `POSES`); `fill='person'` or `'person2'` (two
+  neutral tones) tells two people apart; `build` > 1 is heavier; `anchor='centre'` and `ang` turn a diver in the air.
+  `push_off(x, y, left, right)`: two skaters palm to palm. 60 to 110 units tall; draw a person only where the text
+  is about one (a skater, a diver), never as decoration.
 - **Diagrams**: `axes_xy(x, y, lx, ly, ang)`, `fbd(x, y, forces, body, axes, beside, beside_at)`,
   `motion_diagram(x, y, xs, labels)`, `projectile(x0, y0, v0, ang, scale, marks, comps)`,
   `beam(x1, x2, y, pivot, forces, dims, rot)`, `energy_bars(x, y, groups, scale, below, signs)`, `panels(titles, splits)`.
