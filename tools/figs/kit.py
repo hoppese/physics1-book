@@ -353,8 +353,11 @@ POSES = {
     'skate':      dict(trunk=24, head=-12, legs=((22, 42, 6), (-52, 6, -12)), arms=((-30, 18), (38, 30)), skates=True),
     'skate_rest': dict(trunk=4, head=0, legs=((8, 12, 0), (-6, 8, 0)), arms=((18, 22), (10, 18)), skates=True),
     'push':       dict(trunk=10, head=-6, legs=((12, 10, 0), (-20, 6, -2)), arms=((80, 4), (74, 8)), skates=True),
-    'tuck':       dict(trunk=10, head=25, legs=((120, 150, -85), (116, 148, -85)), arms=('hug', 'hug'), fold=True, sm=0.65),
-    'layout':     dict(trunk=0, head=0, legs=((0, 0, -62), (0, 0, -62)), arms=((4, 4), (4, 4))),
+    # tuck: back rounded (curl), chin down, knees up at the chest, heels at the seat, toes pointed; both hands hold
+    # the front of the shins (grip = (how far in front of the shin, elbow bend)), elbows low beside the thighs
+    'tuck':       dict(trunk=12, head=45, legs=((138, 158, -110), (138, 158, -110)), arms=('hug', 'hug'), fold=True,
+                       sm=0.5, curl=0.15, grip=(0.28, -1), hips=0),
+    'layout':     dict(trunk=0, head=0, legs=((0, 0, -80), (0, 0, -80)), arms=((4, 4), (4, 4)), hips=0),
 }
 
 
@@ -366,7 +369,8 @@ def _person_parts(pose, build=1.0, reach=None):
     t = math.radians(P['trunk'])
     up = (math.sin(t), math.cos(t))
     along = lambda d, side=0: (up[0] * d + up[1] * side, up[1] * d - up[0] * side)   # side: + = forward of the trunk
-    torso = [(*along(0.05, -0.06), 0.53 * bw), (*along(1.2, 0.0), 0.52 * bw), (*along(1.88, 0.02), 0.56 * bw)]
+    cu = P.get('curl', 0)                       # a rounded back (a tuck): the middle of the trunk bows backward
+    torso = [(*along(0.05, -0.06), 0.53 * bw), (*along(1.2, -cu), 0.52 * bw), (*along(1.88, 0.02), 0.56 * bw)]
     sh = along(2.0, 0.02)                       # shoulder joint
     ht = math.radians(P['trunk'] + P.get('head', 0))
     hc = (sh[0] + 1.02 * math.sin(ht), sh[1] + 1.02 * math.cos(ht))   # head centre: a clear gap above the shoulders
@@ -374,7 +378,8 @@ def _person_parts(pose, build=1.0, reach=None):
 
     def leg(spec, side):
         a, k, ft = spec
-        hip = along(-0.02, 0.06 if side else -0.06)
+        hs = P.get('hips', 0.06)                # the two hips' offset (0 when both legs move together, so none peeks out)
+        hip = along(-0.02, hs if side else -hs)
         kn = (hip[0] + 1.86 * _dn(a)[0], hip[1] + 1.86 * _dn(a)[1])
         sa = a - k
         an = (kn[0] + 1.84 * _dn(sa)[0], kn[1] + 1.84 * _dn(sa)[1])
@@ -389,6 +394,12 @@ def _person_parts(pose, build=1.0, reach=None):
         if spec == 'hug':                       # hands round the shins (for a tuck)
             wr = J['shin_mid']                  # elbows out to the sides: from the side the arm looks straight
             el = ((s[0] + wr[0]) / 2, (s[1] + wr[1]) / 2)
+            if P.get('grip'):                   # grip = (out, bend): the hand on the front of the shin, the elbow bent
+                out, bend = P['grip']
+                kx, ky = J['knee']; ax_, ay_ = J['ankle']
+                n = math.hypot(kx - ax_, ky - ay_) or 1
+                wr = (wr[0] + out * (ky - ay_) / n, wr[1] - out * (kx - ax_) / n)
+                el = _ik(s, wr, 1.32, 1.3, bend) if bend else ((s[0] + wr[0]) / 2, (s[1] + wr[1]) / 2)
         elif spec[0] == 'reach':
             el = _ik(s, spec[1], 1.32, 1.3, -1)
             dx, dy = spec[1][0] - el[0], spec[1][1] - el[1]

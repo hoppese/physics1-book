@@ -79,15 +79,15 @@ def hw33_diver():
                   'body straight, I = 14 kg·m², turning at 0.80 rev/s. Right, tucked: knees pulled to the chest and '
                   'hugged, so her mass is closer to the axis; I = 4.0 kg·m², turning at 2.8 rev/s.')
     fig.add(fig.panels(('Laid out', 'Tucked'), splits=[236], y=18, top=36, bottom=228))
-    H = 96                                    # her standing height, the same in both
+    H = 108                                   # her standing height, the same in both
     # laid out: straight body, turned part-way through a somersault; the axis marked at her centre of mass
     c1 = (118, 112)
     p1 = fig.person(*c1, H, 'layout', ang=-58, anchor='centre')
-    fig.add(fig.arc_arrow(*c1, 60, 150, 30, 'ink', 2), p1, fig.com(*c1, 5))
+    fig.add(fig.arc_arrow(*c1, 66, 150, 30, 'ink', 2), p1, fig.com(*c1, 5))
     # tucked: the same person folded up, so it turns faster (a longer arc arrow, the same time)
     c2 = (328, 116)
-    p2 = fig.person(*c2, H, 'tuck', ang=-30, anchor='centre')
-    fig.add(fig.arc_arrow(*c2, 40, 170, -60, 'ink', 2), p2, fig.com(c2[0] - 2, c2[1] + 4, 5))
+    p2 = fig.person(*c2, H, 'tuck', ang=-20, anchor='centre')
+    fig.add(fig.arc_arrow(*c2, 48, 170, -60, 'ink', 2), p2, fig.com(c2[0] + 1, c2[1] - 6, 4.5))
     for x, I, w in ((118, 'I = 14 kg·m^2', 'ω = 0.80 rev/s'), (328, 'I = 4.0 kg·m^2', 'ω = 2.8 rev/s')):
         fig.add(fig.math(x, 196, I, 'middle', size=17), fig.math(x, 220, w, 'middle', size=17))
     return fig.save()
