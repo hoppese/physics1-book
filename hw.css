@@ -103,3 +103,6 @@ figure.fig figcaption { color: var(--muted); font-size: 14.5px; line-height: 1.4
 details > div > figure.fig:first-child, .dig-body > figure.fig:first-child { margin-top: 8px; }
 .dig-body figure.fig { margin: 10px auto; } .dig-body figure.fig figcaption { font-size: 13.5px; }
 @media print { figure.fig { break-inside: avoid; } }
+
+/* Printing: always the light colours, even on a computer set to dark (paper is white). */
+@media print { :root { color-scheme: light; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2e7d4f; } }
