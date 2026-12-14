@@ -6,7 +6,9 @@ It serves site/ at http://localhost:PORT/ and adds the editor (editor.js, editor
 HERE, never by build.py, so the public copy of the site carries no editing code at all: only someone at this computer
 can edit. Each Save rewrites pages/NN.html, rebuilds the site, and makes ONE COMMIT in this repository, which is then
 pushed to GitHub (if that fails, for instance with no internet, the commit waits and goes up with the next save).
-A page's History is its list of commits; nothing else keeps versions. Figures go to pages/img/.
+A page's History is its list of commits; nothing else keeps versions (the editor shows each one with what changed marked,
+and Restore saves an earlier version again as a new commit). If the page changed on disk while it was being edited,
+Save combines both sets of changes, or refuses if they overlap. Figures go to pages/img/.
 """
 import base64, json, os, re, shutil, subprocess, sys, time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -65,6 +67,20 @@ def at(nn, rev):
     ok, out = git('show', f'{rev}:pages/{nn}.html')
     return out if ok else ''
 
+def merge(mine, base, theirs):
+    """The page changed on disk while it was being edited (Claude, another window): combine both sets of changes, line by
+    line, as git does. Returns (the combined page, whether it combined cleanly)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        ps = []
+        for n, t in (('yours', mine), ('before', base), ('theirs', theirs)):
+            ps.append(os.path.join(d, n)); open(ps[-1], 'w', encoding='utf8', newline='').write(t)
+        r = subprocess.run(['git', 'merge-file', '-p', *ps], capture_output=True, text=True)
+        return r.stdout, r.returncode == 0
+
+CONFLICT = ('Not saved: while you were editing, this page was also changed somewhere else (by Claude, or in another window), '
+            'in the same places you changed. Your edits are still here on the screen. Tell Claude, who can combine the two.')
+
 def build():
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'build.py')], capture_output=True, text=True, cwd=ROOT)
     return r.stdout + r.stderr
@@ -122,6 +138,11 @@ class H(SimpleHTTPRequestHandler):
             f = os.path.join(PAGES, nn + '.html'); src = data['source']
             if not os.path.exists(f) or '<section' not in src: return self.send({'error': 'Nothing saved: the page came through empty.'}, code=400)
             pull()
+            disk, base, merged = open(f, encoding='utf8').read(), data.get('base'), None
+            if base is not None and disk != base and src != disk:      # changed underneath: keep both, or refuse if they overlap
+                merged, clean = merge(src, base, disk)
+                if not clean or '<section' not in merged: return self.send({'error': CONFLICT, 'conflict': True}, code=409)
+                src = merged
             open(f, 'w', encoding='utf8').write(src)
             out = build()
             warns = [l.strip() for l in out.splitlines() if l.strip().startswith(f'homework {int(nn)}:') and 'sentences in a row' in l or 'Traceback' in l or 'Error' in l]
@@ -132,7 +153,7 @@ class H(SimpleHTTPRequestHandler):
                 what = re.sub(r'\s+', ' ', data.get('summary') or '').strip()[:200] or f'Homework {int(nn)}: edited'
                 if not git('commit', '-q', '-m', what, '-m', MARK)[0]: return self.send({'error': 'The page was written but could not be recorded in the history. Tell Claude.'})
             up = push() if (changed or waiting()) else True
-            return self.send({'ok': True, 'changed': changed, 'uploaded': bool(up), 'warnings': warns})
+            return self.send({'ok': True, 'changed': changed, 'uploaded': bool(up), 'warnings': warns, **({'merged': merged} if merged else {})})
         # a figure: keep the name readable, never overwrite, shrink big photos
         name = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(data.get('name') or 'figure')[0].lower()).strip('-')[:40] or 'figure'
         ext = {'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'image/webp': 'webp'}.get(data.get('type'))
