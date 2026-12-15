@@ -11,19 +11,26 @@ import kit
 
 
 def hw02_cart_vt_graph():
-    """Page 02, the Example in "Get ready: acceleration": a cart from rest to 3.0 m/s in 4.0 s. The v-t graph is a
-    straight line (slope = a), and the triangle under it is the 6.0 m the cart covers. Class medium."""
+    """Page 02, the Example in "Look ahead: acceleration": a cart already moving at 1.2 m/s speeds up steadily to
+    3.0 m/s in 4.0 s. The v-t graph is a straight line (slope = a = 0.45 m/s²). The area under it, down to v = 0, is
+    a rectangle (4.8 m, from the starting velocity) plus a triangle (3.6 m, from the speeding up): 8.4 m in all.
+    Not from rest, so that it is clear which part of the graph is the area (Seth, 2026-12-15). Class medium."""
     fig = kit.Fig('hw02-cart-vt-graph', 440, 270,
-                  'A velocity against time graph. A straight line rises from zero at t = 0 to 3.0 m/s at t = 4.0 s. '
-                  'Its slope is the acceleration, 0.75 m/s². The triangle under the line is shaded: its area, 6.0 m, '
-                  'is how far the cart went.')
+                  'A velocity against time graph. A straight line rises from 1.2 m/s at t = 0 to 3.0 m/s at '
+                  't = 4.0 s. Its slope is the acceleration, 0.45 m/s². The area under the line, all the way down to '
+                  'the time axis, is shaded in two parts: a rectangle of height 1.2 m/s, area 4.8 m, and a triangle '
+                  'above it, area 3.6 m. Together they are 8.4 m, how far the cart went.')
     ax = kit.Axes(fig, 62, 34, 300, 186, (0, 4.5), (0, 4), 1, 1, xtitle=('t', 's'), ytitle=('v', 'm/s'))
+    x0, y0 = ax.P(0, 1.2); x1, _ = ax.P(4, 1.2)
     fig.add(ax.frame(),
-            ax.area([(0, 0), (4, 3)], 'disp', label='area = 6.0 m', at=(2.75, 0.85)),
-            ax.guide(4, 3),
-            ax.line([(0, 0), (4, 3)], 'vel'),
-            ax.dots([(4, 3)], 'vel'),
-            ax.label(1.35, 2.35, 'slope = 0.75 m/s^2', 'middle', 'vel'))
+            ax.area([(0, 1.2), (4, 3.0)], 'disp', opacity=0.16),
+            ax.area([(0, 1.2), (4, 1.2)], 'disp', opacity=0.16, label='rectangle: 4.8 m', at=(2.0, 0.6)),
+            fig.dashed(x0, y0, x1, y0, 'disp'),
+            ax.guide(4, 3.0),
+            ax.line([(0, 1.2), (4, 3.0)], 'vel'),
+            ax.dots([(0, 1.2), (4, 3.0)], 'vel'),
+            ax.label(2.95, 1.72, 'triangle: 3.6 m', 'middle', 'disp'),
+            ax.label(1.25, 2.45, 'slope = 0.45 m/s^2', 'middle', 'vel'))
     return fig.save()
 
 
