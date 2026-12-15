@@ -8,9 +8,9 @@
 <g clip-path="url(#hw02-xt-to-vt-clip62x226)"><path d="M62 246 L168.7 246" style="stroke:var(--vel);fill:none;stroke-width:2.4;stroke-linejoin:round"/></g>
 <g clip-path="url(#hw02-xt-to-vt-clip62x226)"><path d="M168.7 306 L239.8 306" style="stroke:var(--vel);fill:none;stroke-width:2.4;stroke-linejoin:round"/></g>
 <g clip-path="url(#hw02-xt-to-vt-clip62x226)"><path d="M239.8 346 L346.4 346" style="stroke:var(--vel);fill:none;stroke-width:2.4;stroke-linejoin:round"/></g>
-<text x="66.2" y="73.2" class="mt" style="fill:var(--disp)" font-size="16">rising</text>
+<text x="124.2" y="121.2" class="mt" style="fill:var(--disp)" font-size="16">increasing</text>
 <text x="193.1" y="40.3" class="mt" style="fill:var(--disp)" font-size="16">flat</text>
-<text x="307.3" y="68.8" class="mt" style="fill:var(--disp)" font-size="16">falling</text>
+<text x="307.3" y="68.8" class="mt" style="fill:var(--disp)" font-size="16">decreasing</text>
 <text x="86.3" y="236.3" class="mt" style="fill:var(--vel)" font-size="16"><tspan font-style="italic">v</tspan> = +0.6 m/s</text>
 <text x="187.2" y="296.3" class="mt" style="fill:var(--vel)" font-size="16"><tspan font-style="italic">v</tspan> = 0</text>
 <text x="249.8" y="367.3" class="mt" style="fill:var(--vel)" font-size="16"><tspan font-style="italic">v</tspan> = −0.4 m/s</text>

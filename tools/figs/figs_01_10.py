@@ -78,8 +78,8 @@ def hw02_xt_to_vt():
             top.line(pts, 'disp'), top.dots(pts, 'disp'),
             bot.line([(0, 0.6), (3, 0.6)], 'vel', 2.4), bot.line([(3, 0), (5, 0)], 'vel', 2.4),
             bot.line([(5, -0.4), (8, -0.4)], 'vel', 2.4),
-            top.label(1.2, 1.75, 'rising', 'end', 'disp'), top.label(4.0, 2.35, 'flat', 'middle', 'disp'),
-            top.label(6.9, 1.85, 'falling', 'start', 'disp'),
+            top.label(1.75, 0.95, 'increasing', 'start', 'disp'), top.label(4.0, 2.35, 'flat', 'middle', 'disp'),
+            top.label(6.9, 1.85, 'decreasing', 'start', 'disp'),
             bot.label(1.9, 0.6, 'v = +0.6 m/s', 'middle', 'vel', dy=-15), bot.label(4.0, 0, 'v = 0', 'middle', 'vel', dy=-15),
             bot.label(6.5, -0.4, 'v = −0.4 m/s', 'middle', 'vel', dy=16))
     return fig
