@@ -43,76 +43,80 @@ SIMNAME = {'motion-diagram': 'Motion Diagram', 'motion-lab': 'Motion Lab', 'drop
 # sim's live size whenever it can read it (same site), so these only matter for the first paint and for local previews
 SIZE = {'motion-lab': (920, 668), 'drop-and-toss': (700, 900), 'relative-velocity': (700, 900), 'center-of-mass': (700, 900), 'universal-gravitation': (700, 900), 'keplers-laws': (700, 900), 'kinetic-theory-speeds': (700, 900), 'forces-lab': (920, 820),
         'energy-track': (920, 700), 'momentum-lab': (920, 700), 'circular-motion': (920, 700), 'drills/components': (780, 1180), 'drills/circular': (780, 1090), 'drills/forces': (780, 1120), 'drills/whichidea': (780, 800)}
-# each embedded sim's card as it opens in its frame (frame width, height of the card's bottom edge, CSS px), measured
-# 2026-12-14 from screenshots of the sims in frames 1200px tall (several fit themselves to the window, so a frame shows
-# them differently from a whole tab); keyed by slug + query as written in the pages. Used for the first paint and
-# whenever the page cannot measure the sim live (another site). A new or changed embed falls back to SIZE.
-FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": (698, 464),
-       "center-of-mass?m1=4&x1=1&y1=5&m2=2&x2=6&y2=5&m3=1&x3=9&y3=5&hide=1": (698, 464),
-       "circular-motion?s=banked&road=icy&mass=1200&radius=45&bank=20&speed=15&hide=1": (918, 576),
-       "circular-motion?s=ferris&mass=62&radius=18&speed=3.6&hide=1": (918, 593),
-       "circular-motion?s=ferris&radius=20&speed=3": (918, 593),
-       "circular-motion?s=flat&road=dry&mass=1200&radius=45&speed=15&hide=1": (918, 576),
-       "circular-motion?s=orbit&height=1000": (918, 593),
-       "circular-motion?s=orbit&height=400": (918, 593),
-       "circular-motion?s=puck": (918, 576),
-       "circular-motion?s=vertical&variant=string&mass=0.5&radius=0.8&bottomspeed=5&hide=1": (918, 576),
-       "energy-track?track=halfPipe&rider=ice&hide=1": (918, 605),
-       "energy-track?track=hill": (918, 605),
-       "energy-track?track=loop&hide=1": (918, 605),
-       "energy-track?track=loop&loop=circle&radius=4&rider=ice&hide=1": (918, 605),
-       "energy-track?track=loop&loop=circle&radius=4.5&rider=ball&hide=1": (918, 605),
-       "energy-track?track=twoHills&graph=x&hide=1": (918, 605),
-       "energy-track?track=valley&hide=1": (918, 605),
-       "energy-track?track=valley&rider=ice": (918, 605),
-       "energy-track?track=valley&rider=ice&friction=0.12&hide=1": (918, 605),
-       "energy-track?track=valley&rider=ice&hide=1": (918, 605),
-       "forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCw2LDAsMF0sWyJibG9jayIsMiwwLDEsNTAsMS4yLDAuMywwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLDAsMS40NSw2MCwwLjQsMC42LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwyLDEyMTAsOTAsMF1dfQ&hide=1": (918, 773),
-       "forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCwxMSwwLDBdLFsiYmxvY2siLDIsLTEsMC4yLDMsMC41LDAuNCwwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLC0wLjUsMC4yLDEuNSwwLjUsMC40LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwzLDksMTgwLDBdXX0&hide=1": (918, 773),
-       "forces-lab?preset=atwood": (918, 773),
-       "forces-lab?preset=atwood&hide=1": (918, 773),
-       "forces-lab?preset=hanging": (918, 773),
-       "forces-lab?preset=harder": (918, 753),
-       "forces-lab?preset=incline&hide=1": (918, 773),
-       "forces-lab?preset=pair&hide=1": (918, 773),
-       "forces-lab?preset=push": (918, 753),
-       "forces-lab?preset=rampPulley&hide=1": (918, 773),
-       "forces-lab?preset=spring": (918, 773),
-       "forces-lab?preset=table&hide=1": (918, 773),
-       "forces-lab?preset=wall&hide=1": (918, 753),
-       "keplers-laws": (698, 465),
-       "kinetic-theory-speeds?T=300&M=28&hide=1": (698, 420),
-       "momentum-lab?mode=space&preset=moon": (918, 766),
-       "momentum-lab?mode=space&preset=pluto": (918, 766),
-       "momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0": (918, 766),
-       "momentum-lab?mode=table&preset=crossing&hide=1": (918, 766),
-       "momentum-lab?mode=table&preset=split": (918, 766),
-       "momentum-lab?mode=track&preset=chase": (918, 736),
-       "momentum-lab?mode=track&preset=chase&hide=1": (918, 736),
-       "momentum-lab?mode=track&preset=equal&hide=1": (918, 736),
-       "momentum-lab?mode=track&preset=explosion&hide=1": (918, 736),
-       "momentum-lab?mode=track&preset=lightHeavy&hide=1": (918, 736),
-       "momentum-lab?mode=track&preset=sticky&hide=1": (918, 736),
-       "motion-lab?activity=cars": (918, 600),
-       "motion-lab?activity=cars&preset=chase": (918, 600),
-       "motion-lab?activity=diagram": (918, 600),
-       "motion-lab?activity=launch&game=cliff": (918, 570),
-       "motion-lab?activity=launch&game=race&H=42&speed=4&angle=0": (918, 570),
-       "motion-lab?activity=launch&game=target": (918, 570),
-       "motion-lab?activity=match&task=drive&target=stand-walk": (918, 641),
-       "motion-lab?activity=match&task=drive&target=turn-v": (918, 641),
-       "motion-lab?activity=match&task=sketch&target=there-back&sketch=v": (918, 600),
-       "motion-lab?activity=match&task=sketch&target=turn-x&sketch=v": (918, 600),
-       "motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4.8:1,2.4:1,1.2:1,0.6:1,0.3:1,0:2": (918, 726),
-       "motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4:1,0:4": (918, 600),
-       "motion-lab?activity=toss&game=free": (918, 600),
-       "motion-lab?activity=toss&game=meet": (918, 600),
-       "motion-lab?activity=toss&game=shelf": (918, 600),
-       "relative-velocity?vBoat=4&angBoat=90&vRiver=0&width=80": (698, 557),
-       "relative-velocity?vBoat=4&angBoat=90&vRiver=2&width=80&hide=1": (698, 557),
-       "relative-velocity?vBoat=5&angBoat=90&vRiver=2&width=60": (698, 557),
-       "universal-gravitation": (698, 436),
-       "universal-gravitation?M1=6&M2=1&r=0.9&hide=1": (698, 436)}
+# each embedded sim: the height its card needs at a given frame width, as rows (frame width or wider, height), widest
+# first; the last row (0) is for anything narrower. Measured 2026-12-15 by opening every embed as its own page at 900,
+# 760, 600 and 390 px wide in a short window (the height the sim cannot shrink below). The page picks the row for the
+# width the frame really has (JS, bucket). A new or changed embed falls back to SIZE until it is measured.
+FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": [[700,390],[600,799],[0,799]],
+       "center-of-mass?m1=4&x1=1&y1=5&m2=2&x2=6&y2=5&m3=1&x3=9&y3=5&hide=1": [[700,390],[600,799],[0,799]],
+       "circular-motion?s=banked&road=icy&mass=1200&radius=45&bank=20&speed=15&hide=1": [[900,577],[760,904],[600,904],[0,904]],
+       "circular-motion?s=ferris&mass=62&radius=18&speed=3.6&hide=1": [[900,594],[760,923],[600,923],[0,923]],
+       "circular-motion?s=ferris&radius=20&speed=3": [[900,594],[760,1065],[600,1065],[0,1065]],
+       "circular-motion?s=flat&road=dry&mass=1200&radius=45&speed=15&hide=1": [[900,577],[760,895],[600,895],[0,895]],
+       "circular-motion?s=orbit&height=1000": [[900,594],[760,1075],[600,1075],[0,1075]],
+       "circular-motion?s=orbit&height=400": [[900,594],[760,1075],[600,1075],[0,1075]],
+       "circular-motion?s=puck": [[900,577],[760,1042],[600,1042],[0,1042]],
+       "circular-motion?s=vertical&variant=string&mass=0.5&radius=0.8&bottomspeed=5&hide=1": [[900,577],[760,897],[600,897],[0,897]],
+       "drills/circular": [[900,735],[760,944],[600,1018],[0,1347]],
+       "drills/components": [[900,746],[760,990],[600,1122],[0,1399]],
+       "drills/forces": [[900,771],[760,1005],[600,1158],[0,1405]],
+       "drills/whichidea": [[900,799],[760,846],[600,933],[0,1237]],
+       "energy-track?track=halfPipe&rider=ice&hide=1": [[900,516],[760,935],[600,935],[0,1047]],
+       "energy-track?track=hill": [[900,518],[760,956],[600,956],[0,1068]],
+       "energy-track?track=loop&hide=1": [[900,516],[760,983],[600,983],[0,1106]],
+       "energy-track?track=loop&loop=circle&radius=4&rider=ice&hide=1": [[900,516],[760,983],[600,983],[0,1106]],
+       "energy-track?track=loop&loop=circle&radius=4.5&rider=ball&hide=1": [[900,516],[760,983],[600,983],[0,1121]],
+       "energy-track?track=twoHills&graph=x&hide=1": [[900,516],[760,937],[600,937],[0,1034]],
+       "energy-track?track=valley&hide=1": [[900,516],[760,935],[600,935],[0,1047]],
+       "energy-track?track=valley&rider=ice": [[900,516],[760,954],[600,954],[0,1066]],
+       "energy-track?track=valley&rider=ice&friction=0.12&hide=1": [[900,516],[760,962],[600,962],[0,1074]],
+       "energy-track?track=valley&rider=ice&hide=1": [[900,516],[760,935],[600,935],[0,1047]],
+       "forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCw2LDAsMF0sWyJibG9jayIsMiwwLDEsNTAsMS4yLDAuMywwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLDAsMS40NSw2MCwwLjQsMC42LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwyLDEyMTAsOTAsMF1dfQ&hide=1": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCwxMSwwLDBdLFsiYmxvY2siLDIsLTEsMC4yLDMsMC41LDAuNCwwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLC0wLjUsMC4yLDEuNSwwLjUsMC40LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwzLDksMTgwLDBdXX0&hide=1": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?preset=atwood": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?preset=atwood&hide=1": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?preset=hanging": [[900,773],[760,1005],[600,1005],[0,1005]],
+       "forces-lab?preset=harder": [[900,753],[760,985],[600,1003],[0,1003]],
+       "forces-lab?preset=incline&hide=1": [[900,773],[760,1005],[600,1005],[0,1005]],
+       "forces-lab?preset=pair&hide=1": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?preset=push": [[900,753],[760,985],[600,1003],[0,1003]],
+       "forces-lab?preset=rampPulley&hide=1": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?preset=spring": [[900,773],[760,1005],[600,1005],[0,1005]],
+       "forces-lab?preset=table&hide=1": [[900,773],[760,1084],[600,1084],[0,1084]],
+       "forces-lab?preset=wall&hide=1": [[900,753],[760,985],[600,985],[0,985]],
+       "keplers-laws": [[700,465],[600,808],[0,808]],
+       "kinetic-theory-speeds?T=300&M=28&hide=1": [[700,420],[600,738],[0,771]],
+       "momentum-lab?mode=space&preset=moon": [[900,767],[760,1192],[600,1192],[0,1192]],
+       "momentum-lab?mode=space&preset=pluto": [[900,767],[760,1192],[600,1192],[0,1192]],
+       "momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0": [[900,767],[760,1192],[600,1192],[0,1192]],
+       "momentum-lab?mode=table&preset=crossing&hide=1": [[900,767],[760,1227],[600,1227],[0,1227]],
+       "momentum-lab?mode=table&preset=split": [[900,767],[760,1258],[600,1258],[0,1258]],
+       "momentum-lab?mode=track&preset=chase": [[900,737],[760,1150],[600,1150],[0,1150]],
+       "momentum-lab?mode=track&preset=chase&hide=1": [[900,737],[760,1150],[600,1150],[0,1150]],
+       "momentum-lab?mode=track&preset=equal&hide=1": [[900,737],[760,1150],[600,1150],[0,1150]],
+       "momentum-lab?mode=track&preset=explosion&hide=1": [[900,737],[760,1181],[600,1181],[0,1181]],
+       "momentum-lab?mode=track&preset=lightHeavy&hide=1": [[900,737],[760,1150],[600,1150],[0,1150]],
+       "momentum-lab?mode=track&preset=sticky&hide=1": [[900,737],[760,1150],[600,1150],[0,1150]],
+       "motion-lab?activity=cars": [[900,601],[760,996],[600,996],[0,1012]],
+       "motion-lab?activity=cars&preset=chase": [[900,601],[760,996],[600,996],[0,1012]],
+       "motion-lab?activity=diagram": [[900,601],[760,928],[600,928],[0,944]],
+       "motion-lab?activity=launch&game=cliff": [[900,571],[760,942],[600,960],[0,1006]],
+       "motion-lab?activity=launch&game=race&H=42&speed=4&angle=0": [[900,571],[760,960],[600,960],[0,1023]],
+       "motion-lab?activity=launch&game=target": [[900,571],[760,943],[600,960],[0,1036]],
+       "motion-lab?activity=match&task=drive&target=stand-walk": [[900,642],[760,894],[600,894],[0,934]],
+       "motion-lab?activity=match&task=drive&target=turn-v": [[900,642],[760,894],[600,894],[0,934]],
+       "motion-lab?activity=match&task=sketch&target=there-back&sketch=v": [[900,601],[760,885],[600,885],[0,901]],
+       "motion-lab?activity=match&task=sketch&target=turn-x&sketch=v": [[900,601],[760,885],[600,885],[0,901]],
+       "motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4.8:1,2.4:1,1.2:1,0.6:1,0.3:1,0:2": [[900,601],[760,1168],[600,1168],[0,1184]],
+       "motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4:1,0:4": [[900,601],[760,971],[600,971],[0,987]],
+       "motion-lab?activity=toss&game=free": [[900,601],[760,919],[600,919],[0,953]],
+       "motion-lab?activity=toss&game=meet": [[900,601],[760,972],[600,990],[0,1006]],
+       "motion-lab?activity=toss&game=shelf": [[900,601],[760,952],[600,952],[0,985]],
+       "relative-velocity?vBoat=4&angBoat=90&vRiver=0&width=80": [[700,468],[600,955],[0,988]],
+       "relative-velocity?vBoat=4&angBoat=90&vRiver=2&width=80&hide=1": [[700,468],[600,955],[0,988]],
+       "relative-velocity?vBoat=5&angBoat=90&vRiver=2&width=60": [[700,468],[600,955],[0,988]],
+       "universal-gravitation": [[700,436],[600,795],[0,828]],
+       "universal-gravitation?M1=6&M2=1&r=0.9&hide=1": [[700,436],[600,793],[0,826]]}
 WD = {'Mon': 'Monday', 'Wed': 'Wednesday', 'Fri': 'Friday'}
 OSBOOK = 'https://openstax.org/details/books/university-physics-volume-1'
 esc = html.escape
@@ -122,10 +126,17 @@ def osurl(sec):
     return (f'https://openstax.org/books/{TOC["book"]}/pages/{e["slug"]}', e['title']) if e else (OSBOOK, '')
 
 def sim(slug, q=''):
+    """The frame is the sim and nothing else: the sims carry their own name and full-size link (Seth, 2026-12-15), so
+    only the drills, which have neither, keep a title bar. data-fit lists (frame width, height the sim needs at that
+    width or wider), widest first; the page picks the row for the width the frame really has."""
     u = SIMS + slug + '/' + q
-    w, h = FIT.get(slug + q) or SIZE.get(slug, (920, 700))
-    return (f'<figure class="card sim" data-src="{esc(u)}" style="--w:{w}px;--h:{h}px"><div class="card-head"><b>{esc(SIMNAME.get(slug, slug))}</b><span class="sp"></span>'
-            f'<a href="{esc(u)}" target="_blank" rel="noopener">Open full size ↗</a></div><div class="slot"><button type="button" class="load">Load the sim</button></div></figure>')
+    name = SIMNAME.get(slug, slug)
+    fit = FIT.get(slug + q) or [list(SIZE.get(slug, (920, 700)))]
+    if isinstance(fit[0], int): fit = [list(fit)]
+    head = (f'<div class="card-head"><b>{esc(name)}</b><span class="sp"></span><a href="{esc(u)}" target="_blank" rel="noopener">Open full size ↗</a></div>'
+            if slug.startswith('drills/') else '')
+    return (f'<figure class="card sim" data-src="{esc(u)}" data-title="{esc(name)}" data-fit="{esc(json.dumps(fit, separators=(",", ":")))}" style="--w:{918 if len(fit) > 1 and fit[0][0] >= 900 else fit[0][0]}px;--h:{fit[0][1]}px">'
+            f'{head}<div class="slot"><button type="button" class="load">Load {esc(name)}</button></div></figure>')
 
 def openstax(sec):
     # only a link, set like a Dig deeper item (Seth, 2026-12-14): in the margin on a wide screen, a quiet line otherwise
@@ -165,9 +176,19 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 JS = '''<script>
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button.load'); if (!b) return;
-  const f = b.closest('figure.card'); f.querySelector('.slot').innerHTML = `<iframe src="${f.dataset.src}" title="${f.querySelector('b').textContent}" allowfullscreen></iframe>`;
+  const f = b.closest('figure.card'); f.querySelector('.slot').innerHTML = `<iframe src="${f.dataset.src}" title="${f.dataset.title || f.querySelector('b').textContent}" allowfullscreen></iframe>`;
   if (f.classList.contains('sim')) fit(f, f.querySelector('iframe'));
 });
+// a sim's frame height for the width it really has (data-fit: measured heights, widest first); sims rearrange and get
+// taller when narrow. A live measurement (fit, same site only) replaces it.
+function bucket(f) {
+  if (f.dataset.live) return;
+  let rows; try { rows = JSON.parse(f.dataset.fit); } catch (e) { return; }
+  const w = f.querySelector('.slot').clientWidth; if (!w) return;
+  const row = rows.find((r) => w >= r[0] - 1) || rows[rows.length - 1];
+  f.style.setProperty('--h', row[1] + 'px');
+}
+document.querySelectorAll('figure.card.sim').forEach((f) => { bucket(f); try { new ResizeObserver(() => bucket(f)).observe(f); } catch (e) {} });
 // size the frame to the sim's own card, so nothing is cut off and there is no grey margin (only possible on the same site)
 function fit(fig, ifr) {
   const measure = () => {
@@ -175,7 +196,7 @@ function fit(fig, ifr) {
     const cards = [...d.querySelectorAll('div')].filter((e) => parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 10 && e.getBoundingClientRect().width > 400);
     if (!cards.length) return;
     const r = cards.map((e) => e.getBoundingClientRect()).sort((a, b) => b.width * b.height - a.width * a.height)[0];
-    fig.style.setProperty('--w', Math.ceil(r.width) + 'px'); fig.style.setProperty('--h', Math.ceil(r.bottom + Math.max(r.top, 0)) + 'px');
+    fig.dataset.live = '1'; fig.style.setProperty('--h', Math.ceil(r.bottom + Math.max(r.top, 0)) + 'px');
   };
   ifr.addEventListener('load', () => { measure(); setTimeout(measure, 800); try { new ResizeObserver(measure).observe(ifr.contentDocument.body); } catch (e) {} });
 }
@@ -248,7 +269,7 @@ def dig_layout(body):
                      else body[s['end']:d['close_start']])
             out += (f'<details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">{title}</span></summary>'
                     f'<div class="dig-body">{inner}</div></details>')
-        after = bool(prev and 'sim' in (prev['attrs'].get('class') or '').split())
+        after = bool(prev and {'sim', 'sim-pair'} & set((prev['attrs'].get('class') or '').split()))
         a = prev['start'] if prev else digs[0]['start']
         keep = body[prev['start']:prev['end']] if prev else ''
         body = body[:a] + '<div class="dig-pair' + (' after' if after else '') + '">' + (keep + out if after else out + keep) + '</div>' + body[digs[-1]['end']:]
@@ -330,6 +351,9 @@ def main():
             body = body[body.index('-->') + 3:] if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|GAME)', body) else body
             warns.extend(lint(k, body))
             body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
+            # the steps that go with a sim sit beside it on a wide screen (Seth, 2026-12-15), under it otherwise
+            body = re.sub(r'(<figure class="card sim".*?</figure>)\s*(<ol class="steps">.*?</ol>)',
+                          r'<div class="sim-pair">\1<div class="sim-steps"><b class="dig-k">Try this</b>\2</div></div>', body, flags=re.S)
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
