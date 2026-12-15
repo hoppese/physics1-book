@@ -12,20 +12,20 @@ import kit
 
 
 def hw01_cart_xt_graph():
-    """Page 01, the Example in "Get ready: 1. The idea": a cart at x = 0.5 m at t = 2 s and at x = 2.0 m at t = 5 s,
-    moving steadily. The x-t graph between those two moments is a straight line; its slope triangle is the 1.5 m
-    over 3 s of the text, and the slope is the velocity, 0.50 m/s. Only the stretch the text describes is drawn.
+    """Page 01, the Example in "Get ready: 1. The idea": a cart at x = 0.8 m at t = 1 s and at x = 2.9 m at t = 4 s,
+    moving steadily. The x-t graph between those two moments is a straight line; its slope triangle is the 2.1 m
+    over 3 s of the text, and the slope is the velocity, 0.70 m/s. No two numbers coincide (Seth, 2026-12-15). Only the stretch the text describes is drawn.
     Class medium."""
     fig = kit.Fig('hw01-cart-xt-graph', 440, 262,
-                  'A position against time graph. A straight line rises from x = 0.5 m at t = 2 s to x = 2.0 m at '
-                  't = 5 s. A dashed triangle under it marks the run, 3 s, and the rise, 1.5 m. The slope, 0.50 m/s, '
+                  'A position against time graph. A straight line rises from x = 0.8 m at t = 1 s to x = 2.9 m at '
+                  't = 4 s. A dashed triangle under it marks the run, 3 s, and the rise, 2.1 m. The slope, 0.70 m/s, '
                   'is the velocity.')
-    ax = kit.Axes(fig, 62, 34, 300, 180, (0, 6), (0, 2.5), 1, 0.5, xtitle=('t', 's'), ytitle=('x', 'm'))
+    ax = kit.Axes(fig, 62, 34, 300, 180, (0, 5), (0, 3.5), 1, 0.5, xtitle=('t', 's'), ytitle=('x', 'm'))
     fig.add(ax.frame(),
-            ax.slope((2, 0.5), (5, 2.0), labels=('Δt = 3 s', 'Δx = 1.5 m')),
-            ax.line([(2, 0.5), (5, 2.0)], 'disp'),
-            ax.dots([(2, 0.5), (5, 2.0)], 'disp'),
-            ax.label(3.05, 1.55, 'slope = 0.50 m/s', 'end', 'disp'))
+            ax.slope((1, 0.8), (4, 2.9), labels=('Δt = 3 s', 'Δx = 2.1 m')),
+            ax.line([(1, 0.8), (4, 2.9)], 'disp'),
+            ax.dots([(1, 0.8), (4, 2.9)], 'disp'),
+            ax.label(2.25, 2.15, 'slope = 0.70 m/s', 'end', 'disp'))
     return fig
 
 
