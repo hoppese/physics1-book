@@ -384,6 +384,31 @@ def toc_html(toc):
                  else f'<a href="#{a}">{t}</a>')
     return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
 
+HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><div><p>For every problem: a sketch (motion diagram, graph or picture, with your axis '
+         'and its + direction marked); the starting principle or equation in symbols; the algebra in symbols before any numbers go in; units on every number; '
+         'and one line at the end saying why your answer is reasonable.</p></div></details>')
+def written_set(k, nn):
+    """<!--WRITTEN:NN--> -> the week's written homework (pages/written/NN.html), the whole set on every Bridge of the
+    week. Each part says after which class it can be done; on Bridge k the parts for later classes are grayed out, so
+    students see what is coming and which problems are for today (Seth, 2026-12-15: 2, 2, 3 through the week, all
+    visible, all open on the Friday-to-Monday Bridge). Problems only: no solutions in this repository."""
+    f = os.path.join(HERE, 'pages', 'written', nn + '.html')
+    if not os.path.exists(f): return ''
+    t = re.sub(r'^\s*<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S).strip()
+    m = re.match(r'<div class="written" data-set="(\d+)" data-due="([^"]*)" data-points="(\d+)">', t)
+    later = []
+    def part(pm):
+        b, day = int(pm.group(1)), pm.group(2)
+        if b <= k: return pm.group(0)
+        later.append(day)
+        return f'<div class="wpart later" data-bridge="{b}" data-day="{day}">'
+    t = re.sub(r'<div class="wpart" data-bridge="(\d+)" data-day="(\w+)">', part, t)
+    t = re.sub(r'(<div class="wpart later"[^>]*>\s*<h4 class="wpart-h">)(.*?)(<span>)', r'\1\2<em>not yet: we have not had this class</em> \3', t, flags=re.S)
+    note = (' The grayed problems are for after ' + ' and '.join(later) + "'s class." if later else ' Every problem is open now.')
+    head = (f'<h3 id="written">Written homework {m.group(1)}</h3><p class="moodle-note">Due <b>{esc(m.group(2))}</b>, on paper or as a PDF: '
+            f'{m.group(3)} points for the whole set.{note}</p>{HOWTO}')
+    return t[:m.end()] + head + t[m.end():]
+
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
     return re.sub(r'<details class="deeper"><summary>\s*Dig deeper.*?</details>', '', body, flags=re.S | re.I)
@@ -418,6 +443,7 @@ def main():
             body = re.sub(r'<!--QUESTION:.*?-->', '', body, flags=re.S)
             body = body[body.index('-->') + 3:] if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|GAME)', body) else body
             warns.extend(lint(k, body))
+            body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(k, m.group(1)), body)
             body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
             # the steps that go with a sim sit beside it on a wide screen (Seth, 2026-12-15), under it otherwise
             body = re.sub(r'(<figure class="card sim".*?</figure>)\s*(<ol class="steps">.*?</ol>)',
