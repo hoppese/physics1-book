@@ -177,25 +177,25 @@ def hw16_cart_pulley():
 
 
 def hw18_banked():
-    """Page 18, "Look back: what makes things go round", the banked-curve item and its Dig deeper fold: a car on a
-    curve banked at θ, seen from behind, with the centre of the curve to the left. Its free-body diagram with no
-    friction: F_N tilted θ from the vertical, toward the centre, split (dashed) into F_N cos θ (up, as long as F_G)
-    and F_N sin θ (toward the centre). The acceleration beside it points to the centre. Drawn at the example's 20°.
+    """Page 18, "Look back: what makes things go around", the banked-curve item and its Dig deeper fold: a car on a
+    curve banked at θ, seen from behind, with the center of the curve to the left. Its free-body diagram with no
+    friction: F_N tilted θ from the vertical, toward the center, split (dashed) into F_N cos θ (up, as long as F_G)
+    and F_N sin θ (toward the center). The acceleration beside it points to the center. Drawn at the example's 20°.
     Goes right after the list, before the fold. Class medium."""
     import math
     th = 20
     fig = kit.Fig('hw18-banked', 440, 260,
-                  'Left: a car on a road banked at angle θ, seen from behind; the centre of the curve is to the '
+                  'Left: a car on a road banked at angle θ, seen from behind; the center of the curve is to the '
                   'left, down the slope. Right: its free-body diagram with no friction: the force of gravity F_G '
-                  'straight down, and the normal force F_N tilted θ from the vertical toward the centre. Dashed '
+                  'straight down, and the normal force F_N tilted θ from the vertical toward the center. Dashed '
                   'lines split F_N into F_N cos θ, straight up and as long as F_G, and F_N sin θ, toward the '
-                  'centre. The acceleration, beside it, points toward the centre.')
+                  'center. The acceleration, beside it, points toward the center.')
     fig.add(fig.panels(('A banked curve, from behind', 'Its free-body diagram'), splits=[214], y=18, top=36, bottom=248))
     # the road: a wedge rising to the right; the car, seen from behind, tilted with it
     ramp = fig.incline(36, 196, 160, th, 'θ', ground_ext=(18, 12))
     fig.add(ramp)
     fig.add(fig.car_rear(*ramp.at(96), 78, ang=th))
-    fig.add(fig.vec(74, 68, 180, 48, 'muted', None), fig.text(52, 90, 'to the centre', 'ds', 'middle'))
+    fig.add(fig.vec(74, 68, 180, 48, 'muted', None), fig.text(52, 90, 'to the center', 'ds', 'middle'))
     fig.keepout(14, 52, 100, 96)
     # the free-body diagram
     x, y, G = 316, 154, 86
@@ -215,17 +215,17 @@ def hw18_banked():
 
 def hw19_hilltop():
     """Page 19, the Example in "Look back: loops, Ferris wheels and orbits": a 1100 kg car over the top of a hill
-    with a 40 m radius of curvature, at 12 m/s. Left: the set-up, the centre of the curve below; right: the car's
+    with a 40 m radius of curvature, at 12 m/s. Left: the set-up, the center of the curve below; right: the car's
     free-body diagram at the top: F_N = 6820 N up, shorter than F_G = 10 800 N down (both stated); 0.009 units per
-    newton. The acceleration beside it points down, to the centre. Class medium."""
+    newton. The acceleration beside it points down, to the center. Class medium."""
     fig = kit.Fig('hw19-hilltop', 420, 250,
                   'Left: a car at the top of a rounded hill, moving right at 12 m/s; the hill’s curve has a radius of '
-                  '40 m, with its centre below the car. Right: the car’s free-body diagram at the top: the normal '
+                  '40 m, with its center below the car. Right: the car’s free-body diagram at the top: the normal '
                   'force F_N, 6820 N, pointing up, and the longer force of gravity F_G, 10 800 N, pointing down. The '
-                  'acceleration, beside it, points down, toward the centre.')
+                  'acceleration, beside it, points down, toward the center.')
     fig.add(fig.panels(('Over the top', 'The car at the top'), splits=[236], y=18, top=36, bottom=238))
     import math
-    cx, cy, R = 118, 262, 150                 # the hill: an arc of a circle centred below the figure
+    cx, cy, R = 118, 262, 150                 # the hill: an arc of a circle centered below the figure
     a0, a1 = 43, 137                           # its ends at the panel's edges
     P = lambda a: (cx + R * math.cos(math.radians(a)), cy - R * math.sin(math.radians(a)))
     pts = [P(a0 + (a1 - a0) * i / 60) for i in range(61)]
@@ -237,7 +237,7 @@ def hw19_hilltop():
     fig.add(fig.math(cx, top - 54, '1100 kg', 'middle', size=16))
     fig.add(fig.vec(cx + 56, top - 26, 0, 40, 'vel', '12 m/s', lab=(14, -16)))
     fig.add(fig.arrow(cx, top + 6, cx, 226, 'muted', 1.2, L=8, W=3.2))
-    fig.add(fig.math(cx + 8, 186, 'r = 40 m', 'start', size=16), fig.text(cx + 8, 206, 'to the centre', 'ds'))
+    fig.add(fig.math(cx + 8, 186, 'r = 40 m', 'start', size=16), fig.text(cx + 8, 206, 'to the center', 'ds'))
     k = 0.009
     x, y = 316, 124
     fig.add(fig.fbd(x, y, [('\\vec{F}_N', 90, 6820 * k), ('\\vec{F}_G', 270, 10800 * k)],

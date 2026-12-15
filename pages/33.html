@@ -1,7 +1,7 @@
 <!-- Bridge 33: after class 33 (Rotational dynamics (τ = Iα) & rolling motion), before class 34 (Angular momentum & its conservation).
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
      Graded questions: moodle/src/hw33.py. The loop's bottom is 0.6 m above the zero line (CircleLoop.BASE); the satellite share link was run
-     through the Momentum Lab engine: farthest 8980 km from Earth's centre, at 6.23 km/s (m v r kept). -->
+     through the Momentum Lab engine: farthest 8980 km from Earth's center, at 6.23 km/s (m v r kept). -->
 <!--QUESTION:What keeps a spinning thing spinning?-->
 <section id="back">
   <h2>Practice: rotational dynamics and rolling</h2>
@@ -16,11 +16,11 @@
     <li>Which idea? For a speed after rolling some height, energy. For an acceleration at an instant, or a tension, \( \tau_\text{net} = I\alpha \) with \( F_\text{net} = ma \).</li>
   </ul>
   <!--VIDEO:todo|Rolling down a ramp: why the hoop always loses (Seth, 3 minutes or less)-->
-  <h3>Try it (not graded): roll a ball round the loop</h3>
+  <h3>Try it (not graded): roll a ball around the loop</h3>
   <!--SIM:energy-track?track=loop&loop=circle&radius=4.5&rider=ball&hide=1-->
   <ol class="steps">
     <li>The loop has a radius of 4.5 m and its bottom is 0.6 m above the zero line. To stay on the track at the top, the ball needs \( v^2 \ge g r \) there.</li>
-    <li>The ball rolls without slipping, so part of its energy is spin. Predict the lowest <b>Start height</b> that gets it round.</li>
+    <li>The ball rolls without slipping, so part of its energy is spin. Predict the lowest <b>Start height</b> that gets it around.</li>
     <li>Set the start height just above and just below your answer and press ▶ Run each time.</li>
     <li>Click <b>Ice cube</b>. Predict how much lower it can start, then check.</li>
   </ol>
@@ -45,14 +45,14 @@
   </ul>
   <p><b>Example:</b> A diver leaves the board laid out, with \( I = 14\ \text{kg·m}^2 \), turning at 0.80 rev/s. She tucks to \( I = 4.0\ \text{kg·m}^2 \).</p>
   <p>\[ \omega_f = \dfrac{I_i}{I_f}\,\omega_i = \dfrac{14}{4.0}\,(0.80\ \text{rev/s}) = 2.8\ \text{rev/s} \]</p>
-  <figure class="fig medium"><img src="img/hw33-diver.svg" alt="The same diver drawn twice at the same scale, turning about her centre of mass. Left, laid out: body straight, I = 14 kg·m², turning at 0.80 rev/s. Right, tucked: knees pulled to the chest and hugged, so her mass is closer to the axis; I = 4.0 kg·m², turning at 2.8 rev/s."><figcaption>Tucking pulls her mass in toward the axis, so she turns faster.</figcaption></figure>
+  <figure class="fig medium"><img src="img/hw33-diver.svg" alt="The same diver drawn twice at the same scale, turning about her center of mass. Left, laid out: body straight, I = 14 kg·m², turning at 0.80 rev/s. Right, tucked: knees pulled to the chest and hugged, so her mass is closer to the axis; I = 4.0 kg·m², turning at 2.8 rev/s."><figcaption>Tucking pulls her mass in toward the axis, so she turns faster.</figcaption></figure>
   <!--VIDEO:todo|Angular momentum: the spinning chair and the diver (Seth, 3 minutes or less)-->
   <h3>2. A satellite with nothing twisting it</h3>
   <!-- GAME WANTED: a spinning skater (or office chair with dumbbells): drag the arms in and out, predict ω after the change from I_i ω_i = I_f ω_f, and watch L stay put while K changes -->
   <!--SIM:momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0-->
   <ol class="steps">
-    <li>The satellite starts 7000 km from Earth’s centre, moving sideways at 8.00 km/s. That is a little too fast for a circle, so it swings out to 8980 km from the centre.</li>
-    <li>Gravity points at Earth’s centre, so nothing twists the satellite about it. Predict its speed at the far point from \( mvr \) staying the same.</li>
+    <li>The satellite starts 7000 km from Earth’s center, moving sideways at 8.00 km/s. That is a little too fast for a circle, so it swings out to 8980 km from the center.</li>
+    <li>Gravity points at Earth’s center, so nothing twists the satellite about it. Predict its speed at the far point from \( mvr \) staying the same.</li>
     <li>Press ▶ Run and pause when the satellite is farthest from Earth. Read its speed in the table.</li>
     <li>At home: sit on a spinning office chair holding two full water bottles at arm’s length. Predict what happens when you pull them in, then try it (gently).</li>
   </ol>
@@ -68,9 +68,7 @@
   <h2>Memorize me</h2>
   <ul>
     <li>\( \tau_\text{net} = I\alpha \)</li>
-    <li>Rolling without slipping: \( v = R\omega \), \( K = \tfrac12 mv^2 + \tfrac12 I\omega^2 \).</li>
-    <li>\( L = I\omega \); a point mass going round: \( L = mvr \).</li>
-    <li>No net outside torque: \(L\) is kept, \( I_i\omega_i = I_f\omega_f \).</li>
-    <li>Torque to start, stop or keep from tipping; angular momentum when nothing twists it; energy for rolling speeds.</li>
+    <li>Angular momentum: \( L = I\omega \).</li>
+    <li>No net outside torque: \(L\) is conserved, \( I_i\omega_i = I_f\omega_f \).</li>
   </ul>
 </section>

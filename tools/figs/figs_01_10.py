@@ -61,7 +61,7 @@ def hw02_chord_tangent():
 
 def hw04_vector_components():
     """Page 04, the Example in "Get ready: 1. The idea": a 5.0 m displacement 37° above the +x axis has
-    A_x = 4.0 m and A_y = 3.0 m. To scale, 34 units per metre. Class small."""
+    A_x = 4.0 m and A_y = 3.0 m. To scale, 34 units per meter. Class small."""
     fig = kit.Fig('hw04-vector-components', 300, 200,
                   'Axes x and y. An arrow A, 5.0 m long, points up and to the right at 37° above the +x axis. Dashed '
                   'arrows show its components: A_x, 4.0 m along x, and then A_y, 3.0 m up to the tip of A.')
@@ -76,7 +76,7 @@ def hw04_vector_components():
 
 def hw05_walk_sum():
     """Page 05, the Example in "Look back: adding vectors with components": 40 m east, then 25 m at 60° north of
-    west; the sum is 35.0 m at 38° north of east. Tip to tail, to scale (5.4 units per metre). Class medium."""
+    west; the sum is 35.0 m at 38° north of east. Tip to tail, to scale (5.4 units per meter). Class medium."""
     fig = kit.Fig('hw05-walk-sum', 400, 210,
                   'A walk drawn tip to tail. The first arrow goes 40 m east. From its tip the second arrow goes 25 m '
                   'up and to the left, 60° north of west. The resultant R runs from the start to the end: 35.0 m at '
@@ -126,7 +126,7 @@ def hw06_cyclist_dv():
 def hw07_kick():
     """Page 07, the Example in "Look back: projectiles": a ball kicked at 20 m/s, 30° above level ground:
     v0x = 17.3 m/s, v0y = 10.0 m/s, top at t_up = 1.02 s, lands at 2.04 s, 35 m away. The path is to scale
-    (10 units per metre); the velocity arrow uses its own scale (7 units per m/s). Class medium."""
+    (10 units per meter); the velocity arrow uses its own scale (7 units per m/s). Class medium."""
     fig = kit.Fig('hw07-kick', 460, 192,
                   'A ball kicked from level ground at 20 m/s, 30° above the horizontal, with dashed components '
                   'v_0x = 17.3 m/s and v_0y = 10.0 m/s. Its dashed path rises and falls symmetrically: the top is '

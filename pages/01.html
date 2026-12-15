@@ -1,25 +1,17 @@
-<!-- Bridge 1: after class 1 (Motion, units & significant figures), before class 2 (Position, velocity & the meaning of a slope).
+<!-- Bridge 1: after class 1 (Motion & units), before class 2 (Position, velocity & the meaning of a slope).
      Self-contained: everything a student needs is on this page; OpenStax is only an optional "dig deeper".
      The graded questions are in Moodle (moodle/src/hw01.py); none of them appear on this public page. -->
 <!--QUESTION:How do you say exactly how something is moving?-->
 <section id="back">
-  <h2>Practice: units, significant figures and motion diagrams</h2>
+  <h2>Practice: units and motion diagrams</h2>
   <ul class="know">
-    <li><b>SI units:</b> metres (m), kilograms (kg), seconds (s). Prefixes scale them by powers of ten: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶.</li>
+    <li><b>SI units:</b> meters (m), kilograms (kg), seconds (s). Prefixes scale them by powers of ten: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶.</li>
     <li><b>Convert by multiplying by 1</b>, written as a fraction whose top and bottom are equal:
       \( 90\ \dfrac{\text{km}}{\text{h}} \times \dfrac{1000\ \text{m}}{1\ \text{km}} \times \dfrac{1\ \text{h}}{3600\ \text{s}} = 25\ \dfrac{\text{m}}{\text{s}} \). Units cancel like numbers.</li>
     <li><b>Check the units of an answer.</b> If a distance comes out in m/s, something went wrong before the arithmetic did.</li>
-    <li><b>Significant figures:</b> when you multiply or divide, keep as many as the <em>least precise</em> number you started with.</li>
     <li><b>A motion diagram</b> marks where an object is at equal time steps. Dots far apart: fast. Dots getting closer: slowing down. The arrows from dot to dot are the velocity.</li>
   </ul>
   <!--VIDEO:todo|Converting units by multiplying by 1 (Seth, 3 minutes or less)-->
-  <details class="deeper"><summary>Dig deeper: why the least precise number wins</summary><div>
-    <ul>
-      <li>A length of 2.4 m known to ±0.1 m is good to about 4%.</li>
-      <li>No later step can make a speed computed from it better than 4%; writing 1.92 m/s claims about 0.5%.</li>
-      <li>Later you will put a number on this (propagating the uncertainty). Significant figures are the quick, honest guess.</li>
-    </ul>
-  </div></details>
   <h3>Try it (not graded)</h3>
   <!--SIM:motion-lab?activity=diagram-->
   <ol class="steps">
@@ -28,7 +20,8 @@
     <li>What does each arrow’s length tell you?</li>
   </ol>
   <!--OPENSTAX:1.3-->
-  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a unit conversion, significant figures, checking units, and reading a motion diagram.</p>
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a unit conversion, checking units, and reading a motion diagram.</p>
+  <!-- TODO Seth 2026-12-14: the graded question on significant figures is to be removed -->
 </section>
 
 <section id="ahead">
@@ -66,10 +59,9 @@
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
-    <li>SI base units: metre (m), kilogram (kg), second (s).</li>
+    <li>SI base units: meter (m), kilogram (kg), second (s).</li>
     <li>Prefixes: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶.</li>
-    <li>1 h = 3600 s, and 1 km = 1000 m.</li>
-    <li>Multiplying or dividing: keep the significant figures of the least precise number.</li>
-    <li>Velocity is the slope of the position–time graph: \( v = \dfrac{\Delta x}{\Delta t} \).</li>
+    <li>Velocity: \( v = \dfrac{\Delta x}{\Delta t} \).</li>
+    <li>The slope of the position–time graph is the velocity.</li>
   </ul>
 </section>

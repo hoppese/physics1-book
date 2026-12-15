@@ -27,12 +27,10 @@ main { padding-top: 18px; padding-bottom: 40px; }
 .toc .toc-h { color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 .toc a { color: var(--ink); text-decoration: none; }
 .toc a span { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--acc) 45%, transparent); }
-.toc-z { display: grid; grid-template-columns: 14px 5.6em minmax(0, 1fr); gap: 8px; align-items: baseline; }
-.toc-z b { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
-.toc .chip { width: 12px; height: 12px; border-radius: 3px; align-self: start; margin-top: 5px; border: 1px solid var(--rule); background: var(--paper); }
-.toc .z-back .chip { background: var(--z-back); border-color: var(--z-back-ink); } .toc .z-back b { color: var(--z-back-ink); }
-.toc .z-ahead .chip { background: var(--z-ahead); border-color: var(--z-ahead-ink); } .toc .z-ahead b { color: var(--z-ahead-ink); }
-.toc .z-memorize .chip { border-color: var(--ink); } .toc .z-memorize b { color: var(--muted); }
+.toc-z { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.toc-z b { justify-self: start; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
+.toc .z-back b { background: var(--z-back); color: var(--z-back-ink); border-color: var(--z-back-line); }
+.toc .z-ahead b { background: var(--z-ahead); color: var(--z-ahead-ink); border-color: var(--z-ahead-line); }
 section { margin: 0 0 34px; }
 /* Zones (Seth, 2026-12-14: "a clearer divide between the practice and the prep"): Practice (the class just held) and
    Prep (the next class) are two full-width tinted bands, each opening with a label that names its class and date
@@ -46,10 +44,10 @@ main > #ahead::before { content: "Next class ↓"; position: absolute; top: -46p
   font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--z-ahead-ink);
   padding: 3px 12px; border: 1px solid var(--z-ahead-line); border-radius: 999px; background: var(--bg); }
 main > #back + #memorize, main > #ahead + #memorize { margin-top: 40px; }
-.zone-k { margin: 0 0 6px; font-size: 14px; color: var(--zi, var(--muted)); line-height: 1.35; }
-.zone-k b { display: inline-block; margin-right: 6px; padding: 2px 9px; border-radius: 5px; background: var(--zi, var(--ink)); color: var(--zt, var(--paper));
-  font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
-#back > h2, #ahead > h2 { margin-bottom: 14px; }
+.zone-k { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 15px; color: var(--zi, var(--muted)); line-height: 1.3; }
+.zone-k b { font: 700 34px/1.1 'Source Serif 4', Georgia, serif; letter-spacing: -.01em; color: var(--zi, var(--ink)); }
+#back > h2, #ahead > h2 { font-size: 22px; margin-bottom: 14px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ul.know { background: var(--know); border: 1px solid var(--know-line); border-radius: 10px; padding: 12px 18px 12px 36px; display: grid; gap: 8px; }
 details { margin: 14px 0; }
 details.deeper { border-left: 3px solid var(--rule); padding-left: 14px; }
@@ -68,7 +66,6 @@ ol.steps { display: grid; gap: 6px; }
 ol.list { list-style: none; padding: 0; display: grid; gap: 4px; }
 ol.list a { display: grid; grid-template-columns: 8em minmax(0, 1fr) auto; gap: 12px; padding: 8px 4px; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
 ol.list small { color: var(--muted); white-space: nowrap; }
-@media (max-width: 600px) { .toc-z { grid-template-columns: 14px minmax(0, 1fr); gap: 0 8px; } .toc-z span { grid-column: 2; } .toc-z b { line-height: 1.6; } }
 @media (max-width: 600px) { ol.list a { grid-template-columns: minmax(0, 1fr); gap: 0; } .slot { aspect-ratio: 3 / 4; } }
 /* a sim's frame is the sim's own size (--w, --h: set by the build, then fitted live); wider than the text column if it must be */
 .card.sim { width: min(calc(var(--w) + 2px), calc(100vw - 32px), 1200px); position: relative; left: 50%; transform: translateX(-50%); margin: 20px 0; }
@@ -86,8 +83,7 @@ details.calc > summary::before { content: "∫"; display: inline-grid; place-ite
 .calc-key i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--calc); color: var(--paper); font: 700 12px/1 Georgia, serif; font-style: normal; }
 /* Memorize me: the last section of every page, what students must know by heart */
 #memorize { border: 1.5px solid var(--rule); border-radius: 12px; padding: 16px 20px 8px; background: var(--paper); }
-#memorize .zone-k b { background: var(--muted); color: var(--paper); }
-#memorize h2 { font-size: 22px; }
+#memorize .zone-k b { font-size: 26px; }
 #memorize ul { padding-left: 20px; display: grid; gap: 8px; }
 .bigq { font: 600 20px/1.3 'Source Serif 4', Georgia, serif; margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--acc); background: var(--acc-soft); border-radius: 0 8px 8px 0; }
 .bigq b { display: block; font: 700 13px 'Source Sans 3', sans-serif; color: var(--acc); }
@@ -107,6 +103,10 @@ details.dig .dig-t::after { content: " ▸"; color: var(--acc); font-weight: 400
 details.dig[open] .dig-t::after { content: " ▾"; }
 details.dig > summary:hover .dig-t { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
 details.dig[open] { border-left-color: var(--acc); }
+a.txt { display: block; border-left: 3px solid var(--rule); padding: 3px 0 3px 12px; margin: 12px 0; font-size: 15.5px; line-height: 1.35; text-decoration: none; color: var(--ink); font-weight: 600; }
+a.txt .dig-k { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+a.txt .dig-t::after { content: " ↗"; color: var(--acc); font-weight: 400; }
+a.txt:hover .dig-t { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
 .dig-body > :first-child { margin-top: 6px; } .dig-body > :last-child { margin-bottom: 4px; }
 .dig-body ul, .dig-body ol { padding-left: 20px; }
 .dig-pair { display: flex; flex-direction: column; margin: 14px 0; }
@@ -116,7 +116,7 @@ details.dig[open] { border-left-color: var(--acc); }
 @media (min-width: 1360px) {
   .dig-pair { display: block; }
   .dig-pair > :not(.dig) { margin-top: 14px; margin-bottom: 14px; }
-  details.dig { float: right; clear: right; width: 250px; margin: 2px -290px 14px 0; }
+  details.dig, a.txt { float: right; clear: right; width: 250px; margin: 2px -290px 14px 0; }
   .dig-pair > details.dig { margin: 2px -290px 14px 0; }
   .card.sim { clear: right; }
 }

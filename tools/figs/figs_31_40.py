@@ -12,7 +12,7 @@ import kit
 
 
 def _fill(fig, d, role, opacity):
-    """A filled shape in a role colour at some opacity (the kit's area() does the same for graphs)."""
+    """A filled shape in a role color at some opacity (the kit's area() does the same for graphs)."""
     return f'<path d="{d}" style="fill:{kit.c(role)};fill-opacity:{opacity};stroke:none"/>'
 
 
@@ -25,7 +25,7 @@ def hw31_wrench():
                   'At the end of the handle a 75 N force pulls up and to the right, at 40° to the handle. A dashed '
                   'arrow shows the part of the force straight across the handle, F sin φ.')
     ax, ay, gx = 58, 160, 298            # axis, handle line, grip point (0.30 m = 240 units)
-    # the wrench: a ring round the nut and a handle
+    # the wrench: a ring around the nut and a handle
     fig.add(fig.rect(ax + 14, ay - 8, gx - ax + 4, 16, 'edge', 'metal', 1.4, 8),
             fig.circle(ax, ay, 24, 'edge', 'metal', 1.4),
             fig.poly([(ax + 12 * math.cos(math.radians(a)), ay - 12 * math.sin(math.radians(a))) for a in range(30, 390, 60)],
@@ -72,15 +72,15 @@ def hw32_merry_go_round():
 def hw33_diver():
     """Page 33, the Example in "Get ready: angular momentum": a diver leaves the board laid out (I = 14 kg·m²,
     0.80 rev/s) and tucks (I = 4.0 kg·m², 2.8 rev/s, the text's result). The same person drawn at the same scale both
-    ways, turning about her centre of mass: tucking pulls her mass in toward the axis. "Laid out" and "tuck" are
+    ways, turning about her center of mass: tucking pulls her mass in toward the axis. "Laid out" and "tuck" are
     diving words a student may not know; the picture says what they are. Class medium."""
     fig = kit.Fig('hw33-diver', 420, 236,
-                  'The same diver drawn twice at the same scale, turning about her centre of mass. Left, laid out: '
+                  'The same diver drawn twice at the same scale, turning about her center of mass. Left, laid out: '
                   'body straight, I = 14 kg·m², turning at 0.80 rev/s. Right, tucked: knees pulled to the chest and '
                   'hugged, so her mass is closer to the axis; I = 4.0 kg·m², turning at 2.8 rev/s.')
     fig.add(fig.panels(('Laid out', 'Tucked'), splits=[236], y=18, top=36, bottom=228))
     H = 108                                   # her standing height, the same in both
-    # laid out: straight body, turned part-way through a somersault; the axis marked at her centre of mass
+    # laid out: straight body, turned part-way through a somersault; the axis marked at her center of mass
     c1 = (118, 112)
     p1 = fig.person(*c1, H, 'layout', ang=-58, anchor='centre')
     fig.add(fig.arc_arrow(*c1, 66, 150, 30, 'ink', 2), p1, fig.com(*c1, 5))
@@ -97,7 +97,7 @@ def hw34_forearm():
     """Page 34, the Example under "Get ready: static equilibrium": a horizontal forearm holds a 5.0 kg dumbbell
     0.35 m from the elbow; the biceps pulls straight up 0.045 m from the elbow, 381 N. The forearm with every
     force where it acts. The push from the joint (down, 332 N: the Dig deeper fold) acts at the elbow, so it has no
-    lever arm about it. Lengths 0.28 units per newton; distances to scale (914 units per metre). Class medium."""
+    lever arm about it. Lengths 0.28 units per newton; distances to scale (914 units per meter). Class medium."""
     fig = kit.Fig('hw34-forearm', 460, 266,
                   'The forearm drawn as a horizontal bar, with the elbow at its left end and the hand at its right. '
                   'The biceps pulls straight up, 381 N, 0.045 m from the elbow. The dumbbell pushes down on the hand, '
@@ -129,12 +129,12 @@ def hw34_forearm():
 
 def hw35_apple_moon():
     """Page 35, "Example: Newton's test": the Moon is about 60 Earth radii away, so its acceleration toward the
-    Earth should be 3600 times smaller than g: 0.00272 m/s². Both distances measured from the Earth's centre.
+    Earth should be 3600 times smaller than g: 0.00272 m/s². Both distances measured from the Earth's center.
     Not to scale (the Moon's distance is cut). Class medium."""
     fig = kit.Fig('hw35-apple-moon', 450, 226,
                   'The Earth, an apple at its surface and the Moon far away, not to scale. The apple is one Earth '
-                  'radius, R_E, from the Earth\'s centre and accelerates toward it at g = 9.8 m/s². The Moon is 60 R_E '
-                  'from the centre and accelerates toward it at only 0.00272 m/s².')
+                  'radius, R_E, from the Earth\'s center and accelerates toward it at g = 9.8 m/s². The Moon is 60 R_E '
+                  'from the center and accelerates toward it at only 0.00272 m/s².')
     ex, cy, R = 72, 96, 42
     fig.add(fig.circle(ex, cy, R, 'edge', 'glass', 1.4), fig.circle(ex, cy, 2.4, None, 'ink'),
             fig.text(ex, cy - R - 10, 'Earth', 'nm', 'middle'))
@@ -150,7 +150,7 @@ def hw35_apple_moon():
             fig.vec(mx - 14, cy, 180, 14, 'acc'),
             fig.math(mx + 30, cy - 30, 'a = 0.00272 m/s^2', 'end', 'acc', valign='middle'))
     fig.keepout(mx - 13, cy - 13, mx + 13, cy + 13)
-    # distances from the centre
+    # distances from the center
     y1, y2 = cy + 58, cy + 88
     fig.add(fig.ext(ex, cy + 6, ex, y2 + 6), fig.ext(apx, cy + 34, apx, y1 + 6), fig.ext(mx, cy + 42, mx, y2 + 6),
             fig.dim(ex, y1, apx, y1), fig.math(apx + 8, y1, '*R*_E', 'start', valign='middle'),
@@ -169,8 +169,8 @@ def hw36_newtons_cannon():
     Class small (in a fold)."""
     fig = kit.Fig('hw36-newtons-cannon', 300, 262,
                   'A round Earth with a very tall mountain on top. Three paths start sideways from the peak: a slow '
-                  'ball curves down and lands not far round, a faster one lands farther round, and the fastest goes '
-                  'all the way round in a dashed circle: an orbit.')
+                  'ball curves down and lands not far around, a faster one lands farther around, and the fastest goes '
+                  'all the way around in a dashed circle: an orbit.')
     cx, cy, R = 130, 132, 64
     r0 = 90
     peak = (cx, cy - r0)
@@ -232,7 +232,7 @@ def hw38_buoyancy():
     fig.add(_fill(fig, f'M8 {top} H226 V214 H8 Z', 'glass', 0.85),
             fig.line(8, top, 226, top, 'vel', 1.6),
             fig.text(14, top - 8, 'water surface', 'ds'))
-    bx, by, bw, bh = 117, 112, 80, 64     # centre of the block, its size
+    bx, by, bw, bh = 117, 112, 80, 64     # center of the block, its size
     x0, y0, x1, y1 = bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2
     fig.add(fig.rect(x0, y0, bw, bh, 'edge', 'obj', 1.4, 2))
     fig.keepout(x0, y0, x1, y1)

@@ -9,8 +9,8 @@ repository, intro-physics-i/homework/moodle; two tries each); this public page s
 Sources: pages/NN.html (sections with an <h2>; tags below). House style (Seth): concise, never more than 2 sentences in a
 row before an equation, a list, a sim or a drill; a short video in each part; the page ends with <section id="memorize">
 ("Memorize me": what students are expected to know by heart). The build warns when a page breaks these. Without a source the page is an outline from the schedule.
-  <!--SIM:slug?query-->      an Intro-physics-sims sim, loaded into the page on request
-  <!--OPENSTAX:3.1-->        a folded, optional "Dig deeper in a textbook" box: OpenStax University Physics Vol 1 in a frame.
+  <!--SIM:slug?query-->      an Intro-physics-sims sim; it loads by itself as the reader scrolls to it
+  <!--OPENSTAX:3.1-->        an optional link to that section of OpenStax University Physics Vol 1, set like Dig deeper.
                              The pages are self-contained: OpenStax is only for students who want more (Seth, 2026-11-30).
   <details class="calc"><summary>Calculus: …</summary><div>…</div></details>   the calculus behind an idea (purple, folded):
                              the course is algebra-based (algebra and calculus students together), never required
@@ -125,16 +125,13 @@ def sim(slug, q=''):
     u = SIMS + slug + '/' + q
     w, h = FIT.get(slug + q) or SIZE.get(slug, (920, 700))
     return (f'<figure class="card sim" data-src="{esc(u)}" style="--w:{w}px;--h:{h}px"><div class="card-head"><b>{esc(SIMNAME.get(slug, slug))}</b><span class="sp"></span>'
-            f'<a href="{esc(u)}" target="_blank" rel="noopener">Open full size ↗</a></div><div class="slot"><button type="button" class="load">Load the sim here</button></div></figure>')
+            f'<a href="{esc(u)}" target="_blank" rel="noopener">Open full size ↗</a></div><div class="slot"><button type="button" class="load">Load the sim</button></div></figure>')
 
 def openstax(sec):
+    # only a link, set like a Dig deeper item (Seth, 2026-12-14): in the margin on a wide screen, a quiet line otherwise
     u, t = osurl(sec)
-    return (f'<details class="osx"><summary>Dig deeper in a textbook (optional): OpenStax <i>University Physics</i> §{esc(sec)} {esc(t)}</summary>'
-            f'<figure class="card" data-src="{esc(u)}" data-auto="1"><div class="card-head"><b>§{esc(sec)} {esc(t)}</b><span class="sp"></span>'
-            f'<a href="{esc(u)}" target="_blank" rel="noopener">Open in OpenStax ↗</a></div><div class="slot tall"></div></figure>'
-            '<p class="credit">Shown from openstax.org: <i>University Physics Volume 1</i> by Ling, Sanny and Moebs, OpenStax, '
-            '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. '
-            f'Access for free at <a href="{OSBOOK}" target="_blank" rel="noopener">openstax.org</a>.</p></details>')
+    return (f'<a class="txt" href="{esc(u)}" target="_blank" rel="noopener"><span class="dig-k">Textbook</span> '
+            f'<span class="dig-t">OpenStax §{esc(sec)} {esc(t)}</span></a>')
 
 def video(vid, title):
     u = f'https://www.youtube-nocookie.com/embed/{vid}'
@@ -182,10 +179,15 @@ function fit(fig, ifr) {
   };
   ifr.addEventListener('load', () => { measure(); setTimeout(measure, 800); try { new ResizeObserver(measure).observe(ifr.contentDocument.body); } catch (e) {} });
 }
-document.querySelectorAll('details.osx').forEach((d) => d.addEventListener('toggle', () => {
-  const f = d.querySelector('figure.card'); const s = f.querySelector('.slot');
-  if (d.open && !s.firstChild) s.innerHTML = `<iframe src="${f.dataset.src}" title="OpenStax" loading="lazy"></iframe>`;
-}));
+// a sim loads by itself a little before it scrolls into view (Seth, 2026-12-14), one at a time as the reader gets there,
+// so a page with three labs does not start all three at once; the button stays for browsers that cannot watch scrolling
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const b = e.target.querySelector('button.load'); if (b) b.click();
+  }), { rootMargin: '500px 0px' });
+  document.querySelectorAll('figure.card.sim').forEach((f) => io.observe(f));
+}
 </script>'''
 
 from html.parser import HTMLParser
@@ -252,7 +254,7 @@ def dig_layout(body):
         body = body[:a] + '<div class="dig-pair' + (' after' if after else '') + '">' + (keep + out if after else out + keep) + '</div>' + body[digs[-1]['end']:]
     return body
 
-ZONE = {'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize'}
+ZONE = {'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize me'}
 def test_name(day):
     """'Test 1: Kinematics' -> 'Test 1' for a test day, else ''."""
     return day['title'].split(':')[0] if day['kind'].startswith('T') else ''
@@ -268,18 +270,28 @@ def zone_labels(k, d, n, has_ahead):
     ahead = (f'for {test_name(n)} in class {k + 1}, {when(n)}' if test_name(n) else f'for class {k + 1}, {when(n)}')
     return {'back': back, 'ahead': ahead, 'memorize': 'know these by heart'}
 
+PREFIX = re.compile(r'^\s*(Practice|Prep|Memorize me)\s*:?\s*', re.I)
+def topic(t):
+    """'Practice: reading motion from a graph' -> 'Reading motion from a graph' (the zone's name is said once, above it)."""
+    t = PREFIX.sub('', t).strip()
+    return t[:1].upper() + t[1:]
+
 def zones(body, labels):
-    """Each zone section gets its label as its first element (hw.css: the tinted bands). Only the built page: the editor
-    shows the page source, where the bands still show (they hang on the section ids) and the labels are simply absent."""
-    return re.sub(r'(<section id="(back|ahead|memorize)">)', lambda m: m.group(1) + f'<p class="zone-k"><b>{ZONE[m.group(2)]}</b> <span>{esc(labels[m.group(2)])}</span></p>', body)
+    """Each zone opens with its name, large, and beside it which class it is about; under that the section's own heading
+    is only the topic (Seth, 2026-12-14: do not say "Practice" twice). Memorize me has no topic, so its heading goes.
+    Only the built page: the editor shows the page source, where the bands still show (they hang on the section ids)."""
+    def one(m):
+        z, t = m.group(2), topic(m.group(3))
+        return (m.group(1) + f'<p class="zone-k"><b>{ZONE[z]}</b> <span>{esc(labels[z])}</span></p>'
+                + (f'<h2>{t}</h2>' if t else f'<h2 class="vh">{ZONE[z]}</h2>'))
+    return re.sub(r'(<section id="(back|ahead|memorize)">)\s*<h2>(.*?)</h2>', one, body, flags=re.S)
 
 def toc_html(toc):
-    """'On this page', one row per zone with its colour chip; the heading's own 'Practice:' or 'Prep:' is not repeated."""
+    """'On this page': one row per zone, its name in the zone's colour and then its topic."""
     rows = ''
     for a, t in toc:
         z = ZONE.get(a)
-        t2 = (re.sub(r'^\s*(Practice|Prep|Memorize me)\s*:?\s*', '', t) or 'know these by heart') if z else t
-        rows += (f'<a class="toc-z z-{a}" href="#{a}"><i class="chip"></i><b>{z}</b><span>{t2}</span></a>' if z
+        rows += (f'<a class="toc-z z-{a}" href="#{a}"><b>{z}</b><span>{topic(t) or "know these by heart"}</span></a>' if z
                  else f'<a href="#{a}">{t}</a>')
     return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
 
@@ -323,15 +335,16 @@ def main():
                 if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
             body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
             body = dig_layout(body)
+            toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
             body = zones(body, zone_labels(k, d, n, 'id="ahead"' in body))
         else:
             question = ''
             body = ('<section id="outline"><h2>Not written yet</h2><p class="muted">Until this Bridge is written, here is what the schedule says to do before the next class.</p><ul>'
                     + (f'<li>Read OpenStax <i>University Physics</i> {readings(n["up"])}.</li>' if n['up'] else '') + '</ul></section>')
+            toc = []
         cm = MOODLE.get(f'hw{k:02d}')
         go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
               f'<span class="go off">The Bridge {k} quiz on Moodle: the link goes here once it is up</span>')
-        toc = re.findall(r'<section id="([^"]+)">\s*(?:<p class="zone-k">.*?</p>)?\s*<h2>(.*?)</h2>', body)
         prev_ = f'<a href="{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
         next_ = f'<a href="{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
         o = HEAD.format(title=f'Bridge {k} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))

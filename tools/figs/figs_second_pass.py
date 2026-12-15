@@ -5,7 +5,7 @@
 Standard: FIGURES.md; pattern: pilot_figs.py. One function per figure, named after its file; each uses only the
 numbers, names and symbols its page states, and its docstring says which page and paragraph it belongs to.
 Pages judged to need no figure: 3 (one-line stopping-distance and toss examples; Motion Lab draws the graphs),
-9, 20 and 29 (review checklists whose every item is practised in a sim, and many ask the student to draw the
+9, 20 and 29 (review checklists whose every item is practiced in a sim, and many ask the student to draw the
 free-body diagram), and the flat-curve car on page 17 (the page asks the student to draw that diagram).
 """
 import os, sys

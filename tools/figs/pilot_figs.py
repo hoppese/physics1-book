@@ -56,7 +56,7 @@ def hw10_lamp():
 def hw12_elevator_fbd():
     """Page 12, the Example in "Get ready": a 70 kg person in an elevator going up and slowing down. F_N = 532 N up
     and mg = 686 N down, drawn to scale (0.15 units per newton); velocity and acceleration BESIDE the diagram, in
-    their own colours: moving up, accelerating down. Class small."""
+    their own colors: moving up, accelerating down. Class small."""
     fig = kit.Fig('hw12-elevator-fbd', 300, 250,
                   'Free-body diagram of the person: a dot with the normal force F_N, 532 N, pointing up and the force '
                   'of gravity F_G, 686 N, pointing down; the downward arrow is longer. Beside it, the velocity points '
