@@ -43,6 +43,76 @@ SIMNAME = {'motion-diagram': 'Motion Diagram', 'motion-lab': 'Motion Lab', 'drop
 # sim's live size whenever it can read it (same site), so these only matter for the first paint and for local previews
 SIZE = {'motion-lab': (920, 668), 'drop-and-toss': (700, 900), 'relative-velocity': (700, 900), 'center-of-mass': (700, 900), 'universal-gravitation': (700, 900), 'keplers-laws': (700, 900), 'kinetic-theory-speeds': (700, 900), 'forces-lab': (920, 820),
         'energy-track': (920, 700), 'momentum-lab': (920, 700), 'circular-motion': (920, 700), 'drills/components': (780, 1180), 'drills/circular': (780, 1090), 'drills/forces': (780, 1120), 'drills/whichidea': (780, 800)}
+# each embedded sim's card as it opens in its frame (frame width, height of the card's bottom edge, CSS px), measured
+# 2026-12-14 from screenshots of the sims in frames 1200px tall (several fit themselves to the window, so a frame shows
+# them differently from a whole tab); keyed by slug + query as written in the pages. Used for the first paint and
+# whenever the page cannot measure the sim live (another site). A new or changed embed falls back to SIZE.
+FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": (698, 464),
+       "center-of-mass?m1=4&x1=1&y1=5&m2=2&x2=6&y2=5&m3=1&x3=9&y3=5&hide=1": (698, 464),
+       "circular-motion?s=banked&road=icy&mass=1200&radius=45&bank=20&speed=15&hide=1": (918, 576),
+       "circular-motion?s=ferris&mass=62&radius=18&speed=3.6&hide=1": (918, 593),
+       "circular-motion?s=ferris&radius=20&speed=3": (918, 593),
+       "circular-motion?s=flat&road=dry&mass=1200&radius=45&speed=15&hide=1": (918, 576),
+       "circular-motion?s=orbit&height=1000": (918, 593),
+       "circular-motion?s=orbit&height=400": (918, 593),
+       "circular-motion?s=puck": (918, 576),
+       "circular-motion?s=vertical&variant=string&mass=0.5&radius=0.8&bottomspeed=5&hide=1": (918, 576),
+       "energy-track?track=halfPipe&rider=ice&hide=1": (918, 605),
+       "energy-track?track=hill": (918, 605),
+       "energy-track?track=loop&hide=1": (918, 605),
+       "energy-track?track=loop&loop=circle&radius=4&rider=ice&hide=1": (918, 605),
+       "energy-track?track=loop&loop=circle&radius=4.5&rider=ball&hide=1": (918, 605),
+       "energy-track?track=twoHills&graph=x&hide=1": (918, 605),
+       "energy-track?track=valley&hide=1": (918, 605),
+       "energy-track?track=valley&rider=ice": (918, 605),
+       "energy-track?track=valley&rider=ice&friction=0.12&hide=1": (918, 605),
+       "energy-track?track=valley&rider=ice&hide=1": (918, 605),
+       "forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCw2LDAsMF0sWyJibG9jayIsMiwwLDEsNTAsMS4yLDAuMywwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLDAsMS40NSw2MCwwLjQsMC42LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwyLDEyMTAsOTAsMF1dfQ&hide=1": (918, 773),
+       "forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCwxMSwwLDBdLFsiYmxvY2siLDIsLTEsMC4yLDMsMC41LDAuNCwwLDAsMCwwLjUsMC40XSxbImJsb2NrIiwzLC0wLjUsMC4yLDEuNSwwLjUsMC40LDAsMCwwLDAuNSwwLjRdLFsicHVzaCIsNCwzLDksMTgwLDBdXX0&hide=1": (918, 773),
+       "forces-lab?preset=atwood": (918, 773),
+       "forces-lab?preset=atwood&hide=1": (918, 773),
+       "forces-lab?preset=hanging": (918, 773),
+       "forces-lab?preset=harder": (918, 753),
+       "forces-lab?preset=incline&hide=1": (918, 773),
+       "forces-lab?preset=pair&hide=1": (918, 773),
+       "forces-lab?preset=push": (918, 753),
+       "forces-lab?preset=rampPulley&hide=1": (918, 773),
+       "forces-lab?preset=spring": (918, 773),
+       "forces-lab?preset=table&hide=1": (918, 773),
+       "forces-lab?preset=wall&hide=1": (918, 753),
+       "keplers-laws": (698, 465),
+       "kinetic-theory-speeds?T=300&M=28&hide=1": (698, 420),
+       "momentum-lab?mode=space&preset=moon": (918, 766),
+       "momentum-lab?mode=space&preset=pluto": (918, 766),
+       "momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0": (918, 766),
+       "momentum-lab?mode=table&preset=crossing&hide=1": (918, 766),
+       "momentum-lab?mode=table&preset=split": (918, 766),
+       "momentum-lab?mode=track&preset=chase": (918, 736),
+       "momentum-lab?mode=track&preset=chase&hide=1": (918, 736),
+       "momentum-lab?mode=track&preset=equal&hide=1": (918, 736),
+       "momentum-lab?mode=track&preset=explosion&hide=1": (918, 736),
+       "momentum-lab?mode=track&preset=lightHeavy&hide=1": (918, 736),
+       "momentum-lab?mode=track&preset=sticky&hide=1": (918, 736),
+       "motion-lab?activity=cars": (918, 600),
+       "motion-lab?activity=cars&preset=chase": (918, 600),
+       "motion-lab?activity=diagram": (918, 600),
+       "motion-lab?activity=launch&game=cliff": (918, 570),
+       "motion-lab?activity=launch&game=race&H=42&speed=4&angle=0": (918, 570),
+       "motion-lab?activity=launch&game=target": (918, 570),
+       "motion-lab?activity=match&task=drive&target=stand-walk": (918, 641),
+       "motion-lab?activity=match&task=drive&target=turn-v": (918, 641),
+       "motion-lab?activity=match&task=sketch&target=there-back&sketch=v": (918, 600),
+       "motion-lab?activity=match&task=sketch&target=turn-x&sketch=v": (918, 600),
+       "motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4.8:1,2.4:1,1.2:1,0.6:1,0.3:1,0:2": (918, 726),
+       "motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4:1,0:4": (918, 600),
+       "motion-lab?activity=toss&game=free": (918, 600),
+       "motion-lab?activity=toss&game=meet": (918, 600),
+       "motion-lab?activity=toss&game=shelf": (918, 600),
+       "relative-velocity?vBoat=4&angBoat=90&vRiver=0&width=80": (698, 557),
+       "relative-velocity?vBoat=4&angBoat=90&vRiver=2&width=80&hide=1": (698, 557),
+       "relative-velocity?vBoat=5&angBoat=90&vRiver=2&width=60": (698, 557),
+       "universal-gravitation": (698, 436),
+       "universal-gravitation?M1=6&M2=1&r=0.9&hide=1": (698, 436)}
 WD = {'Mon': 'Monday', 'Wed': 'Wednesday', 'Fri': 'Friday'}
 OSBOOK = 'https://openstax.org/details/books/university-physics-volume-1'
 esc = html.escape
@@ -53,7 +123,7 @@ def osurl(sec):
 
 def sim(slug, q=''):
     u = SIMS + slug + '/' + q
-    w, h = SIZE.get(slug, (920, 700))
+    w, h = FIT.get(slug + q) or SIZE.get(slug, (920, 700))
     return (f'<figure class="card sim" data-src="{esc(u)}" style="--w:{w}px;--h:{h}px"><div class="card-head"><b>{esc(SIMNAME.get(slug, slug))}</b><span class="sp"></span>'
             f'<a href="{esc(u)}" target="_blank" rel="noopener">Open full size ↗</a></div><div class="slot"><button type="button" class="load">Load the sim here</button></div></figure>')
 
@@ -182,6 +252,37 @@ def dig_layout(body):
         body = body[:a] + '<div class="dig-pair' + (' after' if after else '') + '">' + (keep + out if after else out + keep) + '</div>' + body[digs[-1]['end']:]
     return body
 
+ZONE = {'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize'}
+def test_name(day):
+    """'Test 1: Kinematics' -> 'Test 1' for a test day, else ''."""
+    return day['title'].split(':')[0] if day['kind'].startswith('T') else ''
+
+def when(day): return f'{WD[day["dow"]]}, {day["d"]}'
+
+def zone_labels(k, d, n, has_ahead):
+    """The small line above each zone's heading: says in plain words which class the zone is about, with its date
+    (tools/course.json). Practice works on class k (d), Prep gets ready for class k+1 (n)."""
+    if test_name(n) and not has_ahead: back = f'for {test_name(n)} in class {k + 1}, {when(n)}'
+    elif test_name(d): back = f'after {test_name(d)} in class {k}, {when(d)}'
+    else: back = f'what we did in class {k}, {when(d)}'
+    ahead = (f'for {test_name(n)} in class {k + 1}, {when(n)}' if test_name(n) else f'for class {k + 1}, {when(n)}')
+    return {'back': back, 'ahead': ahead, 'memorize': 'know these by heart'}
+
+def zones(body, labels):
+    """Each zone section gets its label as its first element (hw.css: the tinted bands). Only the built page: the editor
+    shows the page source, where the bands still show (they hang on the section ids) and the labels are simply absent."""
+    return re.sub(r'(<section id="(back|ahead|memorize)">)', lambda m: m.group(1) + f'<p class="zone-k"><b>{ZONE[m.group(2)]}</b> <span>{esc(labels[m.group(2)])}</span></p>', body)
+
+def toc_html(toc):
+    """'On this page', one row per zone with its colour chip; the heading's own 'Practice:' or 'Prep:' is not repeated."""
+    rows = ''
+    for a, t in toc:
+        z = ZONE.get(a)
+        t2 = (re.sub(r'^\s*(Practice|Prep|Memorize me)\s*:?\s*', '', t) or 'know these by heart') if z else t
+        rows += (f'<a class="toc-z z-{a}" href="#{a}"><i class="chip"></i><b>{z}</b><span>{t2}</span></a>' if z
+                 else f'<a href="#{a}">{t}</a>')
+    return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
+
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
     return re.sub(r'<details class="deeper"><summary>\s*Dig deeper.*?</details>', '', body, flags=re.S | re.I)
@@ -222,6 +323,7 @@ def main():
                 if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
             body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
             body = dig_layout(body)
+            body = zones(body, zone_labels(k, d, n, 'id="ahead"' in body))
         else:
             question = ''
             body = ('<section id="outline"><h2>Not written yet</h2><p class="muted">Until this Bridge is written, here is what the schedule says to do before the next class.</p><ul>'
@@ -229,7 +331,7 @@ def main():
         cm = MOODLE.get(f'hw{k:02d}')
         go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
               f'<span class="go off">The Bridge {k} quiz on Moodle: the link goes here once it is up</span>')
-        toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
+        toc = re.findall(r'<section id="([^"]+)">\s*(?:<p class="zone-k">.*?</p>)?\s*<h2>(.*?)</h2>', body)
         prev_ = f'<a href="{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
         next_ = f'<a href="{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
         o = HEAD.format(title=f'Bridge {k} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
@@ -237,7 +339,7 @@ def main():
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
               f'<dt>Before</dt><dd>{esc(n["title"])}</dd><dt>Due</dt><dd><b>{WD[n["dow"]]}, {esc(n["d"])}, at the start of class</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}<p class="how">Practice works on the class just held; Prep gets you ready for the next one. The graded questions are a Moodle quiz with two tries per question. This page has everything you need for them: what to learn, watch and try, and which questions go with which part. Everything here is algebra-based; the <span class="calc-key"><i>∫</i> Calculus</span> boxes show the calculus behind an idea, for anyone taking it, and are never needed for the questions.</p></div></header>')
-        o += '<main class="in">' + (('<nav class="toc"><b>On this page</b>' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in toc) + '</nav>') if toc else '')
+        o += '<main class="in">' + (toc_html(toc) if toc else '')
         o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}</body></html>\n'
         open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(o)
     # the index
