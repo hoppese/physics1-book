@@ -66,20 +66,20 @@ def hw02_xt_to_vt():
     """Page 02, the "More" overlay on "From a position graph to a velocity graph": a position-time graph in three
     straight pieces (out, wait, part way back) above the velocity-time graph it gives. Each piece of the top graph
     has a constant slope, so each piece of the bottom graph is flat at that slope. Class medium."""
-    fig = kit.Fig('hw02-xt-to-vt', 440, 400,
+    fig = kit.Fig('hw02-xt-to-vt', 520, 430,
                   'Two graphs, one above the other, with the same time axis. Top: position against time. It rises '
                   'steadily from 0.4 m to 2.2 m in the first 3 s, stays at 2.2 m until 5 s, then falls steadily to '
                   '1.0 m at 8 s. Bottom: velocity against time. It is flat at +0.6 m/s for the first 3 s, zero from '
                   '3 s to 5 s, and flat at −0.4 m/s from 5 s to 8 s.')
-    top = kit.Axes(fig, 62, 26, 320, 150, (0, 9), (0, 2.5), 1, 0.5, xtitle=('t', 's'), ytitle=('x', 'm'))
-    bot = kit.Axes(fig, 62, 226, 320, 140, (0, 9), (-0.6, 0.8), 1, 0.2, xtitle=('t', 's'), ytitle=('v', 'm/s'))
+    top = kit.Axes(fig, 62, 26, 400, 170, (0, 9), (0, 2.5), 1, 0.5, xtitle=('t', 's'), ytitle=('x', 'm'))
+    bot = kit.Axes(fig, 62, 250, 400, 150, (0, 9), (-0.6, 0.8), 1, 0.2, xtitle=('t', 's'), ytitle=('v', 'm/s'))
     pts = [(0, 0.4), (3, 2.2), (5, 2.2), (8, 1.0)]
     fig.add(top.frame(), bot.frame(),
             top.line(pts, 'disp'), top.dots(pts, 'disp'),
             bot.line([(0, 0.6), (3, 0.6)], 'vel', 2.4), bot.line([(3, 0), (5, 0)], 'vel', 2.4),
             bot.line([(5, -0.4), (8, -0.4)], 'vel', 2.4),
-            top.label(1.75, 0.95, 'increasing', 'start', 'disp'), top.label(4.0, 2.35, 'flat', 'middle', 'disp'),
-            top.label(6.9, 1.85, 'decreasing', 'start', 'disp'),
+            top.label(2.02, 1.95, 'increasing', 'end', 'disp'), top.label(4.0, 2.35, 'flat', 'middle', 'disp'),
+            top.label(6.55, 1.85, 'decreasing', 'start', 'disp'),
             bot.label(1.9, 0.6, 'v = +0.6 m/s', 'middle', 'vel', dy=-15), bot.label(4.0, 0, 'v = 0', 'middle', 'vel', dy=-15),
             bot.label(6.5, -0.4, 'v = −0.4 m/s', 'middle', 'vel', dy=16))
     return fig
