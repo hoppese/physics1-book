@@ -2,8 +2,8 @@
 
   python3 build.py [OUT_DIR]
 
-Homework n comes after class n and is due at the start of class n+1. Its page looks back at class n and gets students
-ready for class n+1: a short self-contained explanation, a video, a sim to try (OpenStax only as an optional extra). The graded questions are a Moodle quiz (kept in the private course
+Bridge n comes after class n and is due at the start of class n+1. Its Practice part works on class n and its Prep part
+gets students ready for class n+1: a short self-contained explanation, a video, a sim to try (OpenStax only as an optional extra). The graded questions are a Moodle quiz (kept in the private course
 repository, intro-physics-i/homework/moodle; two tries each); this public page says which questions go with which part but never shows them.
 
 Sources: pages/NN.html (sections with an <h2>; tags below). House style (Seth): concise, never more than 2 sentences in a
@@ -14,7 +14,7 @@ row before an equation, a list, a sim or a drill; a short video in each part; th
                              The pages are self-contained: OpenStax is only for students who want more (Seth, 2026-11-30).
   <details class="calc"><summary>Calculus: …</summary><div>…</div></details>   the calculus behind an idea (purple, folded):
                              the course is algebra-based (algebra and calculus students together), never required
-  <!--QUESTION:…-->          the big question this homework serves, shown at the top of the page
+  <!--QUESTION:…-->          the big question this Bridge serves, shown at the top of the page
   <!--VIDEO:youtube-id|title-->  a video loaded on request; 'todo' shows a marked "Video to come" space and is listed
   <details class="deeper"><summary>Dig deeper: title</summary><div>…</div></details>   (the editor's "Dig deeper" button)
                              what a curious or stuck student might want (a derivation, the why, an extra example), kept
@@ -189,7 +189,7 @@ def without_dig(body):
 def lint(k, body):
     """Seth's rule (2026-11-30): never more than 2 sentences in a row before an equation, a list, a sim or a drill;
     and every page ends with a 'Memorize me' section. Text inside Dig deeper folds is not checked (it is optional)."""
-    out = []
+    out = []   # the editor (edit/serve.py) finds its warnings by the 'homework N:' prefix: keep it
     body = without_dig(body)
     for m in re.finditer(r'<p(?: class="[^"]*")?>(.*?)</p>', body, re.S):
         if 'class="credit"' in m.group(0): continue
@@ -219,36 +219,36 @@ def main():
             body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
-                if vid == 'todo': wanted.append(f'homework {k}: {vt}')
+                if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
             body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
             body = dig_layout(body)
         else:
             question = ''
-            body = ('<section id="outline"><h2>Not written yet</h2><p class="muted">Until this homework is written, here is what the schedule says to do before the next class.</p><ul>'
+            body = ('<section id="outline"><h2>Not written yet</h2><p class="muted">Until this Bridge is written, here is what the schedule says to do before the next class.</p><ul>'
                     + (f'<li>Read OpenStax <i>University Physics</i> {readings(n["up"])}.</li>' if n['up'] else '') + '</ul></section>')
         cm = MOODLE.get(f'hw{k:02d}')
-        go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open Homework {k} on Moodle ↗</a>' if cm else
-              f'<span class="go off">Homework {k} on Moodle: the link goes here once the quiz is up</span>')
+        go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
+              f'<span class="go off">The Bridge {k} quiz on Moodle: the link goes here once it is up</span>')
         toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
-        prev_ = f'<a href="{k - 1:02d}.html">‹ Homework {k - 1}</a>' if k > 1 else '<span></span>'
-        next_ = f'<a href="{k + 1:02d}.html">Homework {k + 1} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
-        o = HEAD.format(title=f'Homework {k} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
+        prev_ = f'<a href="{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
+        next_ = f'<a href="{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
+        o = HEAD.format(title=f'Bridge {k} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
         o += ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
-              f'<h1>Homework {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
+              f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
               f'<dt>Before</dt><dd>{esc(n["title"])}</dd><dt>Due</dt><dd><b>{WD[n["dow"]]}, {esc(n["d"])}, at the start of class</b></dd></dl>'
-              + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}<p class="how">Homework is a Moodle quiz with two tries per question. This page has everything you need for it: what to learn, watch and try, and which questions go with which part. Everything here is algebra-based; the <span class="calc-key"><i>∫</i> Calculus</span> boxes show the calculus behind an idea, for anyone taking it, and are never needed for the questions.</p></div></header>')
+              + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}<p class="how">Practice works on the class just held; Prep gets you ready for the next one. The graded questions are a Moodle quiz with two tries per question. This page has everything you need for them: what to learn, watch and try, and which questions go with which part. Everything here is algebra-based; the <span class="calc-key"><i>∫</i> Calculus</span> boxes show the calculus behind an idea, for anyone taking it, and are never needed for the questions.</p></div></header>')
         o += '<main class="in">' + (('<nav class="toc"><b>On this page</b>' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in toc) + '</nav>') if toc else '')
-        o += body + f'<p class="nav">{prev_}<a href="index.html">All homework</a>{next_}</p></main>{JS}</body></html>\n'
+        o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}</body></html>\n'
         open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(o)
     # the index
-    o = HEAD.format(title='Homework · Physics 1', desc='Physics 1 homework, one between each pair of classes.')
-    o += '<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Homework</h1><p class="how">One homework between each pair of classes, due at the start of the next one.</p></div></header><main class="in"><ol class="list">'
+    o = HEAD.format(title='Bridges · Physics 1', desc='Physics 1 Bridges, one between each pair of classes.')
+    o += '<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Bridges</h1><p class="how">One Bridge between each pair of classes, due at the start of the next one.</p></div></header><main class="in"><ol class="list">'
     for i, (d, n) in enumerate(zip(DAYS, DAYS[1:])):
         k = i + 1; ok = os.path.exists(os.path.join(HERE, 'pages', f'{k:02d}.html'))
-        o += f'<li><a href="{k:02d}.html"><b>Homework {k}</b> <span>after {esc(d["title"])}</span> <small>due {esc(n["dow"])} {esc(n["d"])}{"" if ok else " · outline"}</small></a></li>'
+        o += f'<li><a href="{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(d["title"])}</span> <small>due {esc(n["dow"])} {esc(n["d"])}{"" if ok else " · outline"}</small></a></li>'
     o += f'</ol></main></body></html>\n'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(o)
-    print(f'homework: {len(DAYS) - 1} pages, {written} written -> {OUT}')
+    print(f'Bridges: {len(DAYS) - 1} pages, {written} written -> {OUT}')
     if wanted: print('  videos wanted:\n    ' + '\n    '.join(wanted))
     if warns: print('  STYLE:\n' + '\n'.join(warns))
 

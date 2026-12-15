@@ -1,4 +1,4 @@
-/* homework/hw.css: Physics 1 homework pages. Same faces as the course map; light, and dark when the computer asks. */
+/* hw.css: the Physics 1 Bridge pages. Same faces as the course map; light, and dark when the computer asks. */
 :root { color-scheme: light dark; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2e7d4f; }
 @media (prefers-color-scheme: dark) { :root { --calc: #b9a2f2; --calc-soft: #211a33; --bg: #0f1418; --paper: #151c22; --ink: #e6ebef; --muted: #9aa6b1; --rule: #26313b; --acc: #7fb6e2; --acc-soft: #18283a; --know: #231f14; --know-line: #4d4228; --good: #7ccf9c; } }
 * { box-sizing: border-box; min-width: 0; }

@@ -1,7 +1,8 @@
 # Physics 1 book
 
 The text of Seth Hopper's Physics 1 course site (Earlham College): one page for each gap between classes, with what to
-learn, watch and try before the next class.
+learn, watch and try before the next class. Each page is a **Bridge** (Bridge 12 comes after class 12, before class 13)
+with two parts: **Practice** (work on the class just held) and **Prep** (getting ready for the next class).
 
 - `pages/NN.html`: the text of each page (figures in `pages/img/`). This is what gets edited.
 - `build.py`: turns the pages into the website in `site/` (`python3 build.py`). `hw.css` is the look.
