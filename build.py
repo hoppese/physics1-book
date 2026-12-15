@@ -241,6 +241,20 @@ document.addEventListener('click', (e) => {
   }
   dlg.showModal();
 });
+// Written homework: the problems are cards; a click opens that problem under the cards, another click closes it.
+document.querySelectorAll('.written').forEach((w) => {
+  w.classList.add('js');
+  w.addEventListener('click', (e) => {
+    const c = e.target.closest('.wcard'); if (!c) return;
+    const was = c.getAttribute('aria-expanded') === 'true';
+    w.querySelectorAll('.wcard').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    w.querySelectorAll('.wprob').forEach((x) => x.classList.remove('open'));
+    if (was) return;
+    c.setAttribute('aria-expanded', 'true');
+    const a = w.querySelector('#wp-' + c.dataset.p); a.classList.add('open');
+    const r = a.getBoundingClientRect(); if (r.top > innerHeight * 0.7) a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+});
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button.load'); if (!b) return;
   const f = b.closest('figure.card'); f.querySelector('.slot').innerHTML = `<iframe src="${f.dataset.src}" title="${f.dataset.title || f.querySelector('b').textContent}" allowfullscreen></iframe>`;
@@ -389,25 +403,32 @@ HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><
          'and one line at the end saying why your answer is reasonable.</p></div></details>')
 def written_set(k, nn):
     """<!--WRITTEN:NN--> -> the week's written homework (pages/written/NN.html), the whole set on every Bridge of the
-    week. Each part says after which class it can be done; on Bridge k the parts for later classes are grayed out, so
-    students see what is coming and which problems are for today (Seth, 2026-12-15: 2, 2, 3 through the week, all
-    visible, all open on the Friday-to-Monday Bridge). Problems only: no solutions in this repository."""
+    week, as cards: one column for each class day, a card for each problem (its number, title and points). A click on a
+    card opens that problem under the cards; another click closes it, so the set takes little room (Seth, 2026-12-15).
+    On Bridge k the columns for classes not yet held are grayed, but their cards still open: a student may start early.
+    Without the page's script every problem is shown in full. Problems only: no solutions in this repository."""
     f = os.path.join(HERE, 'pages', 'written', nn + '.html')
     if not os.path.exists(f): return ''
     t = re.sub(r'^\s*<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S).strip()
     m = re.match(r'<div class="written" data-set="(\d+)" data-due="([^"]*)" data-points="(\d+)">', t)
-    later = []
-    def part(pm):
-        b, day = int(pm.group(1)), pm.group(2)
-        if b <= k: return pm.group(0)
-        later.append(day)
-        return f'<div class="wpart later" data-bridge="{b}" data-day="{day}">'
-    t = re.sub(r'<div class="wpart" data-bridge="(\d+)" data-day="(\w+)">', part, t)
-    t = re.sub(r'(<div class="wpart later"[^>]*>\s*<h4 class="wpart-h">)(.*?)(<span>)', r'\1\2<em>not yet: we have not had this class</em> \3', t, flags=re.S)
+    cols, views, later = '', '', []
+    for b, day, rest in re.findall(r'<div class="wpart" data-bridge="(\d+)" data-day="(\w+)">(.*?)(?=<div class="wpart"|</div>\s*</div>\s*$)', t, re.S):
+        late = int(b) > k
+        if late: later.append(day)
+        info = re.search(r'<h4 class="wpart-h">.*?<span>(.*?)</span>', rest, re.S)
+        pts = info.group(1).split('·')[-1].strip() if info else ''
+        cols += (f'<div class="wcol{" later" if late else ""}"><p class="wcol-h"><b>After {day}\'s class</b> <span>{pts}{" · not yet" if late else ""}</span></p>')
+        for body in re.findall(r'<article class="wprob">(.*?)</article>', rest, re.S):
+            h = re.search(r'<h4>Problem (\d+)\.\s*(.*?)\s*<span>(.*?)</span></h4>', body, re.S)
+            n, title, pp = h.group(1), h.group(2), h.group(3)
+            cols += (f'<button type="button" class="wcard" data-p="{n}" aria-expanded="false" aria-controls="wp-{n}"><small>Problem {n}</small><b>{title}</b><span>{pp}</span></button>')
+            note = f'<p class="wnote">This one is for after {day}\'s class. You can start it now if you like.</p>' if late else ''
+            views += f'<article class="wprob" id="wp-{n}">{body.strip()}{note}</article>'
+        cols += '</div>'
     note = (' The grayed problems are for after ' + ' and '.join(later) + "'s class." if later else ' Every problem is open now.')
-    head = (f'<h3 id="written">Written homework {m.group(1)}</h3><p class="moodle-note">Due <b>{esc(m.group(2))}</b>, on paper or as a PDF: '
-            f'{m.group(3)} points for the whole set.{note}</p>{HOWTO}')
-    return t[:m.end()] + head + t[m.end():]
+    return (f'<div class="written"><h3 id="written">Written homework {m.group(1)}</h3><p class="moodle-note">Due <b>{esc(m.group(2))}</b>, on paper or as a PDF: '
+            f'{m.group(3)} points for the whole set. Choose a problem to read it.{note}</p>{HOWTO}'
+            f'<div class="wgrid">{cols}</div><div class="wview">{views}</div></div>')
 
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
