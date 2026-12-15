@@ -165,3 +165,6 @@ details.dig.calc-dig[open] { border-left-color: var(--calc); }
 .ex-pair .ex-steps > p { margin: 0 0 10px; }
 @media (min-width: 820px) { .ex-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px; align-items: center; }
   .ex-pair > figure.fig { margin: 0; } }
+/* inside a margin fold: short paragraphs, each equation on its own line with a little air */
+.dig-body > p { margin: 8px 0; }
+.dig-body mjx-container[display="true"], .dig-body .katex-display { margin: 6px 0 10px !important; }
