@@ -313,7 +313,7 @@ def toc_html(toc):
     rows = ''
     for a, t in toc:
         z = ZONE.get(a)
-        rows += (f'<a class="toc-z z-{a}" href="#{a}"><b>{z}</b><span>{topic(t) or "know these by heart"}</span></a>' if z
+        rows += (f'<a class="toc-z z-{a}" href="#{a}"><b>{z}</b><span>{topic(t) or "Know these by heart"}</span></a>' if z
                  else f'<a href="#{a}">{t}</a>')
     return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
 
