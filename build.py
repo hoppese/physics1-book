@@ -237,7 +237,7 @@ class _Tree(HTMLParser):
             self.stack[-1]['kids'].append(n)
             if n['tag'] == tag: break
 
-DIG = re.compile(r'\s*Dig deeper\s*[:·]?\s*', re.I)
+DIG = re.compile(r'\s*(Dig deeper|Calculus)\s*[:·]?\s*', re.I)
 def dig_layout(body):
     """Each Dig deeper fold (<details class="deeper"><summary>Dig deeper: title</summary><div>…</div></details>) ->
     <div class="dig-pair"><details class="dig">…</details>(the element it follows)</div>. The fold comes first so that on a
@@ -247,7 +247,7 @@ def dig_layout(body):
     tree = _Tree(body)
     def summary(n): return next((k for k in n['kids'] if k['tag'] == 'summary'), None)
     def is_dig(n):
-        if n['tag'] != 'details' or 'deeper' not in (n['attrs'].get('class') or '').split(): return False
+        if n['tag'] != 'details' or not {'deeper', 'calc'} & set((n['attrs'].get('class') or '').split()): return False
         s = summary(n); return bool(s and 'close_start' in s and DIG.match(re.sub(r'<[^>]+>', '', body[s['open_end']:s['close_start']])))
     groups = []
     def walk(n):
@@ -267,7 +267,8 @@ def dig_layout(body):
             rest = [k for k in d['kids'] if k is not s]
             inner = (body[rest[0]['open_end']:rest[0]['close_start']] if len(rest) == 1 and rest[0]['tag'] == 'div' and not rest[0]['attrs'] and 'close_start' in rest[0]
                      else body[s['end']:d['close_start']])
-            out += (f'<details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">{title}</span></summary>'
+            calc = 'calc' in (d['attrs'].get('class') or '').split()   # the calculus behind an idea: same place, purple (Seth, 2026-12-15)
+            out += (f'<details class="dig{" calc-dig" if calc else ""}"><summary><span class="dig-k">{"Calculus" if calc else "Dig deeper"}</span> <span class="dig-t">{title}</span></summary>'
                     f'<div class="dig-body">{inner}</div></details>')
         after = bool(prev and {'sim', 'sim-pair'} & set((prev['attrs'].get('class') or '').split()))
         a = prev['start'] if prev else digs[0]['start']
@@ -275,7 +276,7 @@ def dig_layout(body):
         body = body[:a] + '<div class="dig-pair' + (' after' if after else '') + '">' + (keep + out if after else out + keep) + '</div>' + body[digs[-1]['end']:]
     return body
 
-ZONE = {'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize me'}
+ZONE = {'back': 'Look back: Practice', 'ahead': 'Look ahead: Prepare', 'memorize': 'Memorize me'}   # Seth, 2026-12-15
 def test_name(day):
     """'Test 1: Kinematics' -> 'Test 1' for a test day, else ''."""
     return day['title'].split(':')[0] if day['kind'].startswith('T') else ''
@@ -291,7 +292,7 @@ def zone_labels(k, d, n, has_ahead):
     ahead = (f'for {test_name(n)} in class {k + 1}, {when(n)}' if test_name(n) else f'for class {k + 1}, {when(n)}')
     return {'back': back, 'ahead': ahead, 'memorize': 'know these by heart'}
 
-PREFIX = re.compile(r'^\s*(Practice|Prep|Memorize me)\s*:?\s*', re.I)
+PREFIX = re.compile(r'^\s*(Look back|Look ahead)?\s*:?\s*(Practice|Prepare|Prep|Memorize me)\s*:?\s*', re.I)
 def topic(t):
     """'Practice: reading motion from a graph' -> 'Reading motion from a graph' (the zone's name is said once, above it)."""
     t = PREFIX.sub('', t).strip()
@@ -368,14 +369,14 @@ def main():
             toc = []
         cm = MOODLE.get(f'hw{k:02d}')
         go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
-              f'<span class="go off">The Bridge {k} quiz on Moodle: the link goes here once it is up</span>')
+              '')
         prev_ = f'<a href="{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
         next_ = f'<a href="{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
         o = HEAD.format(title=f'Bridge {k} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
         o += ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
               f'<dt>Before</dt><dd>{esc(n["title"])}</dd><dt>Due</dt><dd><b>{WD[n["dow"]]}, {esc(n["d"])}, at the start of class</b></dd></dl>'
-              + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}<p class="how">Practice works on the class just held; Prep gets you ready for the next one. The graded questions are a Moodle quiz with two tries per question. This page has everything you need for them: what to learn, watch and try, and which questions go with which part. Everything here is algebra-based; the <span class="calc-key"><i>∫</i> Calculus</span> boxes show the calculus behind an idea, for anyone taking it, and are never needed for the questions.</p></div></header>')
+              + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}</div></header>')
         o += '<main class="in">' + (toc_html(toc) if toc else '')
         o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}</body></html>\n'
         open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(o)

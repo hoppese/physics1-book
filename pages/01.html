@@ -1,7 +1,7 @@
 <!-- Bridge 1: after class 1 (Motion & units), before class 2 (Position, velocity & the meaning of a slope).
      Self-contained: everything a student needs is on this page; OpenStax is only an optional "dig deeper".
      The graded questions are in Moodle (moodle/src/hw01.py); none of them appear on this public page. -->
-<!--QUESTION:How do you say exactly how something is moving?-->
+<!--QUESTION:How do you describe how an object moves?-->
 <section id="back">
   <h2>Practice: units and motion diagrams</h2>
   <ul class="know">
@@ -36,9 +36,17 @@
     <li><b>Velocity</b> is how fast position changes: \( v = \dfrac{\Delta x}{\Delta t} \), in m/s. It has a sign too: positive means moving in the positive direction.</li>
     <li>On a graph of \(x\) against \(t\), the velocity is the <b>slope</b>. Flat: at rest. Steeper: faster. Sloping down: moving in the negative direction.</li>
   </ul>
-  <p><b>Example:</b> A cart is at \(x = 0.5\) m at \(t = 2\) s and at \(x = 2.0\) m at \(t = 5\) s, moving steadily. Its velocity is
-    \( v = \dfrac{2.0\ \text{m} - 0.5\ \text{m}}{5\ \text{s} - 2\ \text{s}} = \dfrac{1.5\ \text{m}}{3\ \text{s}} = 0.50\ \text{m/s} \): on the graph, a straight line rising 1.5 m over 3 s.</p>
-  <figure class="fig medium"><img src="img/hw01-cart-xt-graph.svg" alt="A position against time graph. A straight line rises from x = 0.5 m at t = 2 s to x = 2.0 m at t = 5 s. A dashed triangle under it marks the run, 3 s, and the rise, 1.5 m. The slope, 0.50 m/s, is the velocity."><figcaption>The cart’s position graph from t = 2 s to t = 5 s.</figcaption></figure>
+  <div class="ex-pair">
+    <div class="ex-steps">
+      <p><b>Example:</b> A cart moves steadily along a track.</p>
+      <p>At \(t = 2\) s it is at \(x = 0.5\) m.<br>At \(t = 5\) s it is at \(x = 2.0\) m.</p>
+      <p>Its velocity is the change in position over the change in time:</p>
+      \[ v = \dfrac{\Delta x}{\Delta t} = \dfrac{2.0\ \text{m} - 0.5\ \text{m}}{5\ \text{s} - 2\ \text{s}} \]
+      \[ v = \dfrac{1.5\ \text{m}}{3\ \text{s}} = 0.50\ \text{m/s} \]
+      <p>On the graph this is a straight line that rises 1.5 m over 3 s.</p>
+    </div>
+    <figure class="fig medium"><img src="img/hw01-cart-xt-graph.svg" alt="A position against time graph. A straight line rises from x = 0.5 m at t = 2 s to x = 2.0 m at t = 5 s. A dashed triangle under it marks the run, 3 s, and the rise, 1.5 m. The slope, 0.50 m/s, is the velocity."><figcaption>The cart’s position graph from t = 2 s to t = 5 s.</figcaption></figure>
+  </div>
   <details class="calc"><summary>Calculus: velocity is the derivative of position</summary><div>
     <p>Make the time step smaller and smaller: the average velocity \( \dfrac{\Delta x}{\Delta t} \) settles on the instantaneous velocity, the slope of the tangent line. That limit is the derivative, \( v = \dfrac{dx}{dt} \). For \( x(t) = 0.5\ \text{m} + (0.50\ \text{m/s})\,t \) it is just the constant 0.50 m/s; for a curved graph such as \( x = 2t^2 \) it is \( v = 4t \), different at every moment.</p>
   </div></details>

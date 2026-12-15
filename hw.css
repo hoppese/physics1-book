@@ -43,9 +43,12 @@ main > #back, main > #ahead { display: flow-root; position: relative; padding: 3
   border-image: conic-gradient(var(--zt) 0 0) fill 0 / / 0 100vmax; border-top: 1px solid var(--zl); border-bottom: 1px solid var(--zl); }
 main > #back { --zt: var(--z-back); --zl: var(--z-back-line); --zi: var(--z-back-ink); }
 main > #ahead { --zt: var(--z-ahead); --zl: var(--z-ahead-line); --zi: var(--z-ahead-ink); margin-top: 64px; }
-main > #ahead::before { content: "Next class ↓"; position: absolute; top: -46px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--z-ahead-ink);
-  padding: 3px 12px; border: 1px solid var(--z-ahead-line); border-radius: 999px; background: var(--bg); }
+/* the hand-over between the two zones: two matching ovals side by side, "Previous class ↑" and "Next class ↓" */
+main > #ahead::before, main > #ahead::after { position: absolute; top: -46px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 12px; border: 1px solid var(--z-ahead-line); border-radius: 999px; background: var(--bg); color: var(--z-ahead-ink); }
+main > #ahead::before { content: "Next class ↓"; left: 50%; margin-left: 6px; }
+main > #ahead::after { content: "Previous class ↑"; right: 50%; margin-right: 6px; border-color: var(--z-back-line); color: var(--z-back-ink); }
 main > #back + #memorize, main > #ahead + #memorize { margin-top: 40px; }
 .zone-k { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 15px; color: var(--zi, var(--muted)); line-height: 1.3; }
 .zone-k b { font: 700 34px/1.1 'Source Serif 4', Georgia, serif; letter-spacing: -.01em; color: var(--zi, var(--ink)); }
@@ -152,3 +155,13 @@ details > div > figure.fig:first-child, .dig-body > figure.fig:first-child { mar
 
 /* Printing: always the light colours, even on a computer set to dark (paper is white). */
 @media print { :root { color-scheme: light; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2e7d4f; --z-back: #ecf4ee; --z-back-line: #cde1d3; --z-back-ink: #2a6741; --z-ahead: #eaf0f9; --z-ahead-line: #cbdaee; --z-ahead-ink: #2b5b8b; } }
+
+/* a calculus fold in the margin: the Dig deeper shape, in the calculus purple */
+details.dig.calc-dig .dig-k, details.dig.calc-dig .dig-t::after { color: var(--calc); }
+details.dig.calc-dig .dig-k::before { content: "∫ "; font: 700 13px/1 Georgia, serif; }
+details.dig.calc-dig[open] { border-left-color: var(--calc); }
+/* a worked example beside its figure: the steps on the left, the picture on the right */
+.ex-pair { margin: 18px 0; }
+.ex-pair .ex-steps > p { margin: 0 0 10px; }
+@media (min-width: 820px) { .ex-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px; align-items: center; }
+  .ex-pair > figure.fig { margin: 0; } }
