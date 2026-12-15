@@ -183,7 +183,6 @@ SPRINTS = [
     ('circular', 'Directions in circular motion', 'Which way the velocity, acceleration and net force point on a circle.', SIMS + 'drills/circular/'),
     ('forces', 'Which way does the force point?', 'Point each force on a free-body diagram the right way.', SIMS + 'drills/forces/'),
     ('whichidea', 'Which idea?', 'Pick the idea that answers a situation most directly. No calculating.', SIMS + 'drills/whichidea/'),
-    ('rays', 'Draw the ray', 'Draw where a light ray goes at a mirror or a lens.', SIMS + 'drills/rays/'),
     ('motiongraphs', 'Motion graphs', 'Draw position, velocity and acceleration graphs for a motion.', None),
     ('motion-lab', 'Motion Lab: match the graph', 'Drive the cart so its graph matches the target.', SIMS + 'motion-lab/?sprint=1'),
 ]
@@ -465,7 +464,7 @@ def main():
         u = MOODLE.get('sprint-' + d) or u
         o += (f'<li data-sprint="{esc(d)}"><div><b>{esc(t)}</b> <small class="when"></small><br><span class="muted">{esc(x)}</span></div>'
               + (f'<a class="play" href="{esc(u)}" target="_blank" rel="noopener">Play</a>' if u else '<span class="play off">In Moodle</span>') + '</li>')
-    o += '</ul><p class="muted">A drill’s timed sprint runs inside the drill in Moodle; its Play link here gives the same questions for practice.</p>'
+    o += '</ul><p class="muted">The timed sprint for badges runs inside Moodle. A Play link here gives the same questions for practice.</p>'
     o += f'<p class="nav"><span></span><a href="index.html">All Bridges</a><span></span></p></main>{SPRINT_JS}</body></html>\n'
     open(os.path.join(OUT, 'sprints.html'), 'w', encoding='utf8').write(o)
     print(f'Bridges: {len(DAYS) - 1} pages, {written} written -> {OUT}')
