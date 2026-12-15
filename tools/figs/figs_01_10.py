@@ -44,18 +44,44 @@ def hw02_chord_tangent():
     t1, t2 = 2.0, 8.0
     m_ch = (fn(t2) - fn(t1)) / (t2 - t1)
     m_tg = 2 * 0.1 * t1
+    # the chord and its label share one colour, the tangent and its label another (Seth, 2026-12-15); each label
+    # sits right beside its line
     fig.add(ax.frame(),
-            ax.line([(0.4, fn(t1) + m_tg * (0.4 - t1)), (6.0, fn(t1) + m_tg * (6.0 - t1))], 'muted', 1.6, '6 4'),
-            ax.line([(t1 - 1.0, fn(t1) - 1.0 * m_ch), (t2 + 1.3, fn(t2) + 1.3 * m_ch)], 'key', 1.8),
+            ax.line([(0.4, fn(t1) + m_tg * (0.4 - t1)), (6.4, fn(t1) + m_tg * (6.4 - t1))], 'force', 1.9, '6 4'),
+            ax.line([(t1 - 1.0, fn(t1) - 1.0 * m_ch), (t2 + 1.3, fn(t2) + 1.3 * m_ch)], 'vel', 2.0),
             ax.curve(fn, 0, 9.6, 'disp'),
             ax.dots([(t1, fn(t1)), (t2, fn(t2))], 'disp'))
-    x, y = ax.P(1.2, 7.6)
-    fig.add(fig.text(x, y, 'chord: slope =', 'ds', role='key'),
-            fig.text(x, y + 17, 'average velocity', 'ds', role='key'))
-    x, y = ax.P(6.0, fn(t1) + m_tg * (6.0 - t1))
-    x, y = x + 8, y + 6
-    fig.add(fig.text(x, y, 'tangent: slope =', 'ds'),
-            fig.text(x, y + 17, 'velocity at that moment', 'ds'))
+    x, y = ax.P(5.0, fn(t1) + m_ch * (5.0 - t1))
+    x, y = x - 8, y - 22
+    fig.add(fig.text(x, y, 'chord: slope =', 'ds', 'end', role='vel'),
+            fig.text(x, y + 17, 'average velocity', 'ds', 'end', role='vel'))
+    x, y = ax.P(6.4, fn(t1) + m_tg * (6.4 - t1))
+    x, y = x + 8, y + 2
+    fig.add(fig.text(x, y, 'tangent: slope =', 'ds', role='force'),
+            fig.text(x, y + 17, 'velocity at that moment', 'ds', role='force'))
+    return fig
+
+
+def hw02_xt_to_vt():
+    """Page 02, the "More" overlay on "From a position graph to a velocity graph": a position-time graph in three
+    straight pieces (out, wait, part way back) above the velocity-time graph it gives. Each piece of the top graph
+    has a constant slope, so each piece of the bottom graph is flat at that slope. Class medium."""
+    fig = kit.Fig('hw02-xt-to-vt', 440, 400,
+                  'Two graphs, one above the other, with the same time axis. Top: position against time. It rises '
+                  'steadily from 0.4 m to 2.2 m in the first 3 s, stays at 2.2 m until 5 s, then falls steadily to '
+                  '1.0 m at 8 s. Bottom: velocity against time. It is flat at +0.6 m/s for the first 3 s, zero from '
+                  '3 s to 5 s, and flat at −0.4 m/s from 5 s to 8 s.')
+    top = kit.Axes(fig, 62, 26, 320, 150, (0, 9), (0, 2.5), 1, 0.5, xtitle=('t', 's'), ytitle=('x', 'm'))
+    bot = kit.Axes(fig, 62, 226, 320, 140, (0, 9), (-0.6, 0.8), 1, 0.2, xtitle=('t', 's'), ytitle=('v', 'm/s'))
+    pts = [(0, 0.4), (3, 2.2), (5, 2.2), (8, 1.0)]
+    fig.add(top.frame(), bot.frame(),
+            top.line(pts, 'disp'), top.dots(pts, 'disp'),
+            bot.line([(0, 0.6), (3, 0.6)], 'vel', 2.4), bot.line([(3, 0), (5, 0)], 'vel', 2.4),
+            bot.line([(5, -0.4), (8, -0.4)], 'vel', 2.4),
+            top.label(1.2, 1.75, 'rising', 'end', 'disp'), top.label(4.0, 2.35, 'flat', 'middle', 'disp'),
+            top.label(6.9, 1.85, 'falling', 'start', 'disp'),
+            bot.label(1.9, 0.6, 'v = +0.6 m/s', 'middle', 'vel', dy=-15), bot.label(4.0, 0, 'v = 0', 'middle', 'vel', dy=-15),
+            bot.label(6.5, -0.4, 'v = −0.4 m/s', 'middle', 'vel', dy=16))
     return fig
 
 
@@ -173,7 +199,7 @@ def hw08_boat_aim():
     return fig
 
 
-ALL = (hw01_cart_xt_graph, hw02_chord_tangent, hw04_vector_components, hw05_walk_sum, hw06_cyclist_dv, hw07_kick,
+ALL = (hw01_cart_xt_graph, hw02_chord_tangent, hw02_xt_to_vt, hw04_vector_components, hw05_walk_sum, hw06_cyclist_dv, hw07_kick,
        hw08_boat_aim)
 
 if __name__ == '__main__':

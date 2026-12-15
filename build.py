@@ -174,6 +174,24 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 </head><body>'''
 
 JS = '''<script>
+// "More" on a point in a know box: opens as an overlay that closes with the button, Escape or a click outside
+// (Seth, 2026-12-15). Without this script it is an ordinary fold that opens in place.
+document.addEventListener('click', (e) => {
+  const sm = e.target.closest('details.more > summary'); if (!sm) return;
+  e.preventDefault();
+  const d = sm.parentElement, li = d.closest('li'), head = li && li.querySelector('b');
+  let dlg = d._dlg;
+  if (!dlg) {
+    dlg = d._dlg = document.createElement('dialog'); dlg.className = 'more-dlg';
+    const title = head ? head.textContent.replace(/[:.]\s*$/, '') : 'More';
+    dlg.innerHTML = '<form method="dialog"><button class="more-x" aria-label="Close">×</button></form><h3></h3><div class="more-body"></div>';
+    dlg.querySelector('h3').textContent = title;
+    const body = dlg.querySelector('.more-body'); [...d.children].forEach((c) => { if (c !== sm) body.appendChild(c); });
+    dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+    document.body.appendChild(dlg);
+  }
+  dlg.showModal();
+});
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button.load'); if (!b) return;
   const f = b.closest('figure.card'); f.querySelector('.slot').innerHTML = `<iframe src="${f.dataset.src}" title="${f.dataset.title || f.querySelector('b').textContent}" allowfullscreen></iframe>`;

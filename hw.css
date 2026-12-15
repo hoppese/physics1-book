@@ -169,3 +169,21 @@ details.dig.calc-dig[open] { border-left-color: var(--calc); }
 .dig-body > p { margin: 8px 0; }
 .dig-body mjx-container[display="true"], .dig-body .katex-display { margin: 6px 0 10px !important; }
 @media (max-width: 520px) { .toc-z { grid-template-columns: 1fr; gap: 2px; margin-bottom: 6px; } }
+
+/* "More" on one point of a know box: a small button in the line; its content opens as an overlay (build.py, JS) */
+details.more { display: inline; }
+details.more > summary { display: inline-block; list-style: none; cursor: pointer; margin-left: 4px; padding: 0 9px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--acc); background: var(--paper); border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent); }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: " ›"; }
+details.more > summary:hover { background: var(--acc-soft); }
+details.more[open] > div { display: block; margin: 8px 0; padding: 10px 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; }
+dialog.more-dlg { width: min(640px, calc(100vw - 32px)); max-height: min(86vh, 760px); overflow: auto; padding: 22px 26px 20px; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 18px 60px rgb(0 0 0 / .28); }
+dialog.more-dlg::backdrop { background: rgb(15 20 24 / .45); }
+dialog.more-dlg h3 { margin: 0 34px 12px 0; font: 700 22px/1.25 'Source Serif 4', Georgia, serif; }
+dialog.more-dlg .more-x { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+dialog.more-dlg .more-body > p { margin: 8px 0; } dialog.more-dlg .more-body ul { margin: 8px 0; padding-left: 20px; } dialog.more-dlg .more-body li { margin: 6px 0; }
+dialog.more-dlg figure.fig { margin: 4px auto 12px; }
+table.mini { border-collapse: collapse; margin: 10px 0; font-size: 16px; } table.mini th, table.mini td { padding: 5px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.mini th { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); } table.mini td:nth-child(-n+2) { text-align: center; font-weight: 700; }
