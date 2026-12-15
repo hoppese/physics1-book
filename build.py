@@ -173,6 +173,56 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']]}}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body>'''
 
+# The Weekly Sprint (the course's weekly timed game for extra credit; the leaderboard service is "the board"). Every
+# Physics 1 sprint, with the line students see on sprints.html. The ids and titles follow the board's drill list
+# (intro-physics-i/board/src/drills.js; the astronomy drills there are left out). play: the public page; a drill's timed
+# sprint runs inside the drill in Moodle, so its public page is the same questions for practice (None: not public).
+BOARD = 'https://board.sethhopper.com'
+SPRINTS = [
+    ('components', 'Components of a vector', 'Split a vector into its x and y parts.', SIMS + 'drills/components/'),
+    ('circular', 'Directions in circular motion', 'Which way the velocity, acceleration and net force point on a circle.', SIMS + 'drills/circular/'),
+    ('forces', 'Which way does the force point?', 'Point each force on a free-body diagram the right way.', SIMS + 'drills/forces/'),
+    ('whichidea', 'Which idea?', 'Pick the idea that answers a situation most directly. No calculating.', SIMS + 'drills/whichidea/'),
+    ('rays', 'Draw the ray', 'Draw where a light ray goes at a mirror or a lens.', SIMS + 'drills/rays/'),
+    ('motiongraphs', 'Motion graphs', 'Draw position, velocity and acceleration graphs for a motion.', None),
+    ('motion-lab', 'Motion Lab: match the graph', 'Drive the cart so its graph matches the target.', SIMS + 'motion-lab/?sprint=1'),
+]
+# This week's sprint, filled in by the page from the board's public answer (GET /api/now). Hidden when there is no
+# sprint this week or the board cannot be reached; it takes no space while hidden. On a local preview, ?board=http://
+# localhost:PORT asks a local board instead. Bridges: the banner (#sprint-banner); sprints.html: marks this week's row.
+SPRINT_JS = """<script>
+(function () {
+  var B = %s, PLAY = %s;
+  try { var q = new URLSearchParams(location.search).get('board');
+    if (q && /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname) && /^http:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?$/.test(q)) B = q; } catch (e) {}
+  var banner = document.getElementById('sprint-banner'), rows = document.querySelectorAll('[data-sprint]');
+  if (!banner && !rows.length) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function closes(iso) {
+    var d = new Date(iso), f = function (o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/New_York' }, o)).format(d); };
+    var h = +f({ hour: 'numeric', hour12: false }) %% 24, m = +f({ minute: 'numeric' });
+    return f({ weekday: 'long' }) + ' ' + (h %% 12 || 12) + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h < 12 ? ' a.m.' : ' p.m.');
+  }
+  var ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+  fetch(B + '/api/now', ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.event || !(d.open || d.practice) || !d.event.title) return;
+    var e = d.event, open = !!d.open, when = open && e.closes ? 'closes ' + closes(e.closes) : '';
+    if (banner) {
+      var play = PLAY[e.drill];
+      banner.innerHTML = '<span>This week\u2019s Weekly Sprint: <b>' + esc(e.title) + '</b>' + (open ? (when ? ' · ' + when : '') : ' closed. Practice it any time') + (open && when ? '' : '.') + '</span> ' +
+        (play ? '<a href="' + esc(play) + '" target="_blank" rel="noopener">Play</a>' : '<span class="sb-m">Play it in Moodle</span>') + ' <a href="sprints.html">All sprints</a>';
+      banner.hidden = false;
+    }
+    rows.forEach(function (row) {
+      if (row.getAttribute('data-sprint') !== e.drill) return;
+      row.classList.add('now');
+      var t = row.querySelector('.when'); if (t) t.textContent = open ? 'This week' + (when ? ' · ' + when : '') : 'This week · closed';
+    });
+  }).catch(function () {});
+})();
+</script>""" % (json.dumps(BOARD), json.dumps({d: u for d, t, x, u in SPRINTS if u and d == 'motion-lab'} | {k[7:]: v for k, v in MOODLE.items() if k.startswith('sprint-')}))
+
 JS = '''<script>
 // "More" on a point in a know box: opens as an overlay that closes with the button, Escape or a click outside
 // (Seth, 2026-12-15). Without this script it is an ordinary fold that opens in place.
@@ -395,17 +445,29 @@ def main():
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
               f'<dt>Before</dt><dd>{esc(n["title"])}</dd><dt>Due</dt><dd><b>{WD[n["dow"]]}, {esc(n["d"])}, at the start of class</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}</div></header>')
-        o += '<main class="in">' + (toc_html(toc) if toc else '')
-        o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}</body></html>\n'
+        o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
+        o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
         open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(o)
     # the index
     o = HEAD.format(title='Bridges · Physics 1', desc='Physics 1 Bridges, one between each pair of classes.')
-    o += '<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Bridges</h1><p class="how">One Bridge between each pair of classes, due at the start of the next one.</p></div></header><main class="in"><ol class="list">'
+    o += '<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Bridges</h1><p class="how">One Bridge between each pair of classes, due at the start of the next one. <a href="sprints.html">All Weekly Sprints</a></p></div></header><main class="in"><ol class="list">'
     for i, (d, n) in enumerate(zip(DAYS, DAYS[1:])):
         k = i + 1; ok = os.path.exists(os.path.join(HERE, 'pages', f'{k:02d}.html'))
         o += f'<li><a href="{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(d["title"])}</span> <small>due {esc(n["dow"])} {esc(n["d"])}{"" if ok else " · outline"}</small></a></li>'
     o += f'</ol></main></body></html>\n'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(o)
+    # every Weekly Sprint (no answers, nothing graded here)
+    o = HEAD.format(title='Weekly Sprints · Physics 1', desc='Every Weekly Sprint, to play any time.')
+    o += ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Weekly Sprints</h1>'
+          '<p class="how">Play any sprint any time for practice. Badges and extra credit come only from this week’s sprint, before Friday 5 p.m.</p></div></header>'
+          '<main class="in"><ul class="sprints">')
+    for d, t, x, u in SPRINTS:
+        u = MOODLE.get('sprint-' + d) or u
+        o += (f'<li data-sprint="{esc(d)}"><div><b>{esc(t)}</b> <small class="when"></small><br><span class="muted">{esc(x)}</span></div>'
+              + (f'<a class="play" href="{esc(u)}" target="_blank" rel="noopener">Play</a>' if u else '<span class="play off">In Moodle</span>') + '</li>')
+    o += '</ul><p class="muted">A drill’s timed sprint runs inside the drill in Moodle; its Play link here gives the same questions for practice.</p>'
+    o += f'<p class="nav"><span></span><a href="index.html">All Bridges</a><span></span></p></main>{SPRINT_JS}</body></html>\n'
+    open(os.path.join(OUT, 'sprints.html'), 'w', encoding='utf8').write(o)
     print(f'Bridges: {len(DAYS) - 1} pages, {written} written -> {OUT}')
     if wanted: print('  videos wanted:\n    ' + '\n    '.join(wanted))
     if warns: print('  STYLE:\n' + '\n'.join(warns))
