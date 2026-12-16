@@ -27,6 +27,8 @@ row before an equation, a list, a sim or a drill; a short video in each part; th
 The schedule (tools/course.json) is read from the Spring 2027 course map (course-map/course-map-spring-27.html).
 """
 import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glossary            # important terms are clickable for a short definition (glossary.json)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'site')
@@ -493,7 +495,7 @@ def main():
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}</div></header>')
         o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
         o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
-        open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(o)
+        open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(glossary.glossary(o, f'Bridge {k}'))
     # the index
     o = HEAD.format(title='Bridges · Physics 1', desc='Physics 1 Bridges, one between each pair of classes.')
     o += '<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Bridges</h1><p class="how">One Bridge between each pair of classes, due at the start of the next one. <a href="sprints.html">All Weekly Sprints</a></p></div></header><main class="in"><ol class="list">'
