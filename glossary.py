@@ -48,12 +48,16 @@ JS = r'''<script>
     pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
     var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
     pop.appendChild(document.createTextNode(t.dataset.def));
-    document.body.appendChild(pop);
+    // inside an open More box (a <dialog> in the top layer) the card goes into the box itself, or it would sit underneath
+    var dlg = t.closest('dialog'); (dlg || document.body).appendChild(pop);
     var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
     var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
     if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
-    pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px';
+    if (dlg) { pop.style.position = 'fixed'; pop.style.left = x + 'px'; pop.style.top = y + 'px'; }
+    else { pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px'; }
   });
+  document.addEventListener('close', close, true);   // a More box closing takes its card with it
+  document.addEventListener('scroll', function (e) { if (pop && pop.style.position === 'fixed' && e.target.nodeType === 1 && e.target.matches('dialog')) close(); }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') close();
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); e.target.click(); }
