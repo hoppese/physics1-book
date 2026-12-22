@@ -1,0 +1,62 @@
+/* find.css: the Contents / search / Index strip, the contents page and the index page. The SAME FILE serves both books
+   (astro-book/book/ and physics1-book/); each book's own colors come through the names it already has. */
+:root { --bf-link: var(--link, var(--acc)); --bf-mark: #ffe58a; --bf-mark-ink: #1b2229; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bf-mark: #6b5518; --bf-mark-ink: #fff3cf; } }
+.bf-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.bf-bar { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); font: 16px/1.4 'Source Sans 3', system-ui, sans-serif; }
+.bf-in { position: relative; max-width: 1120px; margin: 0 auto; padding: 5px 16px; display: flex; align-items: center; gap: 10px; }
+.bf-toc, .bf-ix { flex: none; } .bf-toc { margin: 0; } .bf-toc > summary, .bf-ix { display: flex; align-items: center; min-height: 42px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; font-weight: 600; color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; white-space: nowrap; }
+.bf-toc > summary::-webkit-details-marker { display: none; }
+.bf-toc > summary::before { content: ''; width: 14px; height: 10px; margin-right: 9px; background: linear-gradient(currentColor 0 0) 0 0 / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 100% 2px no-repeat; }
+.bf-toc > summary:hover, .bf-ix:hover, .bf-toc[open] > summary, .bf-ix[aria-current] { border-color: var(--bf-link); color: var(--bf-link); }
+.bf-bar :focus-visible { outline: 2px solid var(--bf-link); outline-offset: 2px; }
+.bf-form { flex: 1; position: relative; display: flex; margin: 0; } .bf-form[hidden] { display: none; }
+.bf-form input { flex: 1; width: 100%; min-width: 0; height: 42px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; -webkit-appearance: none; appearance: none; }
+.bf-form input::placeholder { color: var(--muted); opacity: 1; }
+.bf-form kbd { position: absolute; right: 9px; top: 9px; padding: 0 8px; font: 600 13px/22px 'Source Sans 3', system-ui, sans-serif; color: var(--muted); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; pointer-events: none; }
+.bf-form input:focus + kbd, .bf-form input:not(:placeholder-shown) + kbd { display: none; }
+.bf-no { flex: 1; font-size: 14px; color: var(--muted); } noscript { min-width: 0; }
+.bf-panel, .bf-res { position: absolute; z-index: 41; top: calc(100% + 1px); max-height: min(76vh, 720px); max-height: min(76dvh, 720px); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border: 1px solid var(--rule); border-radius: 0 0 12px 12px; box-shadow: 0 14px 34px rgb(0 0 0 / .22); }
+.bf-panel { left: 16px; width: min(440px, calc(100% - 32px)); padding: 10px 16px 16px; }
+.bf-panel p { margin: 0; max-width: none; } .bf-panel ol { list-style: none; margin: 0; padding: 0; max-width: none; } .bf-panel li { margin: 0; max-width: none; }
+.bf-panel a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.bf-panel a:hover { background: color-mix(in srgb, var(--bf-link) 12%, transparent); }
+.bf-panel .bf-full a { color: var(--bf-link); font-weight: 600; }
+.bf-panel .bf-k, .bf-panel .bf-u { margin: 12px 0 3px; padding: 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.bf-here { border-left: 3px solid var(--bf-link); } .bf-here > li > a { font-weight: 600; } .bf-panel .bf-here ol { padding-left: 14px; font-size: 15px; }
+.bf-all a { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); gap: 6px; } .bf-all b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bf-all a[aria-current] { background: color-mix(in srgb, var(--bf-link) 14%, transparent); font-weight: 700; color: var(--bf-link); }
+.bf-res { left: 16px; right: 16px; }
+.bf-hit { display: block; padding: 10px 16px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.bf-hit:last-child { border-bottom: 0; } .bf-hit:hover, .bf-hit.on { background: color-mix(in srgb, var(--bf-link) 12%, transparent); } .bf-hit.on { box-shadow: inset 3px 0 0 var(--bf-link); }
+.bf-hit small, .bf-hit b, .bf-hit span { display: block; overflow-wrap: anywhere; } .bf-hit small { font-size: 13.5px; color: var(--muted); } .bf-hit b { color: var(--bf-link); } .bf-hit span { font-size: 15px; }
+.bf-hit mark, .bf-mark { background: var(--bf-mark); color: var(--bf-mark-ink); border-radius: 3px; padding: 0 1px; }
+.bf-hit sub, .bf-hit sup, .bf-ch sub, .bf-panel sub, .bf-l sub { font-size: .75em; line-height: 0; }
+.bf-word { margin: 0; padding: 12px 16px; max-width: none; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bf-link) 7%, var(--paper)); font-size: 15px; } .bf-word b { display: block; font-size: 16px; }
+.bf-msg { margin: 0; padding: 14px 16px; max-width: none; }
+main section[id], main h3[id], .bf-l > dl > div, .bf-unit, .bf-ch > li { scroll-margin-top: 66px; }
+@media (max-width: 560px) { .bf-in { gap: 7px; padding: 5px 10px; } .bf-toc > summary, .bf-ix { padding: 0 9px; font-size: 15px; } .bf-toc > summary::before { margin-right: 7px; } .bf-form kbd { display: none; } .bf-panel { left: 0; right: 0; width: auto; } .bf-res { left: 0; right: 0; } .bf-panel a { padding: 9px 8px; } }
+/* the in-browser editor (only on Seth's computer): room for its Edit switch, and out of the way while editing */
+body:has(.ed-switch) .bf-in { padding-right: 130px; } body.ed-on .bf-bar { display: none; }
+
+/* a video still to be recorded: one quiet line */
+.vid-soon { margin: 12px 0; font-size: 15px; color: var(--muted); }
+
+/* the contents page */
+.bf-unit { margin: 0 0 24px; padding-top: 18px; } .bf-unit > h2 { border-bottom: 2px solid var(--rule); padding-bottom: 6px; }
+ol.bf-ch { list-style: none; margin: 0; padding: 0; } .bf-ch > li { margin: 0; padding: 16px 0 14px; border-bottom: 1px solid var(--rule); max-width: none; }
+.bf-ch h3 { margin: 0; font-size: 21px; line-height: 1.25; } .bf-ch h3 a { color: var(--ink); text-decoration: none; } .bf-ch h3 a:hover { color: var(--bf-link); text-decoration: underline; }
+.bf-num { margin: 0 0 2px; font-size: 14px; font-weight: 600; color: var(--muted); } .bf-num span { font-weight: 400; margin-left: 8px; }
+.bf-ch h3 span { font: 400 15px 'Source Sans 3', system-ui, sans-serif; letter-spacing: 0; color: var(--muted); margin-left: 8px; }
+.bf-lede { margin: 4px 0 0; color: var(--muted); font-size: 16px; max-width: 72ch; }
+.bf-ch ul { list-style: none; margin: 8px 0 0; padding: 0; } .bf-ch ul > li { margin: 0; max-width: none; } .bf-ch ul a { display: inline-block; padding: 4px 0; } .bf-ch a { color: var(--bf-link); }
+.bf-subs { display: block; padding-left: 18px; font-size: 15px; color: var(--muted); } .bf-ch .bf-ends, .bf-ch .bf-ends a { font-size: 15px; color: var(--muted); }
+@media (min-width: 760px) { .bf-ch.bf-wide ul { columns: 2; column-gap: 36px; } .bf-ch.bf-wide ul > li { break-inside: avoid; } }
+
+/* the index page */
+.bf-az { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 20px; } .bf-az a { min-width: 38px; min-height: 38px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--bf-link); font-weight: 700; text-decoration: none; } .bf-az a:hover { border-color: var(--bf-link); }
+.bf-l { margin: 0 0 26px; } .bf-l > h2 { margin: 0 0 4px; border-bottom: 2px solid var(--rule); } .bf-l dl { margin: 0; }
+.bf-l dl > div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 2px 20px; padding: 7px 0; border-bottom: 1px solid var(--rule); } .bf-l dt { font-weight: 700; overflow-wrap: anywhere; } .bf-l dd { margin: 0; } .bf-l dl > div:target { background: color-mix(in srgb, var(--bf-link) 12%, transparent); }
+.bf-l dd a { color: var(--bf-link); } .bf-e { display: block; line-height: 1.6; } .bf-c { color: var(--muted); }
+@media (max-width: 640px) { .bf-l dl > div { grid-template-columns: minmax(0, 1fr); } .bf-l dd a { display: inline-block; padding: 3px 0; } }
+@media print { .bf-bar, .bf-az { display: none; } .bf-mark { background: none; color: inherit; } }

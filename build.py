@@ -24,9 +24,13 @@ row before an equation, a list, a sim or a drill; a short video in each part; th
                              screen an ordinary fold after it; printed, the title only. See dig_layout and hw.css.
                              A details.deeper whose summary does not start "Dig deeper" (e.g. "Check your answer") stays
                              an ordinary fold in the text. The style check skips the text inside Dig deeper folds.
+The front of the book (index.html, the contents by unit), its index (book-index.html), the Contents / search / Index strip on
+every page and what the search reads (search.json) are made here too, by bookfind.py; index-terms.json adds and removes index
+entries. In the book a video is always the FULL video, played straight through; only the graded Bridges in Moodle stop one for
+questions. The written homework is graded, so the book page only says where it is (WRITTEN_IN_BOOK).
 The schedule (tools/course.json) is read from the Spring 2027 course map (course-map/course-map-spring-27.html).
 """
-import html, json, os, re, sys
+import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glossary            # important terms are clickable for a short definition (glossary.json)
 
@@ -451,9 +455,34 @@ def lint(k, body):
     if 'id="memorize"' not in body: out.append(f'  homework {k}: no Memorize me section')
     return out
 
+UNIT = {'kin': 'Kinematics', 'force': 'Forces & Newton’s laws', 'enmo': 'Energy & momentum', 'rot': 'Rotation & gravity', 'fluth': 'Fluids & thermal physics'}
+WRITTEN_IN_BOOK = False      # True: the week's written homework shows on the book pages too, as it does on the graded Bridges
+
+def book_video(vid, title):
+    """A video on a book page: the full video, never one that stops for questions. One still to be recorded is a quiet line
+    (video_todo's marked space stays on the graded Bridges, which intro-physics-i builds with these functions)."""
+    return video(vid, title) if vid != 'todo' else f'<p class="vid-soon">Video to come: {re.sub(r"\s*[(]Seth.*?[)]$", "", title)}</p>'
+
+def written_note(nn):
+    f = os.path.join(HERE, 'pages', 'written', nn + '.html')
+    if not os.path.exists(f): return ''
+    brs = re.findall(r'data-bridge="(\d+)"', open(f, encoding='utf8').read())
+    return f'<p class="moodle-note" id="written">Written homework {int(nn)} is on Bridges {", ".join(brs[:-1])} and {brs[-1]} in Moodle.</p>'
+
+def part_name(h):
+    """How a part of a section (an h3) is named in the contents; '' leaves out the ones every page has."""
+    h = re.sub(r'^\d+[.] ', '', h); h = re.sub(r'^Try it [(]not graded[)]:? ?', 'Try it: ', h)
+    return '' if h in ('The idea', 'Try it: ', 'Paddy Friday') else h
+
 def main():
+    import bookfind
     os.makedirs(OUT, exist_ok=True)
     import shutil; shutil.copy(os.path.join(HERE, 'hw.css'), os.path.join(OUT, 'hw.css'))
+    for f in ('find.js', 'find.css'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
+    ver = lambda f: hashlib.md5(open(os.path.join(HERE, f), 'rb').read()).hexdigest()[:8]
+    FIND = f'<link rel="stylesheet" href="find.css?v={ver("find.css")}"><script defer src="find.js?v={ver("find.js")}"></script></head>'
+    book, pages = bookfind.Book(os.path.join(HERE, 'glossary.json'), glossary.CASED, os.path.join(HERE, 'index-terms.json'), skip_sections=('outline',),
+                                quiet=('memorize',), name='the Physics 1 book'), []
     if os.path.isdir(os.path.join(HERE, 'pages', 'img')): shutil.copytree(os.path.join(HERE, 'pages', 'img'), os.path.join(OUT, 'img'), dirs_exist_ok=True)   # figures added in the editor
     wanted, written, warns = [], 0, []
     for i, (d, n) in enumerate(zip(DAYS, DAYS[1:])):
@@ -466,7 +495,7 @@ def main():
             body = re.sub(r'<!--QUESTION:.*?-->', '', body, flags=re.S)
             body = body[body.index('-->') + 3:] if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|GAME)', body) else body
             warns.extend(lint(k, body))
-            body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(k, m.group(1)), body)
+            body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(k, m.group(1)) if WRITTEN_IN_BOOK else written_note(m.group(1)), body)
             body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
             # the steps that go with a sim sit beside it on a wide screen (Seth, 2026-12-15), under it otherwise
             body = re.sub(r'(<figure class="card sim".*?</figure>)\s*(<ol class="steps">.*?</ol>)',
@@ -474,7 +503,7 @@ def main():
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
-            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
+            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2)), body)
             body = dig_layout(body)
             toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
             body = zones(body, zone_labels(k, d, n, 'id="ahead"' in body))
@@ -483,6 +512,10 @@ def main():
             body = ('<section id="outline"><h2>Not written yet</h2><p class="muted">Until this Bridge is written, here is what the schedule says to do before the next class.</p><ul>'
                     + (f'<li>Read OpenStax <i>University Physics</i> {readings(n["up"])}.</li>' if n['up'] else '') + '</ul></section>')
             toc = []
+        # its place in the contents: the unit of the class it practices (after a test, of the class it prepares), as in Moodle's Book tab
+        heads = dict(toc); name = '; '.join(topic(heads[z]) for z in ('back', 'ahead') if z in heads) or n['title']
+        body = book.add(f'{k:02d}', f'{k:02d}.html', UNIT[(n if test_name(d) else d)['unit']], name, body, num=f'Bridge {k}', note=f'due {n["dow"]} {n["d"]}',
+                        zones={'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize me'}, sub=part_name)
         cm = MOODLE.get(f'hw{k:02d}')
         go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
               '')
@@ -494,16 +527,20 @@ def main():
               f'<dt>Before</dt><dd>{esc(n["title"])}</dd><dt>Due</dt><dd><b>{WD[n["dow"]]}, {esc(n["d"])}, at the start of class</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}</div></header>')
         o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
-        o += body + f'<p class="nav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
-        open(os.path.join(OUT, f'{k:02d}.html'), 'w', encoding='utf8').write(glossary.glossary(o, f'Bridge {k}'))
-    # the index
-    o = HEAD.format(title='Bridges · Physics 1', desc='Physics 1 Bridges, one between each pair of classes.')
-    o += '<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Bridges</h1><p class="how">One Bridge between each pair of classes, due at the start of the next one. <a href="sprints.html">All Weekly Sprints</a></p></div></header><main class="in"><ol class="list">'
-    for i, (d, n) in enumerate(zip(DAYS, DAYS[1:])):
-        k = i + 1; ok = os.path.exists(os.path.join(HERE, 'pages', f'{k:02d}.html'))
-        o += f'<li><a href="{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(d["title"])}</span> <small>due {esc(n["dow"])} {esc(n["d"])}{"" if ok else " · outline"}</small></a></li>'
-    o += f'</ol></main></body></html>\n'
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(o)
+        o += body + f'<p class="nav">{prev_}<a href="index.html">Contents</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
+        pages.append((f'{k:02d}.html', glossary.glossary(o, f'Bridge {k}')))
+    # the strip on every page names every page, so the pages are written once all are known
+    for ch, (f, o) in zip(book.chs, pages):
+        open(os.path.join(OUT, f), 'w', encoding='utf8').write(o.replace('</head>', FIND, 1).replace('<body>', '<body>' + book.bar(ch), 1))
+    def front(f, title, desc, h1, lead, body, page):
+        o = HEAD.format(title=title, desc=desc).replace('</head>', FIND, 1) + book.bar(page=page)
+        o += f'<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>{h1}</h1><p class="how">{lead}</p></div></header><main class="in">{body}</main></body></html>\n'
+        open(os.path.join(OUT, f), 'w', encoding='utf8').write(o)
+    front('index.html', 'The Physics 1 book', 'The contents of the Physics 1 book: every page and section.', 'The Physics 1 book',
+          'Every page is open all term. Browse the contents, look a word up in the <a href="book-index.html">index</a>, or search. <a href="sprints.html">All Weekly Sprints</a>', book.contents(), 'contents')
+    front('book-index.html', 'Index · Physics 1 book', 'The index of the Physics 1 book: every term, with the sections that explain it.', 'Index',
+          'Each term links to the sections that explain it. Prep introduces a topic; the next Bridge’s Practice works on it.', book.index(), 'index')
+    open(os.path.join(OUT, 'search.json'), 'w', encoding='utf8').write(book.search_json())
     # every Weekly Sprint (no answers, nothing graded here)
     o = HEAD.format(title='Weekly Sprints · Physics 1', desc='Every Weekly Sprint, to play any time.')
     o += ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>Weekly Sprints</h1>'
@@ -514,9 +551,10 @@ def main():
         o += (f'<li data-sprint="{esc(d)}"><div><b>{esc(t)}</b> <small class="when"></small><br><span class="muted">{esc(x)}</span></div>'
               + (f'<a class="play" href="{esc(u)}" target="_blank" rel="noopener">Play</a>' if u else '<span class="play off">In Moodle</span>') + '</li>')
     o += '</ul><p class="muted">The timed sprint for badges runs inside Moodle. A Play link here gives the same questions for practice.</p>'
-    o += f'<p class="nav"><span></span><a href="index.html">All Bridges</a><span></span></p></main>{SPRINT_JS}</body></html>\n'
+    o += f'<p class="nav"><span></span><a href="index.html">Contents</a><span></span></p></main>{SPRINT_JS}</body></html>\n'
     open(os.path.join(OUT, 'sprints.html'), 'w', encoding='utf8').write(o)
     print(f'Bridges: {len(DAYS) - 1} pages, {written} written -> {OUT}')
+    print(book.report())
     if wanted: print('  videos wanted:\n    ' + '\n    '.join(wanted))
     if warns: print('  STYLE:\n' + '\n'.join(warns))
 

@@ -1,0 +1,145 @@
+{
+  "how": "The index is collected by the build: every glossary term the book uses, and words in bold in the chapters. This file corrects it. add: an entry and the words to look for ([] = the entry itself), or {\"at\": [\"12#back\"]} for exact places (page#section). leave_out: bold words that are not index terms. see: \"this\": \"look there\". Then run: python3 build.py",
+  "add": {
+    "Archimedes’ principle": [
+      "Archimedes’ principle",
+      "Archimedes"
+    ],
+    "area under a graph": [
+      "area under"
+    ],
+    "constant-acceleration equations": [
+      "constant-acceleration equation",
+      "constant acceleration"
+    ],
+    "distance": {
+      "at": [
+        "02#back"
+      ]
+    },
+    "speed": {
+      "at": [
+        "02#back"
+      ]
+    },
+    "average speed": {
+      "at": [
+        "02#back"
+      ]
+    },
+    "drag coefficient": [],
+    "first law of thermodynamics": [],
+    "second law of thermodynamics": {
+      "at": [
+        "40#ahead"
+      ]
+    },
+    "gravitation, universal": {
+      "at": [
+        "35#ahead",
+        "36#back"
+      ]
+    },
+    "Kepler’s laws": [
+      "Kepler’s law",
+      "Kepler’s third law",
+      "Kepler’s second law"
+    ],
+    "motion diagram": [],
+    "orbit": [],
+    "Pascal’s principle": [],
+    "quadrant, checking the": {
+      "at": [
+        "04#ahead"
+      ]
+    },
+    "relative velocity": [
+      "relative velocity",
+      "relative motion"
+    ],
+    "rolling without slipping": [
+      "rolling without slipping",
+      "rolls without slipping"
+    ],
+    "SI units": [],
+    "unit conversion": {
+      "at": [
+        "01#back"
+      ]
+    },
+    "weightlessness": [
+      "weightless"
+    ],
+    "position–time graph": {
+      "at": [
+        "01#ahead",
+        "02#back"
+      ]
+    },
+    "velocity–time graph": [
+      "velocity–time graph",
+      "velocity graph"
+    ],
+    "Newton’s first law": [
+      "Newton’s 1st law"
+    ],
+    "Newton’s second law": [
+      "Newton’s 2nd law"
+    ],
+    "Newton’s third law": [
+      "Newton’s 3rd law"
+    ],
+    "drag force": [
+      "drag"
+    ]
+  },
+  "leave_out": [
+    "a flat segment",
+    "a motion diagram",
+    "a steeper segment",
+    "a straight, decreasing segment",
+    "a straight, increasing segment",
+    "along",
+    "at the same time",
+    "bounces back",
+    "constant",
+    "curved",
+    "different",
+    "different objects",
+    "grows with speed",
+    "inward",
+    "next to",
+    "opposite signs",
+    "opposite the velocity",
+    "or in direction",
+    "pedal",
+    "pull",
+    "relative to",
+    "same all along it",
+    "same signs",
+    "second law",
+    "short, violent interaction",
+    "speeds at two places",
+    "square",
+    "stored",
+    "straight across",
+    "symmetric",
+    "total momentum is kept",
+    "toward the center",
+    "type",
+    "v–t",
+    "where it acts",
+    "whether",
+    "no work",
+    "light",
+    "time",
+    "force of gravity"
+  ],
+  "see": {
+    "scale reading": "apparent weight",
+    "v–t graph": "velocity–time graph",
+    "x–t graph": "position–time graph",
+    "gravity, force of": "weight",
+    "drag": "drag force"
+  }
+}
