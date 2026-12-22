@@ -95,7 +95,7 @@ FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": [
        "keplers-laws?mode=areas&e=0.4&hide=1": [[700,466],[660,466],[600,808],[0,808]],
        "keplers-laws?mode=orbits&M=6&a=12&e=0&hide=1": [[700,466],[660,466],[600,808],[0,808]],
        "kinetic-theory-speeds?T=300&M=28&hide=1": [[700,421],[660,421],[600,740],[0,773]],
-       "momentum-lab?mode=space&preset=moon": [[900,767],[700,698],[600,1192],[0,1192]],
+       "momentum-lab?mode=space&preset=moon&hide=forces": [[900,767],[700,698],[600,1192],[0,1192]],
        "momentum-lab?mode=space&preset=pluto": [[900,767],[700,698],[600,1192],[0,1192]],
        "momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0": [[900,767],[700,698],[600,1192],[0,1192]],
        "momentum-lab?mode=table&preset=crossing&hide=1": [[900,767],[700,698],[600,1227],[0,1227]],
