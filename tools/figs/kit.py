@@ -35,7 +35,7 @@ PALETTE = {
     'disp': ('#2e7d4f', '#7ccf9c'),     # displacement and position; also the area under a v-t graph
     'key': ('#0e7c86', '#5ccbd2'),      # the one angle or quantity the text is about; a resultant
     'plot': ('#1b2229', '#e6ebef'),     # a graph's line when it is not a velocity/position role
-    # energy bars (as in Energy Track and the Forces Lab energy graph)
+    # energy bars (as in Energy Track and the Forces Bench energy graph)
     'K': ('#2f6fb8', '#6cb8ff'), 'Ug': ('#2e8540', '#7fd68f'), 'Us': ('#8a4fb0', '#c99af0'),
     'Eth': ('#c4561b', '#ff9f6b'), 'W': ('#9a6f00', '#f0c860'),
     'lit': ('#f6d77a', '#f0c860'),      # a lit bulb, a flame

@@ -40,8 +40,8 @@ SIMS = 'https://hoppese.github.io/Intro-physics-sims/'
 DAYS = json.load(open(os.path.join(HERE, 'tools', 'course.json'), encoding='utf8'))
 TOC = json.load(open(os.path.join(HERE, 'tools', 'openstax_toc.json'), encoding='utf8'))
 MOODLE = json.load(open(os.path.join(HERE, 'moodle_links.json'))) if os.path.exists(os.path.join(HERE, 'moodle_links.json')) else {}
-SIMNAME = {'motion-diagram': 'Motion Diagram', 'motion-lab': 'Motion Lab', 'drop-and-toss': 'Drop and Toss', 'forces-lab': 'Forces Lab',
-           'energy-track': 'Energy Track', 'momentum-lab': 'Momentum Lab', 'circular-motion': 'Circular Motion', 'relative-velocity': 'Relative Velocity',
+SIMNAME = {'motion-diagram': 'Motion Diagram', 'motion-lab': 'Motion Bench', 'drop-and-toss': 'Drop and Toss', 'forces-lab': 'Forces Bench',
+           'energy-track': 'Energy Track', 'momentum-lab': 'Momentum Bench', 'circular-motion': 'Circular Motion', 'relative-velocity': 'Relative Velocity',
            'center-of-mass': 'Center of Mass', 'universal-gravitation': 'Universal Gravitation', 'kinetic-theory-speeds': 'Kinetic Theory: Molecular Speeds', 'math-practice': 'Math Practice',
            'drills/components': 'Streak drill: components of a vector', 'drills/circular': 'Streak drill: directions in circular motion',
            'drills/forces': 'Streak drill: which way does it point?', 'drills/whichidea': 'Streak drill: which idea?'}
@@ -201,7 +201,7 @@ SPRINTS = [
     ('forces', 'Which way does the force point?', 'Point each force on a free-body diagram the right way.', SIMS + 'drills/forces/'),
     ('whichidea', 'Which idea?', 'Pick the idea that answers a situation most directly. No calculating.', SIMS + 'drills/whichidea/'),
     ('motiongraphs', 'Motion graphs', 'Draw position, velocity and acceleration graphs for a motion.', None),
-    ('motion-lab', 'Motion Lab: match the graph', 'Drive the cart so its graph matches the target.', SIMS + 'motion-lab/?sprint=1'),
+    ('motion-lab', 'Motion Bench: match the graph', 'Drive the cart so its graph matches the target.', SIMS + 'motion-lab/?sprint=1'),
 ]
 # This week's sprint, filled in by the page from the board's public answer (GET /api/now). Hidden when there is no
 # sprint this week or the board cannot be reached; it takes no space while hidden. On a local preview, ?board=http://
