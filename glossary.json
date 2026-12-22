@@ -12,6 +12,8 @@
   "scalar": "A quantity with a magnitude only, such as mass, time or energy.",
   "vector": "A quantity with both a magnitude and a direction, such as velocity or force.",
   "magnitude": "How big a vector is, without its direction. It is never negative.",
+  "unit vector": "A vector of magnitude 1, with no unit, that only gives a direction. The unit vectors along +x and +y are written x\u0302 and y\u0302 (“x-hat” and “y-hat”).",
+  "absolute pressure": "The full pressure at a place, with the pressure of the air included.",
   "component": "The part of a vector along one axis. A vector in two dimensions has an x component and a y component.",
   "projectile": "An object moving through the air with gravity as the only force. It moves at constant velocity horizontally while it is in free fall vertically.",
   "force": "A push or a pull on an object from another object. It is a vector, measured in newtons.",

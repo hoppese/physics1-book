@@ -8,6 +8,18 @@
     <li>When the acceleration is <b>constant</b>, three equations describe the whole motion:
       \[ v = v_0 + a t \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \qquad v^2 = v_0^2 + 2a\,(x - x_0) \]</li>
     <li><b>Pick the equation by what you don’t know and don’t care about.</b> No time given or asked for? Use the third.</li>
+    <li><b>When both \(t\) and \(t^2\) appear,</b> move everything to one side and use the quadratic formula.
+      <details class="more"><summary>More</summary><div>
+        <p>A scooter starts from rest at 1.6 m/s² just as a cyclist, 12 m ahead, passes at a steady 5.0 m/s. When does the scooter catch up?</p>
+        <p>At that moment they are at the same place:</p>
+        \[ \tfrac12 (1.6)\,t^2 = 12 + 5.0\,t \]
+        <p>Move everything to one side:</p>
+        \[ 0.80\,t^2 - 5.0\,t - 12 = 0 \]
+        <p>That is \( A t^2 + B t + C = 0 \), with \(A = 0.80\), \(B = -5.0\) and \(C = -12\):</p>
+        \[ t = \dfrac{-B \pm \sqrt{B^2 - 4AC}}{2A} \]
+        \[ t = \dfrac{5.0 \pm \sqrt{25 + 38.4}}{1.6} \]
+        <p>The + sign gives 8.1 s. The − sign gives a negative time, before the start, so it is not the answer.</p>
+      </div></details></li>
     <li>Choose a positive direction first and keep the signs: a car braking while moving in +x has a negative \(a\).</li>
     <li>“From rest” means \(v_0 = 0\). “Stops” means \(v = 0\) at the end.</li>
   </ul>
@@ -25,9 +37,9 @@
   <!--SIM:motion-lab?activity=cars-->
   <ol class="steps">
     <li>You are on <b>Two cars, one road</b> with <b>Police chase</b> chosen: police car A starts from rest as speeder B passes 30 m ahead.</li>
-    <li>The <b>When and where they meet</b> box gives the answer, so cover it. Predict when and where A catches B, and write it down.</li>
+    <li>Predict when and where A catches B, and write it down. The <b>When and where they meet</b> box gives the answer, so do not look at it yet.</li>
     <li>Press <b>▶ Run</b>. Where do the two x–t graphs cross? Does that match your prediction?</li>
-    <li>In the menu that says <b>Police chase</b>, choose <b>Just miss the bus</b> and run it. How do the graphs show the runner never catches the bus?</li>
+    <li>In the menu that says <b>Police chase</b>, choose <b>Just miss the bus</b> and run it. Car A stands for the runner and car B for the bus. How do the graphs show the runner never catches it?</li>
   </ol>
   <!--OPENSTAX:3.4-->
   <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a stopping distance, a distance from rest, a chase, and choosing an equation.</p>

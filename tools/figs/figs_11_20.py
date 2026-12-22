@@ -49,13 +49,13 @@ def hw14_ramp_block():
     slope and mg cos θ into it. F_N balances the first and f_s the second, so they are drawn the same lengths.
     The ramp is drawn at 30°, F_G 92 units long. Goes right after the list. Class medium."""
     import math
-    fig = kit.Fig('hw14-ramp-block', 440, 270,
+    fig = kit.Fig('hw14-ramp-block', 470, 270,
                   'Left: a block resting on a ramp that makes an angle θ with the ground. Right: its free-body '
                   'diagram on tilted axes, x along the slope and y across it. The force of gravity F_G points straight '
                   'down; dashed lines split it into mg sin θ down the slope and mg cos θ into the slope. The '
                   'normal force F_N points out of the slope, as long as mg cos θ, and static friction f_s points '
                   'up the slope, as long as mg sin θ.')
-    fig.add(fig.panels(('A block at rest on a ramp', 'Its free-body diagram'), splits=[196], y=18, top=36, bottom=258))
+    fig.add(fig.panels(('At rest on a ramp', 'Its free-body diagram'), splits=[196], y=18, top=36, bottom=258))
     th = 30
     ramp = fig.incline(22, 218, 150, th, 'θ', ground_ext=(10, 16))
     fig.add(ramp)
@@ -75,7 +75,7 @@ def hw14_ramp_block():
             fig.arrow(cx, cy, *p2, 'force', 1.8, dash='6 4', register=True))
     fig.add(fig.fbd(cx, cy, [dict(label='\\vec{F}_G', ang=270, len=G, lab=(16, 10)), ('\\vec{F}_N', th + 90, perp), ('\\vec{f}_s', th, par)]))
     fig.add(fig.angle(cx, cy, 40, 270, 270 + th, 'θ', lr=54))
-    fig.add(fig.math(p1[0] - 6, p1[1] + 22, 'mg sin θ', 'middle', 'force', 16),
+    fig.add(fig.math(cx - 30, p1[1] + 24, 'mg sin θ', 'end', 'force', 16),
             fig.math(p2[0] + 12, p2[1] + 10, 'mg cos θ', 'start', 'force', 16))
     return fig.save()
 
@@ -86,7 +86,7 @@ def hw14_falling():
     acceleration are smaller. At terminal speed: D equals the weight, a = 0. F_G 80 units each time; D 0, 40, 80;
     the acceleration beside it 50, 25, 0 (g, then half: a picture, not numbers the text gives). Goes right after
     the list. Class medium."""
-    fig = kit.Fig('hw14-falling', 420, 236,
+    fig = kit.Fig('hw14-falling', 440, 236,
                   'Three free-body diagrams of a falling object, each with the force of gravity F_G pointing down. '
                   'Just let go: no drag, and the acceleration points down. Speeding up: an upward drag force D, '
                   'shorter than F_G, and a smaller acceleration. At terminal speed: D as long as F_G, and no '
@@ -160,8 +160,8 @@ def hw16_cart_pulley():
     fig.add(fig.line(158, ty, px, py, 'edge', 2.4), fig.rect(154, ty - 3, 10, 4, 'edge', 'metal2', 1))
     fig.add(fig.cord(76 + 43, cart.centre[1], px, cart.centre[1]), cart,
             fig.cord(px + pr, py, px + pr, 196), fig.pulley(px, py, pr))
-    fig.add(fig.block(px + pr, 230, 56, 34, kind='box'))
-    fig.add(fig.math(px + pr, 218, '1.5 kg', 'middle', size=15, halo=False))
+    fig.add(fig.block(px + pr, 230, 62, 34, kind='box'))
+    fig.add(fig.math(px + pr - 6, 218, '1.5 kg', 'middle', size=14, halo=False))
     fig.add(fig.math(76, ty - 50, '4.0 kg', 'middle', size=16))
     fig.add(fig.text(87, ty + 32, 'frictionless', 'ds', 'middle'))
     k = 2.4                                    # units per newton
@@ -190,7 +190,7 @@ def hw18_banked():
                   'straight down, and the normal force F_N tilted θ from the vertical toward the center. Dashed '
                   'lines split F_N into F_N cos θ, straight up and as long as F_G, and F_N sin θ, toward the '
                   'center. The acceleration, beside it, points toward the center.')
-    fig.add(fig.panels(('A banked curve, from behind', 'Its free-body diagram'), splits=[214], y=18, top=36, bottom=248))
+    fig.add(fig.panels(('Banked, from behind', 'Its free-body diagram'), splits=[214], y=18, top=36, bottom=248))
     # the road: a wedge rising to the right; the car, seen from behind, tilted with it
     ramp = fig.incline(36, 196, 160, th, 'θ', ground_ext=(18, 12))
     fig.add(ramp)
@@ -216,12 +216,12 @@ def hw18_banked():
 def hw19_hilltop():
     """Page 19, the Example in "Look back: loops, Ferris wheels and orbits": a 1100 kg car over the top of a hill
     with a 40 m radius of curvature, at 12 m/s. Left: the set-up, the center of the curve below; right: the car's
-    free-body diagram at the top: F_N = 6820 N up, shorter than F_G = 10 800 N down (both stated); 0.009 units per
+    free-body diagram at the top: F_N = 6820 N up, shorter than F_G = 10,800 N down (both stated); 0.009 units per
     newton. The acceleration beside it points down, to the center. Class medium."""
     fig = kit.Fig('hw19-hilltop', 420, 250,
                   'Left: a car at the top of a rounded hill, moving right at 12 m/s; the hill’s curve has a radius of '
                   '40 m, with its center below the car. Right: the car’s free-body diagram at the top: the normal '
-                  'force F_N, 6820 N, pointing up, and the longer force of gravity F_G, 10 800 N, pointing down. The '
+                  'force F_N, 6820 N, pointing up, and the longer force of gravity F_G, 10,800 N, pointing down. The '
                   'acceleration, beside it, points down, toward the center.')
     fig.add(fig.panels(('Over the top', 'The car at the top'), splits=[236], y=18, top=36, bottom=238))
     import math
@@ -242,7 +242,7 @@ def hw19_hilltop():
     x, y = 316, 124
     fig.add(fig.fbd(x, y, [('\\vec{F}_N', 90, 6820 * k), ('\\vec{F}_G', 270, 10800 * k)],
                     beside=[('\\vec{a}', 270, 44, 'acc')], beside_at=(392, y)))
-    fig.add(fig.text(x - 10, y - 30, '6820 N', 'ds', 'end'), fig.text(x - 10, y + 50, '10 800 N', 'ds', 'end'))
+    fig.add(fig.text(x - 10, y - 30, '6820 N', 'ds', 'end'), fig.text(x - 10, y + 50, '10,800 N', 'ds', 'end'))
     fig.add(fig.note(x=230, y=246))
     return fig.save()
 
