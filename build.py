@@ -371,15 +371,29 @@ def test_name(day):
     """'Test 1: Kinematics' -> 'Test 1' for a test day, else ''."""
     return day['title'].split(':')[0] if day['kind'].startswith('T') else ''
 
+def study_for(k):
+    """'Test 1' for a page whose next class is a test (9, 20, 29, 37), else ''. Such a page is not a Bridge: it is the
+    test's study page (Seth, 2026-12-22: nothing due and nothing graded before a test, study material instead)."""
+    return test_name(DAYS[k]) if 1 <= k < len(DAYS) else ''
+
+def page_name(k):
+    return f'Study for {study_for(k)}' if study_for(k) else f'Bridge {k}'
+
 def when(day): return f'{WD[day["dow"]]}, {day["d"]}'
+
+def study_top(k):
+    """The top of a study page (also used by intro-physics-i/afterclass/build.py for the same page with its problems)."""
+    n = DAYS[k]
+    return ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
+            f'<h1>Study for {study_for(k)}</h1><dl class="facts"><dt>{study_for(k)}</dt><dd>{esc(n["title"].split(": ")[-1])}, <b>{when(n)}, in class</b></dd>'
+            '<dt>Graded?</dt><dd>No. Nothing on this page is due or graded.</dd></dl></div></header>')
 
 def zone_labels(k, d, n, has_ahead):
     """The small line above each zone's heading: says in plain words which class the zone is about, with its date
     (tools/course.json). Practice works on class k (d), Prep gets ready for class k+1 (n)."""
-    if test_name(n) and not has_ahead: back = f'for {test_name(n)} in class {k + 1}, {when(n)}'
-    elif test_name(d): back = f'after {test_name(d)} in class {k}, {when(d)}'
+    if test_name(d): back = f'after {test_name(d)} in class {k}, {when(d)}'
     else: back = f'what we did in class {k}, {when(d)}'
-    ahead = (f'for {test_name(n)} in class {k + 1}, {when(n)}' if test_name(n) else f'for class {k + 1}, {when(n)}')
+    ahead = f'for class {k + 1}, {when(n)}'
     return {'back': back, 'ahead': ahead, 'memorize': 'know these by heart'}
 
 PREFIX = re.compile(r'^\s*(Look back|Look ahead)?\s*:?\s*(Practice|Prepare|Prep|Memorize me)\s*:?\s*', re.I)
@@ -505,7 +519,7 @@ def main():
                           r'<div class="sim-pair">\1<div class="sim-steps"><b class="dig-k">Try this</b>\2</div></div>', body, flags=re.S)
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
-                if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
+                if vid == 'todo': wanted.append(f'{page_name(k)}: {vt}')
             body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2)), body)
             body = dig_layout(body)
             toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
@@ -516,22 +530,22 @@ def main():
                     + (f'<li>Read OpenStax <i>University Physics</i> {readings(n["up"])}.</li>' if n['up'] else '') + '</ul></section>')
             toc = []
         # its place in the contents: the unit of the class it practices (after a test, of the class it prepares), as in Moodle's Book tab
-        heads = dict(toc); name = '; '.join(topic(heads[z]) for z in ('back', 'ahead') if z in heads) or n['title']
-        body = book.add(f'{k:02d}', f'{k:02d}.html', UNIT[(n if test_name(d) else d)['unit']], name, body, num=f'Bridge {k}', note=f'due {n["dow"]} {n["d"]}',
+        heads = dict(toc); name = '; '.join(topic(heads[z]) for z in ('back', 'ahead') if z in heads) or n['title'].split(': ')[-1]
+        body = book.add(f'{k:02d}', f'{k:02d}.html', UNIT[(n if test_name(d) else d)['unit']], name, body, num=page_name(k), note=f'{study_for(k)} {n["dow"]} {n["d"]}' if study_for(k) else f'due {n["dow"]} {n["d"]}',
                         zones={'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize me'}, sub=part_name)
         cm = MOODLE.get(f'hw{k:02d}')
         go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
               '')
-        prev_ = f'<a href="{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
-        next_ = f'<a href="{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
-        o = HEAD.format(title=f'Bridge {k} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
-        o += ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
+        prev_ = f'<a href="{k - 1:02d}.html">‹ {page_name(k - 1)}</a>' if k > 1 else '<span></span>'
+        next_ = f'<a href="{k + 1:02d}.html">{page_name(k + 1)} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
+        o = HEAD.format(title=f'{page_name(k)} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
+        o += study_top(k) if study_for(k) else ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
               f'<dt>Before</dt><dd>{esc(n["title"])}</dd><dt>Due</dt><dd><b>{WD[n["dow"]]}, {esc(n["d"])}, at the start of class</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}</div></header>')
         o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
         o += body + f'<p class="nav">{prev_}<a href="index.html">Contents</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
-        pages.append((f'{k:02d}.html', glossary.glossary(o, f'Bridge {k}')))
+        pages.append((f'{k:02d}.html', glossary.glossary(o, page_name(k))))
     # the strip on every page names every page, so the pages are written once all are known
     for ch, (f, o) in zip(book.chs, pages):
         open(os.path.join(OUT, f), 'w', encoding='utf8').write(o.replace('</head>', FIND, 1).replace('<body>', '<body>' + book.bar(ch), 1))

@@ -244,3 +244,7 @@ ul.sprints .muted { margin: 0; }
 .sv-out { text-align: left; margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; line-height: 1.75; } .sv-out span { display: block; }
 .sv-out .sv-note { list-style: none; margin-left: -22px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .sv-v, .sv-h { position: relative; display: inline-block; } .sv-v::before, .sv-h::before { position: absolute; left: 50%; top: -.28em; transform: translateX(-50%); font-style: normal; font-size: .72em; line-height: 1; } .sv-v::before { content: '→'; } .sv-h::before { content: 'ˆ'; left: 60%; top: .18em; font-size: 1em; }
+/* a study page's list of foundational skills (pages 9, 20, 29, 37): each line opens that skill's streak */
+ul.foundations { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
+ul.foundations li { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 9px 14px; }
+.toc > a:not(.toc-z) { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }

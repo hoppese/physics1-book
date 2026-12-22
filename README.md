@@ -3,6 +3,8 @@
 The text of Seth Hopper's Physics 1 course site (Earlham College): one page for each gap between classes, with what to
 learn, watch and try before the next class. Each page is a **Bridge** (Bridge 12 comes after class 12, before class 13)
 with two parts: **Practice** (work on the class just held) and **Prep** (getting ready for the next class).
+Pages 9, 20, 29 and 37 come before a test and are not Bridges: each is **Study for Test N** (what the test covers, the
+foundational skills, labs). Their practice problems, with answers and solutions, are only in the course's Moodle copy.
 
 - `pages/NN.html`: the text of each page (figures in `pages/img/`). This is what gets edited.
 - `build.py`: turns the pages into the website in `site/` (`python3 build.py`). `hw.css` is the look.
