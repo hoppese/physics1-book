@@ -52,9 +52,9 @@ def hw14_ramp_block():
     fig = kit.Fig('hw14-ramp-block', 470, 270,
                   'Left: a block resting on a ramp that makes an angle θ with the ground. Right: its free-body '
                   'diagram on tilted axes, x along the slope and y across it. The force of gravity F_G points straight '
-                  'down; dashed lines split it into mg sin θ down the slope and mg cos θ into the slope. The '
-                  'normal force F_N points out of the slope, as long as mg cos θ, and static friction f_s points '
-                  'up the slope, as long as mg sin θ.')
+                  'down; dashed lines split it into F_G sin θ down the slope and F_G cos θ into the slope. The '
+                  'normal force F_N points out of the slope, as long as F_G cos θ, and static friction f_s points '
+                  'up the slope, as long as F_G sin θ.')
     fig.add(fig.panels(('At rest on a ramp', 'Its free-body diagram'), splits=[196], y=18, top=36, bottom=258))
     th = 30
     ramp = fig.incline(22, 218, 150, th, 'θ', ground_ext=(10, 16))
@@ -75,8 +75,8 @@ def hw14_ramp_block():
             fig.arrow(cx, cy, *p2, 'force', 1.8, dash='6 4', register=True))
     fig.add(fig.fbd(cx, cy, [dict(label='\\vec{F}_G', ang=270, len=G, lab=(16, 10)), ('\\vec{F}_N', th + 90, perp), ('\\vec{f}_s', th, par)]))
     fig.add(fig.angle(cx, cy, 40, 270, 270 + th, 'θ', lr=54))
-    fig.add(fig.math(cx - 30, p1[1] + 24, 'mg sin θ', 'end', 'force', 16),
-            fig.math(p2[0] + 12, p2[1] + 10, 'mg cos θ', 'start', 'force', 16))
+    fig.add(fig.math(cx - 30, p1[1] + 24, 'F_G sin θ', 'end', 'force', 16),
+            fig.math(p2[0] + 12, p2[1] + 10, 'F_G cos θ', 'start', 'force', 16))
     return fig.save()
 
 
