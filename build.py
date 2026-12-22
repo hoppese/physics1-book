@@ -42,18 +42,18 @@ TOC = json.load(open(os.path.join(HERE, 'tools', 'openstax_toc.json'), encoding=
 MOODLE = json.load(open(os.path.join(HERE, 'moodle_links.json'))) if os.path.exists(os.path.join(HERE, 'moodle_links.json')) else {}
 SIMNAME = {'motion-diagram': 'Motion Diagram', 'motion-lab': 'Motion Lab', 'drop-and-toss': 'Drop and Toss', 'forces-lab': 'Forces Lab',
            'energy-track': 'Energy Track', 'momentum-lab': 'Momentum Lab', 'circular-motion': 'Circular Motion', 'relative-velocity': 'Relative Velocity',
-           'center-of-mass': 'Center of Mass', 'universal-gravitation': 'Universal Gravitation', 'keplers-laws': "Kepler's Laws", 'kinetic-theory-speeds': 'Kinetic Theory: Molecular Speeds', 'math-practice': 'Math Practice',
+           'center-of-mass': 'Center of Mass', 'universal-gravitation': 'Universal Gravitation', 'kinetic-theory-speeds': 'Kinetic Theory: Molecular Speeds', 'math-practice': 'Math Practice',
            'drills/components': 'Streak drill: components of a vector', 'drills/circular': 'Streak drill: directions in circular motion',
            'drills/forces': 'Streak drill: which way does it point?', 'drills/whichidea': 'Streak drill: which idea?'}
 # natural size of each sim's card (width, height in CSS px), measured 2026-11-30; the page then fits the frame to the
 # sim's live size whenever it can read it (same site), so these only matter for the first paint and for local previews
-SIZE = {'motion-lab': (920, 668), 'drop-and-toss': (700, 900), 'relative-velocity': (700, 900), 'center-of-mass': (700, 900), 'universal-gravitation': (700, 900), 'keplers-laws': (700, 900), 'kinetic-theory-speeds': (700, 900), 'forces-lab': (920, 820),
+SIZE = {'motion-lab': (920, 668), 'drop-and-toss': (700, 900), 'relative-velocity': (700, 900), 'center-of-mass': (700, 900), 'universal-gravitation': (700, 900), 'kinetic-theory-speeds': (700, 900), 'forces-lab': (920, 820),
         'energy-track': (920, 700), 'momentum-lab': (920, 700), 'circular-motion': (920, 700), 'drills/components': (780, 1180), 'drills/circular': (780, 1090), 'drills/forces': (780, 1120), 'drills/whichidea': (780, 800)}
 # each embedded sim: the height its card needs at a given frame width, as rows (frame width or wider, height), widest
 # first; the last row (0) is for anything narrower. Measured 2026-12-15 by opening every embed as its own page at 900,
 # 760, 600 and 390 px wide in a short window (the height the sim cannot shrink below). The page picks the row for the
 # width the frame really has (JS, bucket). Measured again 2026-12-22: from about 700 px the labs keep their controls
-# beside the picture, so the 700 row (a tablet) is much shorter than before. The small sims (Kepler, gravitation, center of mass,
+# beside the picture, so the 700 row (a tablet) is much shorter than before. The small sims (gravitation, center of mass,
 # kinetic theory, boat and river) already do so from 660 px. In a frame taller than it needs, a lab makes its picture taller. A new or changed embed falls back to SIZE until it is measured.
 FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": [[700,391],[660,391],[600,799],[0,799]],
        "center-of-mass?m1=4&x1=1&y1=5&m2=2&x2=6&y2=5&m3=1&x3=9&y3=5&hide=1": [[700,391],[660,391],[600,799],[0,799]],
@@ -92,8 +92,6 @@ FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": [
        "forces-lab?preset=spring": [[900,773],[700,751],[600,1005],[0,1020]],
        "forces-lab?preset=table&hide=1": [[900,773],[700,741],[600,1084],[0,1084]],
        "forces-lab?preset=wall&hide=1": [[900,753],[700,741],[600,985],[0,990]],
-       "keplers-laws?mode=areas&e=0.4&hide=1": [[700,466],[660,466],[600,808],[0,808]],
-       "keplers-laws?mode=orbits&M=6&a=12&e=0&hide=1": [[700,466],[660,466],[600,808],[0,808]],
        "kinetic-theory-speeds?T=300&M=28&hide=1": [[700,421],[660,421],[600,740],[0,773]],
        "momentum-lab?mode=space&preset=moon&hide=forces": [[900,767],[700,698],[600,1192],[0,1192]],
        "momentum-lab?mode=space&preset=pluto": [[900,767],[700,698],[600,1192],[0,1192]],
@@ -300,6 +298,8 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('figure.card.sim').forEach((f) => io.observe(f));
 }
 </script>'''
+# the draggable separation vector of page 36 (does nothing on a page without <figure data-sepvec>); the Bridges get it too
+JS += '\n<script>\n' + open(os.path.join(HERE, 'sepvec.js'), encoding='utf-8').read() + '</script>'
 
 from html.parser import HTMLParser
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}

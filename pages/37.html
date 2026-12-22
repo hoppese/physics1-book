@@ -1,14 +1,14 @@
 <!--QUESTION:Force, energy, momentum, torque or angular momentum: when something turns, balances or orbits, which idea do you reach for?-->
-<!-- Bridge 37: after class 37 (Orbits, Kepler's laws & gravitational energy), before class 38 (Test 4: Rotation & Gravity).
+<!-- Bridge 37: after class 37 (circular orbits and gravitational energy), before class 38 (Test 4: Rotation & Gravity).
      A test-preparation page: Prep only, for Test 4. A checklist of the unit's skills, each with one sim, drill or problem, then mixed review.
      No Practice part. The next class is a Friday, but it is the test, so there is no Paddy teaser.
      Nothing here may resemble or reveal the test.
      The review questions are kept in the private course repository (afterclass/pages/37.js there), never here.
-     Sim options checked in the sources: energy-track (track, rider, hide), keplers-laws (mode, M, r, a, e, N, hide),
+     Sim options checked in the sources: energy-track (track, rider, hide),
      center-of-mass (m1..m3, x1..y3, hide), universal-gravitation (Random problem button), circular-motion (s=orbit, height). -->
 <section id="ahead">
   <h2>Prep: the whole rotation and gravity unit</h2>
-  <p><b>Test 4 covers rotation and gravity:</b> everything in Bridges 30 to 36, plus the last class (orbits, Kepler’s laws and gravitational energy). Go through the checklist: could you do each skill with your notes closed?</p>
+  <p><b>Test 4 covers rotation and gravity:</b> everything in Bridges 30 to 36, plus the last class (circular orbits and gravitational energy). Go through the checklist: could you do each skill with your notes closed?</p>
   <ul class="know">
     <li><b>Which idea?</b> Torque: what starts, stops or prevents a rotation. Angular momentum: something spinning with nothing twisting it from outside. Energy: speeds at two heights, with rolling included. Force: balance, or the pull that bends an orbit.</li>
     <li><b>Rotational kinematics:</b> \( \omega = \omega_0 + \alpha t \), \( \theta = \omega_0 t + \tfrac12 \alpha t^2 \), and \( v = r\omega \) at the rim.</li>
@@ -18,7 +18,8 @@
     <li><b>Angular momentum:</b> \( L = I\omega \), constant with no outside torque.</li>
     <li><b>Static equilibrium:</b> \( \sum \vec F = 0 \) and \( \sum \tau = 0 \); pivot at an unknown force.</li>
     <li><b>Gravitation:</b> \( F = \dfrac{G\,m_1 m_2}{r^2} \) and \( g = \dfrac{GM}{r^2} \).</li>
-    <li><b>Orbits:</b> \( v = \sqrt{\dfrac{GM}{r}} \), \( T = \dfrac{2\pi r}{v} \), \( T^2 \propto a^3 \), and escape at \( \sqrt{\dfrac{2GM}{r}} \).</li>
+    <li><b>Circular orbits:</b> \( v = \sqrt{\dfrac{GM}{r}} \), \( T = \dfrac{2\pi r}{v} \), and escape at \( \sqrt{\dfrac{2GM}{r}} \).</li>
+    <li><b>Gravitational potential energy:</b> \( mgh \) near the ground, with the zero where you choose; \( U = -\dfrac{GMm}{r} \) far away, with the zero infinitely far off. The zero is a choice, so only changes in \(U\) matter.</li>
   </ul>
   <!--VIDEO:todo|Rotation and gravity in one sitting: which idea, which equation (Seth, 3 minutes or less)-->
   <p>Below is one thing to do for each skill. Spend most of your time on the shaky ones.</p>
@@ -59,12 +60,12 @@
   </div></details>
 
   <h3>6. Angular momentum</h3>
-  <!--SIM:keplers-laws?mode=areas&e=0.4&hide=1-->
-  <ol class="steps">
-    <li>You are on <b>2nd · Equal Areas</b>. Nothing twists a planet about the Sun, so its angular momentum \(mvr\) is the same all the way around.</li>
-    <li><b>Eccentricity e</b> is 0.40, so \( r_\text{min} = a(1 - e) \) and \( r_\text{max} = a(1 + e) \).</li>
-    <li>Predict the speed ratio \( \dfrac{v_\text{peri}}{v_\text{aph}} \) from \( v_\text{peri}\, r_\text{min} = v_\text{aph}\, r_\text{max} \). Then tap <b>tap to check</b> beside <b>Speed ratio</b>.</li>
-  </ol>
+  <p>A child (28 kg) stands at the rim of a playground merry-go-round, 1.6 m from the center, and turns with it at 1.5 rad/s. The merry-go-round itself has \( I = 95\ \text{kg·m}^2 \).</p>
+  <p>She walks in to 0.60 m from the center. Predict whether she speeds up or slows down, then find the new angular speed.</p>
+  <details class="deeper"><summary>Check your answer</summary><div>
+    <p>Nothing outside twists it, so \( L = I\omega \) stays the same. At the rim, \( I = 95 + (28)(1.6)^2 = 167\ \text{kg·m}^2 \); near the center, \( I = 95 + (28)(0.60)^2 = 105\ \text{kg·m}^2 \).</p>
+    <p>Faster: \( \omega = \dfrac{(167)(1.5\ \text{rad/s})}{105} = 2.4\ \text{rad/s} \).</p>
+  </div></details>
 
   <h3>7. Static equilibrium</h3>
   <!--SIM:center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1-->
@@ -82,14 +83,13 @@
     <li>Set <b>Separation r</b> to 0.4 and note the force. Predict it at twice the distance, then set 0.8 and check.</li>
   </ol>
 
-  <h3>9. Orbits and Kepler’s third law</h3>
-  <!--SIM:keplers-laws?mode=orbits&M=6&a=12&e=0&hide=1-->
-  <ol class="steps">
-    <li>You are on <b>3rd · Periods</b>: <b>Central mass M</b> is \(6\times10^{24}\) kg, <b>Semi-major axis a</b> is \(12\times10^{6}\) m, and <b>Eccentricity e</b> is 0 (a circle).</li>
-    <li>Calculate the period in minutes, then tap <b>tap to check</b> beside <b>Period T</b>.</li>
-    <li>Predict the period when \(a\) doubles to 24. Type 24 and check: the answers hide again each time you change a setting.</li>
-    <li>Then predict what happens to the period when you change only \(e\), and check.</li>
-  </ol>
+  <h3>9. Circular orbits</h3>
+  <p>A satellite circles the Earth (\( M = 5.97\times10^{24}\ \text{kg} \)) at \( r = 1.20\times10^{7}\ \text{m} \) from its center. Find its speed, and the time for one orbit in minutes.</p>
+  <p>Then predict: is a satellite twice as far out faster or slower, and by what factor?</p>
+  <details class="deeper"><summary>Check your answer</summary><div>
+    <p>Gravity supplies the centripetal force, so \( v = \sqrt{\dfrac{GM}{r}} = 5760\ \text{m/s} \) and \( T = \dfrac{2\pi r}{v} = 1.31\times10^{4}\ \text{s} = 218\ \text{min} \).</p>
+    <p>Twice as far out it is slower: \( v \) is divided by \( \sqrt2 \), so 4070 m/s.</p>
+  </div></details>
 
   <h3>10. Escape</h3>
   <!--SIM:circular-motion?s=orbit&height=1000&hide=1-->

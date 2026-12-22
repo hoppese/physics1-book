@@ -225,3 +225,22 @@ ul.sprints .muted { margin: 0; }
 .wnote { color: var(--muted); font-size: 14.5px; border-top: 1px dashed var(--rule); padding-top: 8px; }
 @media (max-width: 640px) { .wgrid { grid-template-columns: 1fr; } }
 @media print { .wgrid { display: none; } .written.js .wprob:not(.open) { display: block; } }
+/* the draggable separation vector (sepvec.js, page 36) */
+.sv { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 12px 14px; }
+.sv-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-weight: 600; }
+.sv button { font: inherit; font-weight: 600; min-width: 44px; min-height: 40px; padding: 4px 12px; border: 1px solid var(--acc); border-radius: 8px; background: var(--paper); color: var(--acc); cursor: pointer; }
+.sv button[aria-pressed="true"] { background: var(--acc); color: var(--paper); }
+.sv-m { margin-left: auto; }
+.sv-main { display: grid; gap: 14px; }
+@media (min-width: 820px) { .sv-main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; } }
+.sv svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.sv-g { stroke: var(--rule); } .sv-ax { stroke: var(--muted); stroke-width: 1.4; }
+.sv-ball { cursor: grab; touch-action: none; } .sv-ball:focus { outline: none; } .sv-ball:focus-visible .sv-dot { stroke: var(--ink); stroke-width: 4; }
+.sv-hit { fill: transparent; } .sv-dot { fill: var(--muted); } .sv-ball.feels .sv-dot { fill: var(--acc); }
+.sv-ball text { fill: var(--paper); font: 700 15px 'Source Sans 3', sans-serif; }
+.sv-r, .sv-u, .sv-f { pointer-events: none; stroke-width: 3.2; } .sv-r { color: var(--ink); } .sv-u { color: var(--good); } .sv-f { color: #c2501e; }
+.sv-r line, .sv-u line, .sv-f line { stroke: currentColor; } .sv-r polygon, .sv-u polygon, .sv-f polygon, .sv-r text, .sv-u text, .sv-f text { fill: currentColor; }
+.sv-r text, .sv-u text, .sv-f text { font: italic 600 19px 'Source Serif 4', Georgia, serif; } .sv-mark { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.sv-out { text-align: left; margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; line-height: 1.75; } .sv-out span { display: block; }
+.sv-out .sv-note { list-style: none; margin-left: -22px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.sv-v, .sv-h { position: relative; display: inline-block; } .sv-v::before, .sv-h::before { position: absolute; left: 50%; top: -.28em; transform: translateX(-50%); font-style: normal; font-size: .72em; line-height: 1; } .sv-v::before { content: '→'; } .sv-h::before { content: 'ˆ'; left: 60%; top: .18em; font-size: 1em; }

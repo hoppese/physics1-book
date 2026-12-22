@@ -1,5 +1,5 @@
 <!--QUESTION:Why does an orbiting astronaut float, if gravity is still pulling on her almost as hard as on the ground?-->
-<!-- Bridge 36: after class 36 (Newton's law of universal gravitation), before class 37 (Orbits, Kepler's laws & gravitational energy).
+<!-- Bridge 36: after class 36 (Newton's law of universal gravitation), before class 37 (circular orbits and gravitational energy).
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
      Graded questions: moodle/src/hw36.py. Momentum Lab's Space world (preset moon) and Circular Motion's satellite (s=orbit; height in km,
      speed in km/s; the speed starts at the circular value) checked against tools/momentum-lab and tools/circular-motion sources. -->
@@ -22,7 +22,30 @@
     <li>What point do both go around? The <b>center of mass</b> marker is already on. Is it at the Earth’s center?</li>
   </ol>
   <!--OPENSTAX:13.2-->
-  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: g on Mars, g at the space station’s height, who pulls harder, and scaling the force.</p>
+  <h3>The separation vector: which way the force points</h3>
+  <p>A force has a direction too, and with two masses on a grid you can calculate it. This will not be on a test: it is practice for next semester, when electric forces use the same four steps.</p>
+  <ol class="steps">
+    <li>The <b>separation vector</b> \( \vec r \) is the position of the object feeling the force minus the position of the source.</li>
+    <li>Find its magnitude \( r \).</li>
+    <li>The unit vector is \( \hat r = \dfrac{\vec r}{r} \). It points from the source toward the object, and it has no unit.</li>
+    <li>The force is its magnitude times its direction: \( \vec F = \dfrac{G\,m_1 m_2}{r^2}\,(-\hat r) \). The minus sign means back toward the source, because gravity pulls.</li>
+  </ol>
+  <p><b>Example:</b> Mass A (440 kg) is at \( \langle -2, 3 \rangle\ \text{m} \) and mass B (250 kg) is at \( \langle 3, 1 \rangle\ \text{m} \). What is the gravitational force on B?</p>
+  <p>\[ \vec r = \vec r_B - \vec r_A = \langle 3 - (-2),\ 1 - 3 \rangle\ \text{m} \]</p>
+  <p>\[ \vec r = \langle 5, -2 \rangle\ \text{m} = (5\,\hat{x} - 2\,\hat{y})\ \text{m} \]</p>
+  <p>\[ r = \sqrt{(5)^2 + (-2)^2}\ \text{m} = 5.39\ \text{m} \]</p>
+  <p>\[ \hat r = \dfrac{\langle 5, -2 \rangle\ \text{m}}{5.39\ \text{m}} = \langle 0.93, -0.37 \rangle \]</p>
+  <p>\[ \dfrac{G\,m_A m_B}{r^2} = \dfrac{(6.67\times10^{-11})(440)(250)}{(5.39)^2}\ \text{N} \]</p>
+  <p>\[ \dfrac{G\,m_A m_B}{r^2} = 2.53\times10^{-7}\ \text{N} \]</p>
+  <p>\[ \vec F = (2.53\times10^{-7}\ \text{N})\,\langle -0.93, 0.37 \rangle \]</p>
+  <p>\[ \vec F = (-2.35\,\hat{x} + 0.94\,\hat{y})\times10^{-7}\ \text{N} \]</p>
+  <p>Left and up: from B back toward A. The picture below starts with these numbers.</p>
+  <figure class="fig sepvec" data-sepvec><figcaption>Drag A or B. Before you press <b>A</b>, predict what changes when A is the one that feels the force; before you double the masses, predict what happens to \( \hat r \).</figcaption></figure>
+  <details class="deeper"><summary>Dig deeper: why some books write r³</summary><div>
+    <p>Put \( \hat r = \dfrac{\vec r}{r} \) into step 4 and you get \( \vec F = -\dfrac{G\,m_1 m_2}{r^3}\,\vec r \). It is the same force.</p>
+    <p>It still falls off as \( \dfrac{1}{r^2} \): the extra \( r \) below only cancels the length of \( \vec r \) above.</p>
+  </div></details>
+  <p class="moodle-note">In Moodle, <b>questions 1–5</b> are on this class: g on another planet, g high up, the Earth and the Moon, and the separation-vector streak.</p>
 </section>
 
 <section id="ahead">
@@ -36,7 +59,7 @@
       The satellite’s mass cancels: a wrench and a space station orbit together.</li>
     <li>The time for one orbit: \( T = \dfrac{2\pi r}{v} \). Higher orbits are slower and take longer.</li>
     <li><b>Weightless is not gravity-free.</b> The astronaut and the station fall together with the same acceleration, so the floor does not push on her. A scale under her reads \( F_\text{N} = m(g + a_y) = 0 \), just like an elevator in free fall.</li>
-    <li>Slower than \( \sqrt{GM/r} \): gravity wins and it falls inward. Faster: it swings outward on an ellipse. At \( \sqrt{2GM/r} \) or more it escapes.</li>
+    <li>Slower than \( \sqrt{GM/r} \): gravity wins and it falls inward. Faster: it swings farther out. At \( \sqrt{2GM/r} \) or more it escapes.</li>
   </ul>
   <details class="deeper"><summary>Dig deeper: Newton’s cannon</summary><div>
     <p>Fire a ball sideways from a mountain top: it falls and lands. Fire it faster and it lands farther away.</p>
@@ -51,12 +74,21 @@
   <!--SIM:circular-motion?s=orbit&height=400&hide=1-->
   <ol class="steps">
     <li>You are on <b>Satellite in orbit</b>: 400 km up, at the circular speed. Press <b>▶ Run</b>, and <b>❚❚ Pause</b> after one trip around. Does the clock agree with the 92 min of the example?</li>
-    <li><b>Predict:</b> lower the speed by about 9 %, to 7.0 km/s. A slightly lower circle, an ellipse, or worse? Type 7 in the <b>Speed</b> box and run.</li>
+    <li><b>Predict:</b> lower the speed by about 9 %, to 7.0 km/s. A slightly lower orbit, or worse? Type 7 in the <b>Speed</b> box and run.</li>
     <li>Predict, then try 9.0 km/s. Where is the satellite closest to the Earth now?</li>
     <li>By trying speeds, find the one at which it never comes back. Compare it with \( \sqrt{2} \) times the circular speed.</li>
   </ol>
+  <h3>3. Where is the potential energy zero?</h3>
+  <ul class="know">
+    <li>Near the ground you used \( U_g = mgh \) and chose where \(h = 0\) is: the floor, the table, anywhere. Moving the zero changes every value of \(U\) by the same amount, so only <b>changes</b> in \(U\) matter.</li>
+    <li>Far from a planet \(g\) is not constant, and \(mgh\) no longer works. There
+      \[ U = -\dfrac{GMm}{r} \]
+      and the zero is chosen <b>infinitely far away</b>.</li>
+    <li>With that choice \(U\) is negative at every distance, and it still increases as you climb: from more negative to less negative.</li>
+    <li>If \( K + U \) is negative, the satellite cannot get infinitely far away: it is <b>bound</b>. To escape it needs \( K + U = 0 \) or more.</li>
+  </ul>
   <!--OPENSTAX:13.4-->
-  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on orbits: a satellite’s speed, why astronauts float, and the period, with the satellite sim.</p>
+  <p class="moodle-note">In Moodle, <b>questions 6–8</b> are on circular orbits: the time for one orbit, a bigger orbit, and a satellite in Momentum Lab.</p>
 </section>
 
 <section id="memorize">
@@ -64,5 +96,6 @@
   <ul>
     <li>Gravitation: \( F = \dfrac{G\,m_1 m_2}{r^2} \).</li>
     <li>In a circular orbit, gravity is the centripetal force: \( \dfrac{GMm}{r^2} = \dfrac{mv^2}{r} \).</li>
+    <li>Far from a planet: \( U = -\dfrac{GMm}{r} \), zero infinitely far away.</li>
   </ul>
 </section>
