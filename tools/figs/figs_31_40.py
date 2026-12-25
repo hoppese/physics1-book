@@ -162,12 +162,12 @@ def hw35_apple_moon():
     return fig.save()
 
 
-def hw36_newtons_cannon():
-    """Page 36, the Dig deeper fold "Newton's cannon": a ball fired sideways from a mountain top lands; faster, it
+def hw36_newtons_mountain():
+    """Page 36, the Dig deeper fold "Newton's mountain": a ball thrown sideways from a mountain top lands; faster, it
     lands farther; fast enough, it never lands. Paths are true ellipses for launches at 0.7, 0.9 and 1.0 times the
     circular speed (no numbers shown): the two that land solid, the orbit dashed. Mountain hugely exaggerated.
     Class small (in a fold)."""
-    fig = kit.Fig('hw36-newtons-cannon', 300, 262,
+    fig = kit.Fig('hw36-newtons-mountain', 300, 262,
                   'A round Earth with a very tall mountain on top. Three paths start sideways from the peak: a slow '
                   'ball curves down and lands not far around, a faster one lands farther around, and the fastest goes '
                   'all the way around in a dashed circle: an orbit.')
@@ -331,6 +331,6 @@ def hw40_leaky_bottle():
 
 
 if __name__ == '__main__':
-    for fn in (hw31_wrench, hw32_merry_go_round, hw33_diver, hw34_forearm, hw35_apple_moon, hw36_newtons_cannon, hw37_door,
+    for fn in (hw31_wrench, hw32_merry_go_round, hw33_diver, hw34_forearm, hw35_apple_moon, hw36_newtons_mountain, hw37_door,
                hw38_buoyancy, hw39_artery, hw40_leaky_bottle):
         print(fn())
