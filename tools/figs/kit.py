@@ -66,10 +66,15 @@ SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-se
 SERIF = '"STIX Two Text","STIX Two Math","Cambria Math",Cambria,Georgia,"Times New Roman",serif'
 SIZES = {'nm': 15, 'ds': 14, 'mt': 18, 'tk': 13.5, 'nt': 12.5, 'pt': 14}   # names, descriptions, maths, ticks, note, panel titles
 
+# The same hues for LETTERING on the light page: a shade darker, so words and symbols reach 4.5 to 1 (WCAG AA). Lines and
+# arrows keep PALETTE. The same idea and values as the benches' text colors (Intro-physics-sims/docs/CONVENTIONS.md).
+TEXT = {'force': '#a84f00', 'disp': '#27704a', 'key': '#0b6d76', 'K': '#2a64a8', 'Ug': '#26713a', 'Eth': '#aa4915', 'W': '#7f5b00'}
+
 
 def _style():
     lt = ';'.join(f'--{k}:{v[0]}' for k, v in PALETTE.items())
     dk = ';'.join(f'--{k}:{v[1]}' for k, v in PALETTE.items())
+    tx = ';'.join(f'--{k}:{v}' for k, v in TEXT.items())
     return ('<style>'
             f'.bf{{{lt}}}'
             f'@media (prefers-color-scheme:dark){{.bf{{{dk}}}}}'
@@ -81,6 +86,7 @@ def _style():
             f'.bf .tk{{font-size:{SIZES["tk"]}px;fill:var(--muted);font-variant-numeric:tabular-nums;stroke-width:3px}}'
             f'.bf .nt{{font-size:{SIZES["nt"]}px;font-style:italic;fill:var(--muted)}}'
             f'.bf .pt{{font-size:{SIZES["pt"]}px;font-weight:600;fill:var(--muted);letter-spacing:.02em}}'
+            f'@media not all and (prefers-color-scheme:dark){{.bf text{{{tx}}}}}'
             '</style>')
 
 

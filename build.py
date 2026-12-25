@@ -187,7 +187,7 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="hw.css">
-<script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']]}}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']]}},options:{{menuOptions:{{settings:{{inTabOrder:false}}}}}}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body>'''
 
 # The Weekly Sprint (the course's weekly timed game for extra credit; the leaderboard service is "the board"). Every
@@ -251,7 +251,7 @@ document.addEventListener('click', (e) => {
     dlg = d._dlg = document.createElement('dialog'); dlg.className = 'more-dlg';
     const title = head ? head.textContent.replace(/[:.]\s*$/, '') : 'More';
     dlg.innerHTML = '<form method="dialog"><button class="more-x" aria-label="Close">×</button></form><h3></h3><div class="more-body"></div>';
-    dlg.querySelector('h3').textContent = title;
+    dlg.querySelector('h3').textContent = title; dlg.setAttribute('aria-label', title);
     const body = dlg.querySelector('.more-body'); [...d.children].forEach((c) => { if (c !== sm) body.appendChild(c); });
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
     document.body.appendChild(dlg);

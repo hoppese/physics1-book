@@ -32,24 +32,37 @@ HEAD = '''<style>
 b > .term { font-weight: 700; }
 .term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font-family: inherit; font-size: 15px; line-height: 1.45; font-weight: 400; color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--acc, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
 .term-pop b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--acc, #2a5db0); margin-bottom: 3px; }
+.term-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media print { .term { border-bottom: 0; } }
 </style>'''
 JS = r'''<script>
 // A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
+// Esc puts the keyboard back on the word.
 (function () {
-  var pop = null, from = null;
-  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from = null; } }
+  var pop = null, from = null, timer = 0;
+  // the definition is also spoken: a hidden live line gets the words (one on the page from the start; one in a More box, since
+  // a screen reader hears nothing outside an open box)
+  function line(root) {
+    var r = root.querySelector(':scope > .term-say');
+    if (!r) { r = document.createElement('div'); r.className = 'term-say'; r.setAttribute('role', 'status'); root.appendChild(r); }
+    return r;
+  }
+  function say(root, words) { var r = line(root); clearTimeout(timer); r.textContent = ''; timer = setTimeout(function () { r.textContent = words; }, 60); }
+  function hush() { clearTimeout(timer); document.querySelectorAll('.term-say').forEach(function (r) { r.textContent = ''; }); }
+  line(document.body);
+  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from.removeAttribute('aria-controls'); from = null; hush(); } }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('.term');
     if (!t) { if (!e.target.closest('.term-pop')) close(); return; }
     e.preventDefault();
     var same = t === from; close(); if (same) return;
     from = t; t.setAttribute('aria-expanded', 'true');
-    pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
+    pop = document.createElement('div'); pop.className = 'term-pop'; pop.id = 'term-pop'; pop.setAttribute('role', 'note'); t.setAttribute('aria-controls', 'term-pop');
     var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
     pop.appendChild(document.createTextNode(t.dataset.def));
     // inside an open More box (a <dialog> in the top layer) the card goes into the box itself, or it would sit underneath
     var dlg = t.closest('dialog'); (dlg || document.body).appendChild(pop);
+    say(dlg || document.body, t.dataset.term + ': ' + t.dataset.def);
     var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
     var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
     if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
@@ -59,7 +72,7 @@ JS = r'''<script>
   document.addEventListener('close', close, true);   // a More box closing takes its card with it
   document.addEventListener('scroll', function (e) { if (pop && pop.style.position === 'fixed' && e.target.nodeType === 1 && e.target.matches('dialog')) close(); }, true);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') { if (pop) { var back = from; e.preventDefault(); close(); back.focus({ preventScroll: true }); } }   // (the card first; a More box around it stays)
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); e.target.click(); }
   });
 })();

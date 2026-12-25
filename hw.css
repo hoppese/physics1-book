@@ -214,8 +214,11 @@ ul.sprints .muted { margin: 0; }
 .wcard b { line-height: 1.25; }
 .wcard:hover { border-color: var(--acc); } .wcard:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .wcard[aria-expanded="true"] { background: var(--acc-soft); border-color: var(--acc); }
-.wcol.later .wcol-h, .wcol.later .wcard:not([aria-expanded="true"]) { opacity: .5; }
-.wcol.later .wcard { border-left-color: var(--rule); border-style: dashed; }
+/* not yet: gray words on no paper, inside a dashed border (never see-through: the words must stay easy to read, 4.5 to 1) */
+.wcol.later .wcol-h, .wcol.later .wcard:not([aria-expanded="true"]) { color: var(--muted); }
+.wcol.later .wcol-h b, .wcol.later .wcard:not([aria-expanded="true"]) b { font-weight: 600; }
+.wcol.later .wcard { border-color: var(--muted); border-left-width: 1px; border-style: dashed; }
+.wcol.later .wcard:not([aria-expanded="true"]) { background: transparent; }
 .wprob { background: var(--paper); border: 1px solid var(--acc); border-radius: 10px; padding: 12px 16px; margin: 12px 0 0; }
 .written.js .wprob:not(.open) { display: none; }
 .wprob h4 { margin: 0 0 6px; font-size: 17px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }

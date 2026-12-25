@@ -19,7 +19,7 @@
     for (let y = -H; y <= H; y++) el('line', { y1: y * S, y2: y * S, x1: -W * S, x2: W * S, class: y ? 'sv-g' : 'sv-ax' }, svg);
     const arrows = el('g', {}, svg), balls = {};
     for (const k of ['A', 'B']) {
-      const g = el('g', { class: 'sv-ball', tabindex: 0, role: 'button', 'aria-label': `Mass ${k}: drag it, or move it with the arrow keys` }, svg);
+      const g = el('g', { class: 'sv-ball', tabindex: 0, role: 'application', 'aria-label': `Mass ${k}: drag it, or move it with the arrow keys` }, svg);
       el('circle', { r: 24, class: 'sv-hit' }, g); el('circle', { r: 13, class: 'sv-dot' }, g); el('text', { y: 5, 'text-anchor': 'middle' }, g).textContent = k; balls[k] = g;
       const put = (x, y) => { x = Math.max(-W, Math.min(W, Math.round(x))); y = Math.max(-H, Math.min(H, Math.round(y))); const o = pos[k === 'A' ? 'B' : 'A']; if (Math.hypot(x - o[0], y - o[1]) < 2) return; if (x !== pos[k][0] || y !== pos[k][1]) { pos[k] = [x, y]; draw(); } };
       let held = false;

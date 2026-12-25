@@ -25,7 +25,7 @@
 .bf-panel .bf-k, .bf-panel .bf-u { margin: 12px 0 3px; padding: 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
 .bf-here { border-left: 3px solid var(--bf-link); } .bf-here > li > a { font-weight: 600; } .bf-panel .bf-here ol { padding-left: 14px; font-size: 15px; }
 .bf-all a { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); gap: 6px; } .bf-all b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.bf-all a[aria-current] { background: color-mix(in srgb, var(--bf-link) 14%, transparent); font-weight: 700; color: var(--bf-link); }
+.bf-all a[aria-current] { background: color-mix(in srgb, var(--bf-link) 14%, transparent); font-weight: 700; color: color-mix(in srgb, var(--bf-link) 85%, var(--ink)); }
 .bf-res { left: 16px; right: 16px; }
 .bf-hit { display: block; padding: 10px 16px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 .bf-hit:last-child { border-bottom: 0; } .bf-hit:hover, .bf-hit.on { background: color-mix(in srgb, var(--bf-link) 12%, transparent); } .bf-hit.on { box-shadow: inset 3px 0 0 var(--bf-link); }
