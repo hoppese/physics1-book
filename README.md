@@ -31,5 +31,5 @@ Videos are linked from YouTube and OpenStax is shown in a frame from openstax.or
 
 What is NOT here, on purpose: the graded questions and their answers. Quizzes, drills and anything else that is graded
 live in the private course repository (`intro-physics-i`) and reach students through Moodle. The weekly written homework
-problems (`pages/written/`) are kept here for the Bridges in Moodle; the book pages only say where they are
-(`WRITTEN_IN_BOOK` in `build.py`).
+is made from the private repository into `pages/written/` when the Bridges are built, and is not committed here
+(`.gitignore`; set 1 is the exception); the book pages only say where it is (`WRITTEN_IN_BOOK` in `build.py`).

@@ -1,3 +1,7 @@
 site/
 __pycache__/
 .DS_Store
+# Written homework, made from the private course repository (intro-physics-i/written/tools/to_page.py) for the Bridges in
+# Moodle. This repository is public, so the problems stay out of it (set 1 was already here).
+pages/written/*.html
+!pages/written/01.html

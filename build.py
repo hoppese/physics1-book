@@ -439,29 +439,40 @@ def written_set(k, nn):
     week, as cards: one column for each class day, a card for each problem (its number, title and points). A click on a
     card opens that problem under the cards; another click closes it, so the set takes little room (Seth, 2026-12-15).
     On Bridge k the columns for classes not yet held are grayed, but their cards still open: a student may start early.
-    Without the page's script every problem is shown in full. Problems only: no solutions in this repository."""
+    Without the page's script every problem is shown in full. Problems only: no solutions in this repository.
+    A part with data-practice (test practice: no points, not collected) is only on its "Study for Test N" page, and that
+    page shows nothing else of the set. Two sets can be on one page (Bridges 18, 27 and 35), so every id has the set's number."""
     f = os.path.join(HERE, 'pages', 'written', nn + '.html')
     if not os.path.exists(f): return ''
     t = re.sub(r'^\s*<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S).strip()
     m = re.match(r'<div class="written" data-set="(\d+)" data-due="([^"]*)" data-points="(\d+)">', t)
-    cols, views, later = '', '', []
-    for b, day, rest in re.findall(r'<div class="wpart" data-bridge="(\d+)" data-day="(\w+)">(.*?)(?=<div class="wpart"|</div>\s*</div>\s*$)', t, re.S):
+    N, study = m.group(1), bool(study_for(k))
+    said = ''.join(re.findall(r'<p class="wset">.*?</p>', t, re.S))   # the values and rules every problem of the set uses
+    cols, views, later, about, elsewhere = '', '', [], '', ''
+    for b, day, practice, rest in re.findall(r'<div class="wpart" data-bridge="(\d+)" data-day="(\w+)"( data-practice="1")?>(.*?)(?=<div class="wpart"|</div>\s*</div>\s*$)', t, re.S):
+        if practice and not study: elsewhere = f' Practice problems for {study_for(int(b))}, not collected, are on the {page_name(int(b))} page.'
+        if bool(practice) != study: continue
         late = int(b) > k
         if late: later.append(day)
-        info = re.search(r'<h4 class="wpart-h">.*?<span>(.*?)</span>', rest, re.S)
-        pts = info.group(1).split('·')[-1].strip() if info else ''
-        cols += (f'<div class="wcol{" later" if late else ""}"><p class="wcol-h"><b>After {day}\'s class</b> <span>{pts}{" · not yet" if late else ""}</span></p>')
+        head, info = re.search(r'<h4 class="wpart-h">(.*?)\s*<span>(.*?)</span>', rest, re.S).groups()
+        pts = info.split('·')[-1].strip()
+        notes = ''.join(re.findall(r'<p class="wpart-note">.*?</p>', rest, re.S))
+        if study: about, notes = about + notes, ''
+        cols += (f'<div class="wcol{" later" if late else ""}"><p class="wcol-h"><b>{head}</b> <span>{pts}{" · not yet" if late else ""}</span></p>{notes}')
         for body in re.findall(r'<article class="wprob">(.*?)</article>', rest, re.S):
             h = re.search(r'<h4>Problem (\d+)\.\s*(.*?)\s*<span>(.*?)</span></h4>', body, re.S)
             n, title, pp = h.group(1), h.group(2), h.group(3)
-            cols += (f'<button type="button" class="wcard" data-p="{n}" aria-expanded="false" aria-controls="wp-{n}"><small>Problem {n}</small><b>{title}</b><span>{pp}</span></button>')
+            cols += (f'<button type="button" class="wcard" data-p="{N}-{n}" aria-expanded="false" aria-controls="wp-{N}-{n}"><small>Problem {n}</small><b>{title}</b><span>{pp}</span></button>')
             note = f'<p class="wnote">This one is for after {day}\'s class. You can start it now if you like.</p>' if late else ''
-            views += f'<article class="wprob" id="wp-{n}">{body.strip()}{note}</article>'
+            views += f'<article class="wprob" id="wp-{N}-{n}">{body.strip()}{note}</article>'
         cols += '</div>'
-    note = (' The grayed problems are for after ' + ' and '.join(later) + "'s class." if later else ' Every problem is open now.')
-    return (f'<div class="written"><h3 id="written">Written homework {m.group(1)}</h3><p class="moodle-note">Due <b>{esc(m.group(2))}</b>, on paper or as a PDF: '
-            f'{m.group(3)} points for the whole set. Choose a problem to read it.{note}</p>{HOWTO}'
-            f'<div class="wgrid">{cols}</div><div class="wview">{views}</div></div>')
+    if study:
+        top = f'<h3 id="written-{N}">Test practice from written homework {N}</h3>{about}<p>Choose a problem to read it.</p>'
+    else:
+        note = (' The grayed problems are for after ' + ' and '.join(later) + "'s class." if later else ' Every problem is open now.')
+        top = (f'<h3 id="written-{N}">Written homework {N}</h3><p class="moodle-note">Due <b>{esc(html.unescape(m.group(2)))}</b>, on paper or as a PDF: '
+               f'{m.group(3)} points for the whole set. Choose a problem to read it.{note}{elsewhere}</p>')
+    return f'<div class="written">{top}{said}{HOWTO}<div class="wgrid">{cols}</div><div class="wview">{views}</div></div>'
 
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
@@ -490,11 +501,13 @@ def book_video(vid, title):
     (video_todo's marked space stays on the graded Bridges, which intro-physics-i builds with these functions)."""
     return video(vid, title) if vid != 'todo' else f'<p class="vid-soon">Video to come: {re.sub(r"\s*[(]Seth.*?[)]$", "", title)}</p>'
 
-def written_note(nn):
-    f = os.path.join(HERE, 'pages', 'written', nn + '.html')
-    if not os.path.exists(f): return ''
-    brs = re.findall(r'data-bridge="(\d+)"', open(f, encoding='utf8').read())
-    return f'<p class="moodle-note" id="written">Written homework {int(nn)} is on Bridges {", ".join(brs[:-1])} and {brs[-1]} in Moodle.</p>'
+def written_note(k, nn):
+    """The public page's one line in place of the set. The Bridges it names are the pages that have the set's marker."""
+    on = [int(f[:2]) for f in sorted(os.listdir(os.path.join(HERE, 'pages'))) if re.fullmatch(r'\d\d\.html', f)
+          and f'<!--WRITTEN:{nn}-->' in open(os.path.join(HERE, 'pages', f), encoding='utf8').read()]
+    if study_for(k): return f'<p class="moodle-note" id="written-{int(nn)}">More practice for {study_for(k)}, from written homework {int(nn)} (not collected), is on the same page in Moodle.</p>'
+    brs = [str(b) for b in on if not study_for(b)]
+    return f'<p class="moodle-note" id="written-{int(nn)}">Written homework {int(nn)} is on Bridges {", ".join(brs[:-1])} and {brs[-1]} in Moodle.</p>'
 
 def part_name(h):
     """How a part of a section (an h3) is named in the contents; '' leaves out the ones every page has."""
@@ -522,7 +535,7 @@ def main():
             body = re.sub(r'<!--QUESTION:.*?-->', '', body, flags=re.S)
             body = body[body.index('-->') + 3:] if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|GAME)', body) else body
             warns.extend(lint(k, body))
-            body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(k, m.group(1)) if WRITTEN_IN_BOOK else written_note(m.group(1)), body)
+            body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(k, m.group(1)) if WRITTEN_IN_BOOK else written_note(k, m.group(1)), body)
             body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
             # the steps that go with a sim sit beside it on a wide screen (Seth, 2026-12-15), under it otherwise
             body = re.sub(r'(<figure class="card sim".*?</figure>)\s*(<ol class="steps">.*?</ol>)',
