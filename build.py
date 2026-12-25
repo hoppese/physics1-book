@@ -431,9 +431,15 @@ def toc_html(toc):
                  else f'<a href="#{a}">{t}</a>')
     return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
 
-HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><div><p>For every problem: a sketch (motion diagram, graph or picture, with your axis '
-         'and its + direction marked); the starting principle or equation in symbols; the algebra in symbols before any numbers go in; units on every number; '
-         'and one line at the end saying why your answer is reasonable.</p></div></details>')
+HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><div><p>Start each problem from a principle or an equation, and show these five writing skills:</p>'
+         '<ol><li><b>Units on every answer.</b></li>'
+         '<li><b>Vector arrows:</b> on every vector, and on nothing that is not a vector.</li>'
+         '<li><b>A diagram with labeled axes and a + direction:</b> a motion diagram, a graph or a picture.</li>'
+         '<li><b>Symbols first, numbers last.</b></li>'
+         '<li><b>Steps a reader can follow, with a closing line</b> that says why your answer is reasonable.</li></ol>'
+         '<p>Each problem is graded on its physics, out of its own points. The five skills are graded once for the whole set: the first time you miss a skill costs 1 point, '
+         'and later slips of the same kind are circled but cost nothing more.</p>'
+         '<p>Writing never costs more than 4 of the set’s 15 points, and a problem you honestly try never scores below half a point.</p></div></details>')
 def written_set(k, nn):
     """<!--WRITTEN:NN--> -> the week's written homework (pages/written/NN.html), the whole set on every Bridge of the
     week, as cards: one column for each class day, a card for each problem (its number, title and points). A click on a
