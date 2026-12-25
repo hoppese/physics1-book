@@ -1,5 +1,5 @@
 /* hw.css: the Physics 1 Bridge pages. Same faces as the course map; light, and dark when the computer asks. */
-:root { color-scheme: light dark; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2e7d4f;
+:root { color-scheme: light dark; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2a7448;
   --z-back: #ecf4ee; --z-back-line: #cde1d3; --z-back-ink: #2a6741; --z-ahead: #eaf0f9; --z-ahead-line: #cbdaee; --z-ahead-ink: #2b5b8b; }
 @media (prefers-color-scheme: dark) { :root { --calc: #b9a2f2; --calc-soft: #211a33; --bg: #0f1418; --paper: #151c22; --ink: #e6ebef; --muted: #9aa6b1; --rule: #26313b; --acc: #7fb6e2; --acc-soft: #18283a; --know: #231f14; --know-line: #4d4228; --good: #7ccf9c;
   --z-back: #14231a; --z-back-line: #274232; --z-back-ink: #8fd0a5; --z-ahead: #13203a; --z-ahead-line: #2a4166; --z-ahead-ink: #92bdea; } }
@@ -104,6 +104,8 @@ details.calc > summary::before { content: "∫"; display: inline-grid; place-ite
 .bigq b { display: block; font: 700 13px 'Source Sans 3', sans-serif; color: var(--acc); }
 /* an equation wider than a phone scrolls sideways in its own line instead of widening the page */
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+/* (the copy for screen readers must not make the box wider than its formula; a formula that does scroll is a stop for the Tab key: see build) */
+body mjx-container mjx-assistive-mml { width: 1px !important; }
 /* Dig deeper (build.py, dig_layout): what a curious or stuck student might want, folded out of the main text.
    Source: <details class="deeper"><summary>Dig deeper: title</summary><div>…</div></details> right after the element it
    belongs to; the build makes <div class="dig-pair"><details class="dig">…</details>(that element)</div>.
@@ -154,7 +156,7 @@ details > div > figure.fig:first-child, .dig-body > figure.fig:first-child { mar
 @media print { figure.fig { break-inside: avoid; } }
 
 /* Printing: always the light colours, even on a computer set to dark (paper is white). */
-@media print { :root { color-scheme: light; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2e7d4f; --z-back: #ecf4ee; --z-back-line: #cde1d3; --z-back-ink: #2a6741; --z-ahead: #eaf0f9; --z-ahead-line: #cbdaee; --z-ahead-ink: #2b5b8b; } }
+@media print { :root { color-scheme: light; --calc: #6b4fbb; --calc-soft: #f1ecfb; --bg: #fbfaf7; --paper: #ffffff; --ink: #1b2229; --muted: #5c6670; --rule: #e3e0d8; --acc: #2f6f9f; --acc-soft: #e6eff6; --know: #f4efe2; --know-line: #e0d3b4; --good: #2a7448; --z-back: #ecf4ee; --z-back-line: #cde1d3; --z-back-ink: #2a6741; --z-ahead: #eaf0f9; --z-ahead-line: #cbdaee; --z-ahead-ink: #2b5b8b; } }
 
 /* a calculus fold in the margin: the Dig deeper shape, in the calculus purple */
 details.dig.calc-dig .dig-k, details.dig.calc-dig .dig-t::after { color: var(--calc); }

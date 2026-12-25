@@ -187,7 +187,7 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="hw.css">
-<script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']]}},options:{{menuOptions:{{settings:{{inTabOrder:false}}}}}}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']]}},options:{{menuOptions:{{settings:{{inTabOrder:false}}}}}},startup:{{pageReady:function(){{return MathJax.startup.defaultPageReady().then(function(){{if(!window.ResizeObserver)return;var o=new ResizeObserver(function(l){{l.forEach(function(e){{var c=e.target;if(c.scrollWidth>c.clientWidth+1)c.setAttribute('tabindex','0');else c.removeAttribute('tabindex')}})}});document.querySelectorAll('mjx-container[display="true"],mjx-container.m-wide').forEach(function(c){{o.observe(c)}})}})}}}}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body>'''
 
 # The Weekly Sprint (the course's weekly timed game for extra credit; the leaderboard service is "the board"). Every
