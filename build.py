@@ -435,7 +435,7 @@ HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><
          '<ol><li><b>Units on every answer.</b></li>'
          '<li><b>Vector arrows:</b> on every vector, and on nothing that is not a vector.</li>'
          '<li><b>A diagram with labeled axes and a + direction:</b> a motion diagram, a graph or a picture.</li>'
-         '<li><b>Symbols first, numbers last.</b></li>'
+         '<li><b>Write the equation with symbols first, numbers last.</b></li>'
          '<li><b>Steps a reader can follow, with a closing line</b> that says why your answer is reasonable.</li></ol>'
          '<p>Each problem is graded on its physics, out of its own points. The five skills are graded once for the whole set: the first time you miss a skill costs 1 point, '
          'and later slips of the same kind are circled but cost nothing more.</p>'
