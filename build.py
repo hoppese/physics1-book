@@ -478,7 +478,10 @@ def written_set(k, nn):
         note = (' The grayed problems are for after ' + ' and '.join(later) + "'s class." if later else ' Every problem is open now.')
         top = (f'<h3 id="written-{N}">Written homework {N}</h3><p class="moodle-note">Due <b>{esc(html.unescape(m.group(2)))}</b>, on paper or as a PDF: '
                f'{m.group(3)} points for the whole set. Choose a problem to read it.{note}{elsewhere}</p>')
-    return f'<div class="written">{top}{said}{HOWTO}<div class="wgrid">{cols}</div><div class="wview">{views}</div></div>'
+    # where to hand it in: the Bridges fill this block with a QR code or a button that carries the student's name
+    hand = '' if study else (f'<div class="handin" data-set="{N}" data-due="{esc(html.unescape(m.group(2)))}" data-scan="{SCAN}"><h4>Hand it in</h4>'
+                             f'<p>On paper in class, or as a PDF in Written HW {N} in Moodle. <a href="{SCAN}" target="_blank" rel="noopener">Scan my pages</a></p></div>')
+    return f'<div class="written">{top}{said}{HOWTO}<div class="wgrid">{cols}</div><div class="wview">{views}</div>{hand}</div>'
 
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
@@ -500,6 +503,7 @@ def lint(k, body):
     return out
 
 UNIT = {'kin': 'Kinematics', 'force': 'Forces & Newton’s laws', 'enmo': 'Energy & momentum', 'rot': 'Rotation & gravity', 'fluth': 'Fluids & thermal physics'}
+SCAN = 'https://hoppese.github.io/physics1-book/scan/'   # the homework scanner (scan/, copied from the private course repository: never edit it here)
 WRITTEN_IN_BOOK = False      # True: the week's written homework shows on the book pages too, as it does on the graded Bridges
 
 def book_video(vid, title):
@@ -530,6 +534,7 @@ def main():
     book, pages = bookfind.Book(os.path.join(HERE, 'glossary.json'), glossary.CASED, os.path.join(HERE, 'index-terms.json'), skip_sections=('outline',),
                                 quiet=('memorize',), name='the Physics 1 book'), []
     if os.path.isdir(os.path.join(HERE, 'pages', 'img')): shutil.copytree(os.path.join(HERE, 'pages', 'img'), os.path.join(OUT, 'img'), dirs_exist_ok=True)   # figures added in the editor
+    shutil.copytree(os.path.join(HERE, 'scan'), os.path.join(OUT, 'scan'), dirs_exist_ok=True)   # the homework scanner, as it is
     wanted, written, warns = [], 0, []
     for i, (d, n) in enumerate(zip(DAYS, DAYS[1:])):
         k = i + 1

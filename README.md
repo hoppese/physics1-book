@@ -25,6 +25,8 @@ foundational skills, labs). Their practice problems, with answers and solutions,
   Bridges in Moodle stop a video for questions; when one does, the book page uses the same id with this plain tag.
   `<!--VIDEO:todo|Title-->` is one quiet "Video to come" line until the video is recorded. Never invent an id.
 - **Tests:** `python3 -m unittest discover tests` and `node --test tests/*.test.js`.
+- `scan/`: the homework scanner, published at https://hoppese.github.io/physics1-book/scan/. It runs in the student's browser and
+  sends nothing anywhere. A copy: its source is the private course repository (`scan/sync.py` there), so never edit it here.
 - `tools/`: the class schedule and the OpenStax table of contents (section titles and links only).
 
 Videos are linked from YouTube and OpenStax is shown in a frame from openstax.org; neither is copied here.
