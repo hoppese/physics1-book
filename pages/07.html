@@ -57,8 +57,8 @@
   <p><b>Example:</b> A carousel horse is 4.0 m from the center and goes around once every 8.0 s.</p>
   <p>\[ v = \dfrac{2\pi (4.0\ \text{m})}{8.0\ \text{s}} = 3.14\ \text{m/s} \qquad a_c = \dfrac{(3.14\ \text{m/s})^2}{4.0\ \text{m}} = 2.47\ \text{m/s}^2 \text{ toward the center} \]</p>
   <details class="calc"><summary>Calculus: where v²/r comes from</summary><div>
-    <p>On a circle, \( \vec r = (r\cos\omega t,\ r\sin\omega t) \) with \( \omega = \dfrac{v}{r} \). Differentiate twice:</p>
-    <p>\[ \vec v = (-r\omega\sin\omega t,\ r\omega\cos\omega t) \qquad \vec a = -\omega^2 \vec r \]</p>
+    <p>On a circle, \( \vec r = \langle r\cos\omega t,\ r\sin\omega t \rangle \) with \( \omega = \dfrac{v}{r} \). Differentiate twice:</p>
+    <p>\[ \vec v = \langle -r\omega\sin\omega t,\ r\omega\cos\omega t \rangle \qquad \vec a = -\omega^2 \vec r \]</p>
     <p>So \( \vec a \) points back toward the center, with magnitude \( \omega^2 r = \dfrac{v^2}{r} \).</p>
   </div></details>
   <!--VIDEO:todo|Relative velocity: whose point of view? (Seth, 3 minutes or less)-->

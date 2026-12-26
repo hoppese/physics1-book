@@ -249,9 +249,10 @@ document.addEventListener('click', (e) => {
   let dlg = d._dlg;
   if (!dlg) {
     dlg = d._dlg = document.createElement('dialog'); dlg.className = 'more-dlg';
-    const title = head ? head.textContent.replace(/[:.]\s*$/, '') : 'More';
+    const title = head ? head.textContent.replace(/[:.,]\s*$/, '') : 'More';
     dlg.innerHTML = '<form method="dialog"><button class="more-x" aria-label="Close">×</button></form><h3></h3><div class="more-body"></div>';
-    dlg.querySelector('h3').textContent = title; dlg.setAttribute('aria-label', title);
+    dlg.querySelector('h3').innerHTML = head ? head.innerHTML.replace(/[:.,]\s*$/, '') : title;   // (with its math: t² stays t²)
+    dlg.setAttribute('aria-label', title);
     const body = dlg.querySelector('.more-body'); [...d.children].forEach((c) => { if (c !== sm) body.appendChild(c); });
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
     document.body.appendChild(dlg);

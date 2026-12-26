@@ -34,18 +34,18 @@
   <p>Friday takes motion into a flat plane. The trick: a 2D motion is two 1D motions happening at once.</p>
   <h3>1. The idea</h3>
   <ul class="know">
-    <li>The <b>position</b> is a vector \( \vec r \) with components \( (x, y) \). The <b>displacement</b> is \( \Delta\vec r = (\Delta x, \Delta y) \).</li>
+    <li>The <b>position</b> is a vector \( \vec r = \langle x, y \rangle \). The <b>displacement</b> is \( \Delta\vec r = \langle \Delta x, \Delta y \rangle \).</li>
     <li><b>Average velocity</b> is the displacement over the time, one component at a time:
       \[ \vec v_\text{avg} = \dfrac{\Delta\vec r}{\Delta t} \qquad v_{x,\text{avg}} = \dfrac{\Delta x}{\Delta t} \qquad v_{y,\text{avg}} = \dfrac{\Delta y}{\Delta t} \]</li>
     <li>The velocity at each moment points along the path, the way the object is going.</li>
-    <li><b>Acceleration</b> is \( \vec a = \dfrac{\Delta\vec v}{\Delta t} \). The velocity can change in magnitude <b>or in direction</b>. Turning a corner at a steady speed is still accelerating.</li>
+    <li><b>Average acceleration</b> is \( \vec a_\text{avg} = \dfrac{\Delta\vec v}{\Delta t} \). The velocity can change in magnitude <b>or in direction</b>. Turning a corner at a steady speed is still accelerating.</li>
     <li><b>The x and y motions are independent.</b> Each one follows the 1D equations with its own \(a_x\) or \(a_y\). What happens sideways does not change what happens up and down.</li>
   </ul>
-  <p><b>Example:</b> A soccer ball goes from \( (3.0\ \text{m}, 2.0\ \text{m}) \) to \( (15.0\ \text{m}, 7.0\ \text{m}) \) in 2.5 s.</p>
-  <p>\[ \Delta\vec r = (12.0\ \text{m}, 5.0\ \text{m}) \qquad \vec v_\text{avg} = \left( \dfrac{12.0\ \text{m}}{2.5\ \text{s}}, \dfrac{5.0\ \text{m}}{2.5\ \text{s}} \right) = (4.8\ \text{m/s}, 2.0\ \text{m/s}) \]</p>
+  <p><b>Example:</b> A soccer ball goes from \( \langle 3.0, 2.0 \rangle \) m to \( \langle 15.0, 7.0 \rangle \) m in 2.5 s.</p>
+  <p>\[ \Delta\vec r = \langle 12.0, 5.0 \rangle\ \text{m} \qquad \vec v_\text{avg} = \dfrac{\langle 12.0, 5.0 \rangle\ \text{m}}{2.5\ \text{s}} = \langle 4.8, 2.0 \rangle\ \text{m/s} \]</p>
   <p>Its magnitude is \( \sqrt{(4.8\ \text{m/s})^2 + (2.0\ \text{m/s})^2} = 5.2\ \text{m/s} \).</p>
   <details class="calc"><summary>Calculus: velocity and acceleration as derivatives of a vector</summary><div>
-    <p>\[ \vec v = \dfrac{d\vec r}{dt} = \left( \dfrac{dx}{dt}, \dfrac{dy}{dt} \right) \qquad \vec a = \dfrac{d\vec v}{dt} = \left( \dfrac{dv_x}{dt}, \dfrac{dv_y}{dt} \right) \]</p>
+    <p>\[ \vec v = \dfrac{d\vec r}{dt} = \left\langle \dfrac{dx}{dt}, \dfrac{dy}{dt} \right\rangle \qquad \vec a = \dfrac{d\vec v}{dt} = \left\langle \dfrac{dv_x}{dt}, \dfrac{dv_y}{dt} \right\rangle \]</p>
     <p>Each component is differentiated on its own: that is the independence of x and y.</p>
   </div></details>
   <!--VIDEO:todo|2D kinematic motion with a spreadsheet (Seth, recorded: upload to YouTube)-->
@@ -73,7 +73,7 @@
   <ul>
     <li>Add vectors by adding components: \( R_x = A_x + B_x \), \( R_y = A_y + B_y \).</li>
     <li>Direction of a vector: \( \tan\theta = \dfrac{R_y}{R_x} \).</li>
-    <li>Velocity: \( \vec v = \dfrac{\Delta\vec r}{\Delta t} \). Acceleration: \( \vec a = \dfrac{\Delta\vec v}{\Delta t} \).</li>
+    <li>Average velocity: \( \vec v_\text{avg} = \dfrac{\Delta\vec r}{\Delta t} \). Average acceleration: \( \vec a_\text{avg} = \dfrac{\Delta\vec v}{\Delta t} \).</li>
     <li>The x and y motions are independent.</li>
   </ul>
 </section>

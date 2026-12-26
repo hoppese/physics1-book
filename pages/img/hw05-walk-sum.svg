@@ -6,7 +6,7 @@
 <line x1="60" y1="170" x2="202.4" y2="57.9" style="stroke:var(--key);fill:none;stroke-width:2.4;stroke-linecap:butt"/><path d="M208.5 53.1 L202 64.3 Q201.9 58.3 196.1 56.7Z" style="stroke:none;fill:var(--key)"/>
 <text x="131.7" y="195.9" class="mt" style="fill:var(--disp)">40 m east</text>
 <text x="257.3" y="113.5" class="mt" style="fill:var(--disp)">25 m</text>
-<text x="40.3" y="110.7" class="mt" style="fill:var(--key)"><tspan font-style="italic">R</tspan> = 35.0 m</text><path d="M43.2 94.5 H53.6" style="stroke:var(--bg);fill:none;stroke-width:4;stroke-linecap:round"/><path d="M43.2 94.5 H50.8" style="stroke:var(--key);fill:none;stroke-width:1.1"/><path d="M53.6 94.5 L48.9 96.9 Q50.4 94.5 48.9 92.2Z" style="stroke:none;fill:var(--key)"/>
+<text x="26.3" y="107.5" class="mt" style="fill:var(--key)"><tspan font-style="italic">R</tspan> = 35.0 m</text>
 <path d="M263 147.5 A26 26 0 0 0 250 170" style="stroke:var(--muted);fill:none;stroke-width:1.5"/><text x="224.1" y="153.6" class="mt" style="fill:var(--muted)">60°</text>
 <path d="M112 170 A52 52 0 0 0 101 138" style="stroke:var(--key);fill:none;stroke-width:1.5"/><text x="113.6" y="153" class="mt" style="fill:var(--key)">38°</text>
 <line x1="352" y1="64" x2="376.8" y2="64" style="stroke:var(--muted);fill:none;stroke-width:1.1;stroke-linecap:butt"/><path d="M382 64 L374 67.3 Q376.4 64 374 60.7Z" style="stroke:none;fill:var(--muted)"/>

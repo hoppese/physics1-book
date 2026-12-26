@@ -27,17 +27,21 @@
     <p>The first is the slope of the v–t line; the second is the area under it. The third combines them to get rid of \(t\).</p>
   </div></details>
   <details class="calc"><summary>Calculus: where the equations come from</summary><div>
-    <p>Start from a constant acceleration and integrate twice: \( v = v_0 + \displaystyle\int_0^t a\,dt' = v_0 + a t \), then \( x = x_0 + \displaystyle\int_0^t (v_0 + a t')\,dt' = x_0 + v_0 t + \tfrac12 a t^2 \). Eliminating \(t\) between them gives the third. The algebra version is the same thing drawn as the slope and the area of the v–t line.</p>
+    <p>Start from a constant acceleration and integrate twice:</p>
+    \[ v = v_0 + \int_0^t a\,dt' = v_0 + a t \]
+    \[ x = x_0 + \int_0^t (v_0 + a t')\,dt' \]
+    \[ x = x_0 + v_0 t + \tfrac12 a t^2 \]
+    <p>Eliminating \(t\) between them gives the third. The algebra version is the same thing drawn as the slope and the area of the v–t line.</p>
   </div></details>
   <p><b>Example:</b> A car moving at 15 m/s brakes steadily at 5.0 m/s². How far does it go before it stops?</p>
   <p>No time is given or asked for, so use the third equation:
     \( 0 = (15\ \text{m/s})^2 + 2\,(-5.0\ \text{m/s}^2)\,\Delta x \), and \( \Delta x = \dfrac{225\ \text{m}^2/\text{s}^2}{10\ \text{m/s}^2} = 22.5\ \text{m} \).</p>
   <!--VIDEO:todo|Choosing the right constant-acceleration equation (Seth, 3 minutes or less)-->
   <h3>Try it (not graded)</h3>
-  <!--SIM:motion-lab?activity=cars&stage=2-->
+  <!--SIM:motion-lab?activity=cars&predict=1&stage=2-->
   <ol class="steps">
     <li>You are on <b>Two cars, one road</b> with <b>Police chase</b> chosen: police car A starts from rest as speeder B passes 30 m ahead.</li>
-    <li>Predict when and where A catches B, and write it down. The <b>When and where they meet</b> box gives the answer, so do not look at it yet.</li>
+    <li>Predict when and where A catches B, and write it down. The <b>When and where they meet</b> box stays empty until you run it.</li>
     <li>Press <b>▶ Run</b>. Where do the two x–t graphs cross? Does that match your prediction?</li>
     <li>In the menu that says <b>Police chase</b>, choose <b>Just miss the bus</b> and run it. How do the graphs show the runner never catches it?</li>
   </ol>

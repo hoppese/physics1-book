@@ -117,7 +117,7 @@ def hw05_walk_sum():
     fig.add(a, b, r)
     fig.add(fig.math(ox + 20 * s, oy + 20, '40 m east', 'middle', 'disp', valign='middle'),
             fig.math((bx + ex) / 2 + 34, (by + ey) / 2 - 4, '25 m', 'middle', 'disp', valign='middle'),
-            fig.math((ox + ex) / 2 - 52, (oy + ey) / 2 - 10, '\\vec{R} = 35.0 m', 'middle', 'key', valign='middle'),
+            fig.math((ox + ex) / 2 - 66, (oy + ey) / 2 - 10, 'R = 35.0 m', 'middle', 'key', valign='middle'),
             fig.angle(bx, by, 26, 120, 180, '60°', 'muted'),
             fig.angle(ox, oy, 52, 0, 38, '38°'))
     # compass: x east, y north (as the text sets them)
@@ -164,7 +164,7 @@ def hw07_kick():
     fig.add(fig.components(x0, y0, 30, 20 * vs, 'vel', None, angle_label='30°'))
     tx, ty = p.pos(10.0 / 9.8)
     lx, ly = p.pos(20.4 / 9.8)
-    fig.add(fig.math(112, 52, '\\vec{v}_0 = 20 m/s', 'end', 'vel', valign='middle'),
+    fig.add(fig.math(112, 52, 'v_0 = 20 m/s', 'end', 'vel', valign='middle'),
             fig.math(x0 + 17.3 * vs / 2, y0 + 26, 'v_{0 x} = 17.3 m/s', 'middle', 'vel', valign='middle'),
             fig.math(x0 + 17.3 * vs + 8, y0 - 28, 'v_{0 y} = 10.0 m/s', 'start', 'vel', valign='middle'),
             fig.dot(tx, ty, 4), fig.text(tx + 10, ty - 10, 't = 1.02 s', 'ds', 'start'),
@@ -193,9 +193,9 @@ def hw08_boat_aim():
     fig.add(b, rv, sm)
     fig.add(fig.angle(ox, oy, 38, 90, 120),
             fig.math(ox - 24, oy - 24, 'φ = 30°', 'end', 'key', valign='middle'),
-            fig.math(ox - 52, oy - 70, '\\vec{v}_{boat} = 4.0 m/s', 'end', 'vel', valign='middle'),
-            fig.math(b.tip[0] + k, b.tip[1] - 17, '\\vec{v}_{river} = 2.0 m/s', 'middle', 'vel', valign='middle'),
-            fig.math(ox + 14, oy - 59, '\\vec{v}_{across} = 3.46 m/s', 'start', 'key', valign='middle'))
+            fig.math(ox - 72, oy - 70, 'v_{boat} = 4.0 m/s', 'end', 'vel', valign='middle'),
+            fig.math(b.tip[0] + k, b.tip[1] - 17, 'v_{river} = 2.0 m/s', 'middle', 'vel', valign='middle'),
+            fig.math(ox + 14, oy - 59, 'v_{across} = 3.46 m/s', 'start', 'key', valign='middle'))
     return fig
 
 
