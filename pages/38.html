@@ -5,13 +5,20 @@
      There is no fluids sim: "Prep" uses a predict-first kitchen experiment and asks for a game. Momentum Bench preset pluto checked in tools/momentum-lab. -->
 <section id="back">
   <h2>Practice: gravity comes with you</h2>
-  <p>This week gravity pulls on every drop of water and every bit of air. That weight is where pressure comes from.</p>
+  <p>Gravity pulls on every drop of water and every bit of air. That weight is where pressure comes from.</p>
   <ul class="know">
     <li>Gravity pulls on every mass: \( F = \dfrac{G\,m_1 m_2}{r^2} \), which near the ground is just \(mg\).</li>
-    <li>Two bodies in orbit both go around their shared center of mass, with equal and opposite pulls.</li>
+    <li>Two bodies in orbit both go around their shared center of mass, with equal and opposite pulls. Measured from the center of body 1, that point is at
+      \[ x_\text{CoM} = \dfrac{m_2\,d}{m_1 + m_2} \]
+      with \(d\) the distance between the two centers.</li>
+    <li>Each body goes once around its own circle in one period \(T\). Its circle’s radius is its distance from the center of mass, and its speed is \( v = \dfrac{2\pi r}{T} \).</li>
     <li>Newton’s laws still hold for every drop of a fluid. A drop at rest has zero net force on it.</li>
   </ul>
-  <!--VIDEO:todo|From planets to puddles: gravity makes pressure (Seth, 3 minutes or less)-->
+  <p><b>Example:</b> Two stars, \(6.0\times10^{30}\) kg and \(2.0\times10^{30}\) kg, are \(8.4\times10^{10}\) m apart and go around once every 77 days (\(6.65\times10^{6}\) s). How fast does the <b>lighter</b> one move?</p>
+  <p>From the heavier star, the center of mass is</p>
+  <p>\[ x_\text{CoM} = \dfrac{(2.0\times10^{30}\ \text{kg})(8.4\times10^{10}\ \text{m})}{8.0\times10^{30}\ \text{kg}} = 2.1\times10^{10}\ \text{m} \]</p>
+  <p>away. So the lighter star’s circle has radius \( 8.4\times10^{10}\ \text{m} - 2.1\times10^{10}\ \text{m} = 6.3\times10^{10}\ \text{m} \):</p>
+  <p>\[ v = \dfrac{2\pi\,(6.3\times10^{10}\ \text{m})}{6.65\times10^{6}\ \text{s}} = 6.0\times10^{4}\ \text{m/s} \]</p>
   <h3>Try it (not graded): Pluto wobbles</h3>
   <!--SIM:momentum-lab?mode=space&preset=pluto-->
   <ol class="steps">
@@ -19,6 +26,7 @@
     <li>Predict where their center of mass is: how far from Pluto’s center? Pluto’s radius is 1190 km. Is the point inside Pluto?</li>
     <li>The <b>center of mass</b> marker is already on. Is it inside Pluto? (Press <b>+</b> a few times to look closer.) Then press <b>▶ Run</b> and watch Pluto itself. What does it circle?</li>
   </ol>
+  <!--VIDEO:todo|From planets to puddles: gravity makes pressure (Seth, 3 minutes or less)-->
   <p class="moodle-note">In Moodle, <b>questions 1–2</b> are light review: Pluto and Charon’s center of mass, and which idea explains a spinning skater.</p>
 </section>
 

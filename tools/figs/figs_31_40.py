@@ -289,7 +289,7 @@ def hw40_leaky_bottle():
     the counter, the jet leaving sideways. Set-up only: where it lands is the student's prediction, so the jet is
     drawn only as it leaves and the landing distance is a question mark. Class small."""
     fig = kit.Fig('hw40-leaky-bottle', 300, 270,
-                  'A plastic bottle standing on a box on a counter. The water surface is 10 cm above a small hole in '
+                  'An open plastic bottle, with no cap, standing on a box on a counter. The water surface is 10 cm above a small hole in '
                   'the side, and the hole is 20 cm above the counter. Water leaves the hole sideways; a cup on the '
                   'counter marks the guess for where it lands, at a distance marked with a question mark.')
     cy = 238                               # the counter
@@ -299,12 +299,11 @@ def hw40_leaky_bottle():
     bl, br, bb = 108, 164, cy - 46         # bottle left, right, bottom (on the box)
     fig.add(fig.ground(8, 292, cy),
             fig.rect(92, bb, 92, 46, 'woodline', 'wood', 1.3, 2))
-    bottle = (f'M{bl} {bb} L{bl} {wy - 26} Q{bl} {wy - 44} {bl + 16} {wy - 52} L{bl + 18} {wy - 66} L{br - 18} {wy - 66} '
-              f'L{br - 16} {wy - 52} Q{br} {wy - 44} {br} {wy - 26} L{br} {bb} Z')
+    bottle = (f'M{br - 18} {wy - 66} L{br - 16} {wy - 52} Q{br} {wy - 44} {br} {wy - 26} L{br} {bb} '
+              f'L{bl} {bb} L{bl} {wy - 26} Q{bl} {wy - 44} {bl + 16} {wy - 52} L{bl + 18} {wy - 66}')   # open at the top
     fig.add(_fill(fig, f'M{bl} {wy} L{br} {wy} L{br} {bb} L{bl} {bb} Z', 'glass', 1),
             fig.line(bl, wy, br, wy, 'vel', 1.4),
-            fig.path(bottle, 'edge', None, 1.5),
-            fig.rect(bl + 16, wy - 72, br - bl - 32, 7, 'edge', 'metal', 1.2, 1.5))
+            fig.path(bottle, 'edge', None, 1.5))     # no cap: a capped bottle stops flowing (Bridge 38)
     fig.keepout(bl, wy - 72, br, bb)
     # the jet as it leaves, its velocity, and a cup where you guess it lands
     jet = f'M{br} {hy} Q{br + 26} {hy} {br + 40} {hy + 14}'

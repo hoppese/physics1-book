@@ -174,7 +174,7 @@ def hw25_landing_graph():
     in 0.010 s with an average force of 31 kN, bent knees in 0.20 s with 1.5 kN. Drawn to scale on a force-time
     graph: a tall thin spike and a long low strip, the same area (the same change in momentum). Class medium."""
     fig = kit.Fig('hw25-landing-graph', 440, 262,
-                  'A graph of average force in kilonewtons against time in seconds. Stiff legs: a tall, thin '
+                  'A graph of average net force in kilonewtons against time in seconds. Stiff legs: a tall, thin '
                   'rectangle, 31 kN high and 0.010 s wide. Bent knees: a long, low rectangle, 1.5 kN high and '
                   '0.20 s wide. The two rectangles have the same area.')
     ax = kit.Axes(fig, 62, 34, 300, 186, (0, 0.25), (0, 35), 0.05, 10, xtitle=('t', 's'), ytitle=('F', 'kN'))
