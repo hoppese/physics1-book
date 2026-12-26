@@ -204,6 +204,41 @@
     return items;
   }
 
+  // Makes the photos inside a PDF smaller (at most `long` pixels, about 180 to the inch on letter paper) by redrawing
+  // them. Only ordinary JPEG pictures are touched; typed text, pen strokes and everything unusual stay as they are.
+  // Browser only.
+  async function shrinkPictures(PDFLib, doc, long) {
+    long = long || 1900;
+    var N = PDFLib.PDFName, of = function (s) { return N.of(s); }, ctx = doc.context, all = ctx.enumerateIndirectObjects(), n = 0;
+    for (var i = 0; i < all.length; i++) {
+      var o = all[i][1], d = o && o.dict; if (!(o instanceof PDFLib.PDFRawStream) || d.lookup(of('Subtype')) !== of('Image')) continue;
+      try {
+        var f = d.lookup(of('Filter')); if (f instanceof PDFLib.PDFArray) f = f.size() === 1 ? f.lookup(0) : null;
+        var cs = d.lookup(of('ColorSpace')), icc = cs instanceof PDFLib.PDFArray && cs.lookup(0) === of('ICCBased') ? cs.lookup(1).dict.lookup(of('N')).asNumber() : 0;
+        if (f !== of('DCTDecode') || d.lookup(of('ImageMask')) || d.lookup(of('Mask')) || d.lookup(of('Decode')) || !(cs === of('DeviceRGB') || cs === of('DeviceGray') || icc === 3 || icc === 1)) continue;
+        var bytes = o.getContents(), im = new Image(), u = URL.createObjectURL(new Blob([withoutExif(bytes)], { type: 'image/jpeg' })), c = document.createElement('canvas'), blob;
+        try {
+          im.src = u; await im.decode();
+          var k = Math.min(1, long / Math.max(im.naturalWidth, im.naturalHeight)); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+          var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+          blob = await new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.72); });
+          if (!blob || blob.size > bytes.length * 0.9) continue;
+          d.set(of('Width'), ctx.obj(c.width)); d.set(of('Height'), ctx.obj(c.height)); d.set(of('BitsPerComponent'), ctx.obj(8)); d.set(of('ColorSpace'), of('DeviceRGB')); d.set(of('Filter'), of('DCTDecode')); d.delete(of('DecodeParms'));
+          ctx.assign(all[i][0], PDFLib.PDFRawStream.of(d, new Uint8Array(await blob.arrayBuffer()))); n++;
+        } finally { URL.revokeObjectURL(u); im.src = ''; c.width = c.height = 0; }
+      } catch (e) { /* this picture stays as it was */ }
+    }
+    return n;
+  }
+  // A PDF ignores the camera's "turn me" tag inside a JPEG but a browser obeys it, so the tag is cut out first.
+  function withoutExif(b) {
+    var parts = [b.subarray(0, 2)], i = 2;
+    while (i + 4 < b.length && b[i] === 0xFF && b[i + 1] !== 0xDA) { var len = 2 + b[i + 2] * 256 + b[i + 3]; if (b[i + 1] !== 0xE1) parts.push(b.subarray(i, i + len)); i += len; }
+    parts.push(b.subarray(i));
+    var out = new Uint8Array(parts.reduce(function (s, p) { return s + p.length; }, 0)), at = 0;
+    parts.forEach(function (p) { out.set(p, at); at += p.length; }); return out;
+  }
+
   // ---------- Drawing ----------
   function drawItem(PDFLib, page, it) {
     var pl = placement(it.W, it.H, it.rot), deg = PDFLib.degrees(pl.ccw);
@@ -266,7 +301,7 @@
   }
 
   var api = { LETTER: LETTER, HEADER: HEADER, BOTTOM: BOTTOM, MAKER: MAKER, contentBox: contentBox, placement: placement, pieceCount: pieceCount, pieces: pieces,
-    safeText: safeText, openPdf: openPdf, pdfItems: pdfItems, drawItem: drawItem, makeFonts: makeFonts, fitText: fitText, namePicture: namePicture, drawHeader: drawHeader };
+    safeText: safeText, openPdf: openPdf, pdfItems: pdfItems, shrinkPictures: shrinkPictures, withoutExif: withoutExif, drawItem: drawItem, makeFonts: makeFonts, fitText: fitText, namePicture: namePicture, drawHeader: drawHeader };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PdfPages = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -1,6 +1,7 @@
 // pipeline.js: from a phone photo of a page to a flat, clean page. Plain arithmetic on arrays: no library, no page,
 // no network, so node can test it. Pictures are { w, h, data } with data = RGBA bytes (canvas ImageData shape).
-//   findPage(img)             -> { corners: [TL, TR, BR, BL] in pixels, sure: true|false, score }
+//   findPage(img)             -> { corners: [TL, TR, BR, BL] in pixels, sure: true|false, score, why: [reasons to have a look] }
+//                                why: 'edges' not found well; 'two' sheets; 'desk' inside the outline; 'shape' unlike a sheet of paper
 //   pageShape(corners, w, h)  -> width / height of the real sheet (snapped to letter paper when it is close)
 //   flatten(img, corners, W, H, color) -> the page seen face on: gray { w, h, data: one byte each }, or RGBA
 //   clean(gray, style)        -> gray: shadows removed, paper white, pencil darkened ('gray' or 'bw')
@@ -105,6 +106,11 @@ function sideSupport(G, p, q, line, strong) {
 }
 
 export function findPage(img) {
+  const r = lookTwice(img), shape = pageShape(r.corners, img.w, img.h), long = Math.min(shape, 1 / shape);
+  r.why = [!r.sure && 'edges', r.two && 'two', (r.inner > 0.25 || r.gap > 0.045) && 'desk', r.sure && (long < 0.66 || long > 0.88) && 'shape'].filter(Boolean);
+  return r;
+}
+function lookTwice(img) {
   const a = search(img, 4, STRONG);
   if (a.sure) return a;
   // White paper on a white desk: the only sign of the edge is its own thin shadow, which the first look wipes out
@@ -139,7 +145,7 @@ function search(img, wipe, strong) {
     found.push([{ c: 1, s: 0, rho: 0, frame: true }, { c: 0, s: 1, rho: 0, frame: true }, { c: -1, s: 0, rho: -(w - 1), frame: true }, { c: 0, s: -1, rho: -(h - 1), frame: true }][side]);
     return found;
   });
-  let best = null;
+  let best = null; const good = [];
   const mx = w * 0.04, my = h * 0.04, inside = (p) => p && p[0] >= -mx && p[1] >= -my && p[0] <= w - 1 + mx && p[1] <= h - 1 + my;
   const corner = (A, B) => A.map((a) => B.map((b) => { const p = meet(a, b); return inside(p) ? p : null; }));
   const [Ls, Ts, Rs, Bs] = lines, LT = corner(Ls, Ts), RT = corner(Rs, Ts), RB = corner(Rs, Bs), LB = corner(Ls, Bs);
@@ -153,16 +159,55 @@ function search(img, wipe, strong) {
         if (area < 0.12 || !goodShape(q) || !!t.frame + !!r.frame + !!b.frame + !!l.frame > 2) return;
         const s = [sideSupport(G, tl, tr, t, strong), sideSupport(G, tr, br, r, strong), sideSupport(G, br, bl, b, strong), sideSupport(G, bl, tl, l, strong)];
         const low = Math.min(...s), mean = (s[0] + s[1] + s[2] + s[3]) / 4, score = (0.6 * mean + 0.4 * low) * Math.pow(area, 0.22);
-        if (!best || score > best.score) best = { score, low, mean, q, L: [t, r, b, l] };
+        if (low > 0.42 && mean > 0.6) good.push({ q, area });
+        if (!best || score > best.score) best = { score, low, mean, s, q, L: [t, r, b, l] };
       });
     });
   }));
-  if (!best || best.mean < 0.3) {
-    const a = 0.02;
-    return { sure: false, score: best ? best.score : 0, corners: [[a, a], [1 - a, a], [1 - a, 1 - a], [a, 1 - a]].map(([x, y]) => [x * (img.w - 1), y * (img.h - 1)]) };
+  // No edges to be seen: most likely the paper fills the picture, so nothing is cut away.
+  if (!best || best.mean < 0.3) return { sure: false, score: best ? best.score : 0, corners: wholePicture(img.w, img.h) };
+  // A side that is hardly there is not trusted to cut anything off: it moves out to the edge of the picture.
+  if (best.low <= 0.42 || best.mean <= 0.6) {
+    const rim = lines.map((l) => l[l.length - 1]), side = [1, 2, 3, 0].map((k, i) => (best.s[i] < 0.42 ? rim[k] : best.L[i]));
+    const q = [meet(side[3], side[0]), meet(side[0], side[1]), meet(side[1], side[2]), meet(side[2], side[3])].map((p) => p && [clamp(p[0], 0, w - 1), clamp(p[1], 0, h - 1)]);
+    if (q.every(Boolean) && goodShape(q)) { best.q = q; best.L = side; }
   }
   const q = refine(img, best.q.map(([x, y]) => [(x + 0.5) / w, (y + 0.5) / h]), best.L.map((l) => !!l.frame), wipe === 1 ? 2 : 7);
-  return { corners: q.map(([x, y]) => [clamp(x * img.w, 0, img.w - 1), clamp(y * img.h, 0, img.h - 1)]), sure: best.low > 0.42 && best.mean > 0.6, score: best.score };
+  return { corners: q.map(([x, y]) => [clamp(x * img.w, 0, img.w - 1), clamp(y * img.h, 0, img.h - 1)]), sure: best.low > 0.42 && best.mean > 0.6, score: best.score, two: twoSheets(good), inner: innerEdge(G, best.q, lines, strong), gap: Math.max(...best.L.map((l, i) => bareStretch(G, best.q[i], best.q[(i + 1) % 4], l, strong))) };
+}
+/** The longest part of a side with no paper edge under it. */
+function bareStretch(G, p, q, line, strong) {
+  if (line.frame) return 0;
+  const { w, h, gx, gy } = G, N = 60; let run = 0, most = 0;
+  for (let k = 2; k < N - 2; k++) {
+    const x = p[0] + ((q[0] - p[0]) * k) / N, y = p[1] + ((q[1] - p[1]) * k) / N; let g = 0;
+    for (let o = -4; o <= 4; o++) { const xx = Math.round(x + o * line.c), yy = Math.round(y + o * line.s); if (xx > 0 && yy > 0 && xx < w - 1 && yy < h - 1) g = Math.max(g, gx[yy * w + xx] * line.c + gy[yy * w + xx] * line.s); }
+    if (g < 0.35 * strong) most = Math.max(most, ++run / N); else run = 0;
+  }
+  return most;
+}
+export const wholePicture = (w, h) => [[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]];
+
+/** Two well-outlined sheets lying beside each other: the middle of each is outside the other. */
+function twoSheets(good) {
+  const mid = (q) => [0, 1].map((k) => (q[0][k] + q[1][k] + q[2][k] + q[3][k]) / 4), big = Math.max(0, ...good.map((g) => g.area)), list = good.filter((g) => g.area > 0.25 * big).map((g) => ({ q: g.q, m: mid(g.q) }));
+  return list.some((a, i) => list.slice(i + 1).some((b) => !within(a.m, b.q, 0) && !within(b.m, a.q, 0)));
+}
+const within = ([x, y], q, gap) => q.every((p, i) => { const n = q[(i + 1) % 4], dx = n[0] - p[0], dy = n[1] - p[1]; return dx * (y - p[1]) - dy * (x - p[0]) > gap * Math.hypot(dx, dy); });
+/** The longest straight, strong edge that runs inside the outline, as a part of the page's width: another sheet, or desk. */
+function innerEdge(G, q, lines, strong) {
+  const { w, h, gx, gy } = G, across = Math.min(Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1])), gap = 0.035 * across;
+  let most = 0;
+  for (const l of lines.flat()) {
+    if (l.frame) continue;
+    const L = Math.hypot(w, h); let run = 0, miss = 0;
+    for (let t = -L; t <= L; t++) {
+      const x = l.c * l.rho - l.s * t, y = l.s * l.rho + l.c * t; let g = 0;
+      if (x > 1 && y > 1 && x < w - 2 && y < h - 2 && within([x, y], q, gap)) for (let o = -2; o <= 2; o++) { const i = Math.round(y + o * l.s) * w + Math.round(x + o * l.c); g = Math.max(g, gx[i] * l.c + gy[i] * l.s || 0); }
+      if (g > strong) { run++; miss = 0; most = Math.max(most, run); } else if (++miss > 3) run = 0;
+    }
+  }
+  return most / across;
 }
 
 // Second look at higher resolution: along each side, find the steepest point near the first guess and fit a line.
@@ -204,12 +249,12 @@ function refine(img, q, frame, wipe) {
 }
 
 export function quadArea(q) { let a = 0; for (let i = 0; i < 4; i++) { const p = q[i], n = q[(i + 1) % 4]; a += p[0] * n[1] - n[0] * p[1]; } return Math.abs(a) / 2; }
-/** Four corners in order, bending the same way at each, no angle sharper than 40 degrees. */
-export function goodShape(q) {
+/** Four corners in order, bending the same way at each, no angle sharper than 40 degrees (or whatever sine is asked for). */
+export function goodShape(q, least = 0.64) {
   for (let i = 0; i < 4; i++) {
     const p = q[(i + 3) % 4], c = q[i], n = q[(i + 1) % 4], ax = c[0] - p[0], ay = c[1] - p[1], bx = n[0] - c[0], by = n[1] - c[1];
     const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
-    if (la < 8 || lb < 8 || (ax * by - ay * bx) / (la * lb) < 0.64) return false;
+    if (la < 8 || lb < 8 || (ax * by - ay * bx) / (la * lb) < least) return false;
   }
   return true;
 }
@@ -260,7 +305,7 @@ export function flatten(img, corners, W, H, color = false) {
 /* ---------- cleaning ---------- */
 /** Divides by the brightness of the bare paper around each spot (which removes shadows), then stretches the contrast.
  *  'gray' keeps the shades of a pencil; 'bw' pushes almost everything to black or white. */
-export function clean(gray, style = 'gray') {
+export function clean(gray, style = 'gray', trim = true) {
   const { w, h, data } = gray, B = 8, bw = Math.ceil(w / B), bh = Math.ceil(h / B), pa = new Float32Array(bw * bh);
   // the bright end of each 8 x 8 block (its third brightest of 16 samples, so a speck of glare does not count)
   const v = new Array(16);
@@ -291,7 +336,7 @@ export function clean(gray, style = 'gray') {
   const white = clamp((mode - 2.8 * grain) / 256, 0.74, 0.93);
   const black = style === 'bw' ? white - 0.2 : clamp(ink, 0.3, white - 0.3), pow = style === 'bw' ? 1 : 1.5;
   const lut = new Uint8ClampedArray(1025); for (let i = 0; i <= 1024; i++) lut[i] = 255 * Math.pow(clamp((i / 512 - black) / (white - black), 0, 1), pow);
-  const out = new Uint8ClampedArray(w * h).fill(255), rim = Math.round(w * 0.006);   // the outer millimeter is desk or paper edge: left white
+  const out = new Uint8ClampedArray(w * h).fill(255), rim = trim ? Math.round(w * 0.006) : 1;   // the outer millimeter is desk or paper edge: left white (not when the outline is the whole picture)
   for (let y = rim; y < h - rim; y++) for (let x = rim; x < w - rim; x++) {
     // a light smoothing (center counts 4, neighbors 1 each) takes the edge off camera noise
     const i = y * w + x, l = x ? m[i - 1] : m[i], r = x < w - 1 ? m[i + 1] : m[i], u = y ? m[i - w] : m[i], d = y < h - 1 ? m[i + w] : m[i];

@@ -26,6 +26,16 @@ export function readLink(hash) {
   const q = new URLSearchParams(String(hash || '').replace(/^#/, '')), m = q.get('m') || '';
   return { title: tidy(q.get('t')), code: tidy(q.get('f'), 20).replace(/[^\w-]/g, ''), last: tidy(q.get('l')), first: tidy(q.get('g')), due: tidy(q.get('d')), cmid: /^\d{1,9}$/.test(m) ? m : '' };
 }
+/** What the assignment is called in Moodle's list: "Written Homework 3" is "Written HW 3" there. */
+export const moodleName = (title) => String(title || '').replace(/^Written Homework (?=\d+$)/, 'Written HW ');
+/** What a chosen file is, by its type and its ending. A file that says nothing is tried as a photo. */
+export function fileSort({ name = '', type = '' }) {
+  if (/pdf$/i.test(type) || /\.pdf$/i.test(name)) return 'pdf';
+  if (/^image\//i.test(type) || /\.(jpe?g|png|hei[cf]|webp|gif|bmp|tiff?|avif)$/i.test(name)) return 'photo';
+  return type || /\.\w+$/.test(name) ? 'other' : 'photo';
+}
+/** The sentence for a file the scanner cannot take. */
+export const notUsable = (name) => `${name} is not a photo or a PDF.` + (/\.(docx?|pages|odt|rtf|pptx?|key|xlsx?|numbers)$/i.test(name) ? ' Export it as a PDF, then choose that.' : ' Choose photos of your pages, or a PDF.');
 const plain = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 /** RiveraAna-WH03.pdf */
 export function fileName({ last, first, code, title }) { return `${plain(last) + plain(first) || 'Homework'}-${code || plain(title) || 'Homework'}.pdf`; }
