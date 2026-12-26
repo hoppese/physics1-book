@@ -441,6 +441,7 @@ HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><
          '<p>Each problem is graded on its physics, out of its own points. The five skills are graded once for the whole set: the first time you miss a skill costs 1 point, '
          'and later slips of the same kind are circled but cost nothing more.</p>'
          '<p>Writing never costs more than 4 of the set’s 15 points, and a problem you honestly try never scores below half a point.</p></div></details>')
+HOWTO_STUDY = HOWTO[:HOWTO.index('<p>Each problem is graded')] + '</div></details>'   # test practice is not graded: the skills without the points
 def written_set(k, nn):
     """<!--WRITTEN:NN--> -> the week's written homework (pages/written/NN.html), the whole set on every Bridge of the
     week, as cards: one column for each class day, a card for each problem (its number, title and points). A click on a
@@ -473,16 +474,18 @@ def written_set(k, nn):
             note = f'<p class="wnote">This one is for after {day}\'s class. You can start it now if you like.</p>' if late else ''
             views += f'<article class="wprob" id="wp-{N}-{n}">{body.strip()}{note}</article>'
         cols += '</div>'
-    if study:
-        top = f'<h3 id="written-{N}">Test practice from written homework {N}</h3>{about}<p>Choose a problem to read it.</p>'
+    if study:   # (nothing here is graded: only the five skills, not the points; and why the numbers do not start at 1)
+        first = min((int(x) for x in re.findall(r'class="wcard" data-p="\d+-(\d+)"', cols)), default=1)
+        before = f' Problems 1 to {first - 1} were the homework you turned in.' if first > 2 else ''
+        top = f'<h3 id="written-{N}">Test practice from written homework {N}</h3>{about}<p>Choose a problem to read it.{before}</p>'
     else:
-        note = (' The grayed problems are for after ' + ' and '.join(later) + "'s class." if later else ' Every problem is open now.')
+        note = (' The grayed problems are for after ' + ' and '.join(d + "'s" for d in later) + (' class.' if len(later) == 1 else ' classes.') + ' You can start them early.' if later else ' Every problem is open now.')
         top = (f'<h3 id="written-{N}">Written homework {N}</h3><p class="moodle-note">Due <b>{esc(html.unescape(m.group(2)))}</b>, on paper or as a PDF: '
                f'{m.group(3)} points for the whole set. Choose a problem to read it.{note}{elsewhere}</p>')
     # where to hand it in: the Bridges fill this block with a QR code or a button that carries the student's name
     hand = '' if study else (f'<div class="handin" data-set="{N}" data-due="{esc(html.unescape(m.group(2)))}" data-scan="{SCAN}"><h4>Hand it in</h4>'
                              f'<p>On paper in class, or as a PDF in Written HW {N} in Moodle. <a href="{SCAN}" target="_blank" rel="noopener">Scan my pages</a></p></div>')
-    return f'<div class="written">{top}{said}{HOWTO}<div class="wgrid">{cols}</div><div class="wview">{views}</div>{hand}</div>'
+    return f'<div class="written">{top}{said}{HOWTO_STUDY if study else HOWTO}<div class="wgrid">{cols}</div><div class="wview">{views}</div>{hand}</div>'
 
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
