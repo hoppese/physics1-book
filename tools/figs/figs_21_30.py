@@ -45,7 +45,8 @@ def hw21_crate_push():
     fig = kit.Fig('hw21-crate-push', 440, 236,
                   'Left: a crate of mass 4.0 kg on a floor with μ_k = 0.30, and a dashed outline of where it ends up, '
                   '2.0 m to the right. Right: its free-body diagram: the push F_push to the right, kinetic friction '
-                  'f_k to the left, about half as long, and the normal force F_N up and gravity F_G down, equal.')
+                  'f_k to the left, about half as long, and the normal force F_N up and gravity F_G down, equal. Beside it, the net '
+                  'force F_net, to the right.')
     fig.add(fig.panels(('The crate slides 2.0 m', 'The crate'), splits=[262], y=18, top=36, bottom=222))
     gy, sx, ex, bw, bh = 168, 62, 202, 52, 42       # 2.0 m = 140 units
     fig.add(fig.ground(14, 250, gy))
@@ -59,6 +60,7 @@ def hw21_crate_push():
     k = 1.5                                   # units per newton
     fig.add(fig.fbd(340, 128, [('\\vec{F}_N', 90, 39.2 * k), ('\\vec{F}_G', 270, 39.2 * k),
                                ('\\vec{F}_push', 0, 25 * k), ('\\vec{f}_k', 180, 11.8 * k)]))
+    fig.add(fig.net(382, 194, 0, 13.2 * k + 8, 'force', '\\vec{F}_net'))
     fig.add(fig.note(x=256, y=228))           # the sketch is not to scale; the diagram is
     return fig.save()
 

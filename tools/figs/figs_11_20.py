@@ -19,7 +19,7 @@ def hw11_sled():
     fig = kit.Fig('hw11-sled', 440, 250,
                   'Left: a 25 kg wooden sled on steel runners, on smooth ice, pulled to the right by a horizontal rope with 60 N. Right: its '
                   'free-body diagram: the normal force F_N up and the force of gravity F_G down, equal in length, and '
-                  'a shorter tension F_T pointing right. The acceleration is drawn beside it, also to the right.')
+                  'a shorter tension F_T pointing right. The acceleration and the net force F_net are drawn beside it, also to the right.')
     fig.add(fig.panels(('The sled on ice', 'Its free-body diagram'), splits=[250], y=18, top=36, bottom=236))
     gy = 176
     fig.add(fig.rect(16, gy, 220, 7, None, 'glass', 0), fig.line(16, gy, 236, gy, 'edge', 1.3, cap='butt'))   # ice
@@ -39,6 +39,7 @@ def hw11_sled():
     k = 0.3                                       # units per newton
     fig.add(fig.fbd(330, 130, [('\\vec{F}_N', 90, 245 * k), ('\\vec{F}_G', 270, 245 * k), ('\\vec{F}_T', 0, 60 * k)],
                     beside=[('\\vec{a}', 0, 40, 'acc')], beside_at=(404, 74)))
+    fig.add(fig.net(384, 194, 0, 40, 'force', '\\vec{F}_net'))
     fig.add(fig.note(x=240, y=242))
     return fig.save()
 
@@ -54,7 +55,7 @@ def hw14_ramp_block():
                   'diagram on tilted axes, x along the slope and y across it. The force of gravity F_G points straight '
                   'down; dashed lines split it into F_G sin θ down the slope and F_G cos θ into the slope. The '
                   'normal force F_N points out of the slope, as long as F_G cos θ, and static friction f_s points '
-                  'up the slope, as long as F_G sin θ.')
+                  'up the slope, as long as F_G sin θ. Beside it: F_net = 0.')
     fig.add(fig.panels(('At rest on a ramp', 'Its free-body diagram'), splits=[196], y=18, top=36, bottom=258))
     th = 30
     ramp = fig.incline(22, 218, 150, th, 'θ', ground_ext=(10, 16))
@@ -77,6 +78,7 @@ def hw14_ramp_block():
     fig.add(fig.angle(cx, cy, 40, 270, 270 + th, 'θ', lr=54))
     fig.add(fig.math(cx - 30, p1[1] + 24, 'F_G sin θ', 'end', 'force', 16),
             fig.math(p2[0] + 12, p2[1] + 10, 'F_G cos θ', 'start', 'force', 16))
+    fig.add(fig.math(424, 246, '\\vec{F}_net = 0', 'middle', 'force'))
     return fig.save()
 
 
@@ -90,18 +92,19 @@ def hw14_falling():
                   'Three free-body diagrams of a falling object, each with the force of gravity F_G pointing down. '
                   'Just let go: no drag, and the acceleration points down. Speeding up: an upward drag force D, '
                   'shorter than F_G, and a smaller acceleration. At terminal speed: D as long as F_G, and no '
-                  'acceleration.')
+                  'acceleration. Beside each, the net force F_net: down, then down but shorter, then zero.')
     fig.add(fig.panels(('Just let go', 'Speeding up', 'Terminal speed'), splits=[140, 280], y=18, top=36, bottom=228))
     G, y0 = 80, 128
     for i, (D, A) in enumerate(((0, 50), (40, 25), (80, 0))):
-        x = 50 + 140 * i
+        x = 34 + 140 * i
         forces = [('\\vec{F}_G', 270, G)] + ([('\\vec{D}', 90, D)] if D else [])
         fig.add(fig.fbd(x, y0, forces))
         if A:
-            fig.add(fig.vec(x + 62, y0 - A / 2, 270, A, 'acc', '\\vec{a}'))
+            fig.add(fig.vec(x + 62, 60, 270, A, 'acc', '\\vec{a}', lab=(14, -6)))
+            fig.add(fig.net(x + 62, 140, 270, A + 12, 'force', '\\vec{F}_net', lab=(20, 14)))
         else:
-            fig.add(fig.math(x + 62, y0 + 5, 'a = 0', 'middle', 'acc', 16))
-    fig.add(fig.math(50, y0 - 20, 'D = 0', 'middle', 'muted', 16))
+            fig.add(fig.math(x + 66, 86, 'a = 0', 'middle', 'acc', 16), fig.math(x + 66, 165, '\\vec{F}_net = 0', 'middle', 'force', 16))
+    fig.add(fig.math(34, y0 - 20, 'D = 0', 'middle', 'muted', 16))
     return fig.save()
 
 
@@ -113,7 +116,8 @@ def hw15_two_blocks():
                   'Top: on a frictionless floor, a 9.0 N push to the right acts on a 3.0 kg block, which touches a '
                   '1.5 kg block in front of it. Bottom: the horizontal forces on each block. On the 3.0 kg block: the '
                   '9.0 N push to the right and a 3.0 N push from the front block to the left. On the 1.5 kg block: a '
-                  '3.0 N push from the rear block to the right. The two 3.0 N forces are a third-law pair.')
+                  '3.0 N push from the rear block to the right. The two 3.0 N forces are a third-law pair. Beside each block, '
+                  'its net force F_net points right.')
     gy = 100
     fig.add(fig.text(220, 18, 'The set-up', 'pt', 'middle'))
     fig.add(fig.ground(70, 380, gy))
@@ -134,6 +138,7 @@ def hw15_two_blocks():
     fig.add(fig.fbd(x2, y, [dict(label='\\vec{F}_{1 on 2}', ang=0, len=3.0 * k, lab=(2, -22))]))
     fig.add(fig.text(x1 + 34, y + 22, '9.0 N', 'ds', 'middle'), fig.text(x1 - 14, y + 22, '3.0 N', 'ds', 'middle'),
             fig.text(x2 + 14, y + 22, '3.0 N', 'ds', 'middle'))
+    fig.add(fig.net(x1 + 92, y, 0, 6.0 * k, 'force', '\\vec{F}_net'), fig.net(x2 + 66, y, 0, 3.0 * k, 'force', '\\vec{F}_net'))
     return fig.save()
 
 
@@ -147,7 +152,7 @@ def hw16_cart_pulley():
                   '1.5 kg block hanging below. Middle: the cart’s free-body diagram: the normal force F_N up and the '
                   'force of gravity F_G down, equal in length, and the tension F_T to the right; its acceleration '
                   'points right. Right: the hanging block’s free-body diagram: the tension F_T up, shorter than the '
-                  'force of gravity F_G down; its acceleration points down.')
+                  'force of gravity F_G down; its acceleration points down. Beside each, the net force F_net points the way it accelerates.')
     fig.add(fig.panels(('The set-up', 'The cart', 'The block'), splits=[212, 340], y=18, top=36, bottom=276))
     ty = 112                                   # table top
     px, pr = 168, 11                           # pulley at the table's right edge
@@ -167,6 +172,7 @@ def hw16_cart_pulley():
     k = 2.4                                    # units per newton
     fig.add(fig.fbd(250, 150, [('\\vec{F}_N', 90, 39.2 * k), ('\\vec{F}_G', 270, 39.2 * k), ('\\vec{F}_T', 0, 11 * k)],
                     beside=[('\\vec{a}', 0, 36, 'acc')], beside_at=(312, 84)))
+    fig.add(fig.net(290, 224, 0, 36, 'force', '\\vec{F}_net', lab=(-14, -24)), fig.net(366, 206, 270, 36, 'force', '\\vec{F}_net', lab=(0, 18)))
     bx = 400                                   # the block's diagram: values to its right, a to its left
     fig.add(fig.fbd(bx, 150, [dict(label='\\vec{F}_T', ang=90, len=11 * k, lab=(0, -16)),
                               dict(label='\\vec{F}_G', ang=270, len=14.7 * k, lab=(0, 18))],
@@ -189,7 +195,7 @@ def hw18_banked():
                   'left, down the slope. Right: its free-body diagram with no friction: the force of gravity F_G '
                   'straight down, and the normal force F_N tilted θ from the vertical toward the center. Dashed '
                   'lines split F_N into F_N cos θ, straight up and as long as F_G, and F_N sin θ, toward the '
-                  'center. The acceleration, beside it, points toward the center.')
+                  'center. The acceleration and the net force F_net, beside it, point toward the center.')
     fig.add(fig.panels(('Banked, from behind', 'Its free-body diagram'), splits=[214], y=18, top=36, bottom=248))
     # the road: a wedge rising to the right; the car, seen from behind, tilted with it
     ramp = fig.incline(36, 196, 160, th, 'θ', ground_ext=(18, 12))
@@ -208,7 +214,7 @@ def hw18_banked():
     fig.add(fig.angle(x, y, 46, 90, 90 + th, 'θ', lr=58))
     fig.add(fig.math(x + 8, tip[1] + 22, 'F_N cos θ', 'start', 'force', 16),
             fig.math(x - 10, y + 24, 'F_N sin θ', 'end', 'force', 16))
-    fig.add(fig.vec(426, 120, 180, 40, 'acc', '\\vec{a}', lab=(20, -18)))
+    fig.add(fig.vec(426, 120, 180, 40, 'acc', '\\vec{a}', lab=(20, -18)), fig.net(430, 196, 180, 44, 'force', '\\vec{F}_net'))
     fig.add(fig.note(x=210, y=252))
     return fig.save()
 
@@ -222,7 +228,7 @@ def hw19_hilltop():
                   'Left: a car at the top of a rounded hill, moving right at 12 m/s; the hill’s curve has a radius of '
                   '40 m, with its center below the car. Right: the car’s free-body diagram at the top: the normal '
                   'force F_N, 6820 N, pointing up, and the longer force of gravity F_G, 10,800 N, pointing down. The '
-                  'acceleration, beside it, points down, toward the center.')
+                  'acceleration and the net force F_net, beside it, point down, toward the center.')
     fig.add(fig.panels(('Over the top', 'The car at the top'), splits=[236], y=18, top=36, bottom=238))
     import math
     cx, cy, R = 118, 262, 150                 # the hill: an arc of a circle centered below the figure
@@ -241,7 +247,8 @@ def hw19_hilltop():
     k = 0.009
     x, y = 316, 124
     fig.add(fig.fbd(x, y, [('\\vec{F}_N', 90, 6820 * k), ('\\vec{F}_G', 270, 10800 * k)],
-                    beside=[('\\vec{a}', 270, 44, 'acc')], beside_at=(392, y)))
+                    beside=[('\\vec{a}', 270, 44, 'acc')], beside_at=(392, y - 30)))
+    fig.add(fig.net(388, y + 38, 270, 44, 'force', '\\vec{F}_net', lab=(0, 18)))
     fig.add(fig.text(x - 10, y - 30, '6820 N', 'ds', 'end'), fig.text(x - 10, y + 50, '10,800 N', 'ds', 'end'))
     fig.add(fig.note(x=230, y=246))
     return fig.save()

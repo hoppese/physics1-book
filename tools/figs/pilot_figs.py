@@ -40,7 +40,7 @@ def hw10_lamp():
     fig = kit.Fig('hw10-lamp', 400, 236,
                   'Left: a lamp hanging at rest from a cord fixed to the ceiling. Right: its free-body diagram, a dot '
                   'with two arrows of equal length: the tension F_T pointing up and the force of gravity F_G '
-                  'pointing down.')
+                  'pointing down. Beside it: F_net = 0.')
     fig.add(fig.panels(('The lamp', 'Its free-body diagram'), splits=[170], y=18, top=36, bottom=222))
     # the sketch: ceiling, cord, lamp (a shade drawn with kit paths in theme roles, so it also works in dark mode)
     cx, top, shade_y = 85, 44, 150
@@ -56,7 +56,8 @@ def hw10_lamp():
     fig.add(fig.text(cx + 10, top + 52, 'cord', 'ds'),
             fig.math(cx, shade_y + 50, 'm = 3.0 kg', 'middle'))
     # the free-body diagram: at rest, so the two arrows are the same length
-    fig.add(fig.fbd(285, 132, [('\\vec{F}_T', 90, 72), ('\\vec{F}_G', 270, 72)]))
+    fig.add(fig.fbd(265, 132, [('\\vec{F}_T', 90, 72), ('\\vec{F}_G', 270, 72)]))
+    fig.add(fig.math(350, 137, '\\vec{F}_net = 0', 'middle', 'force'))      # beside it, never on the dot
     return fig.save()
 
 
@@ -64,15 +65,16 @@ def hw12_elevator_fbd():
     """Page 12, the Example in "Get ready": a 70 kg person in an elevator going up and slowing down. F_N = 532 N up
     and mg = 686 N down, drawn to scale (0.15 units per newton); velocity and acceleration BESIDE the diagram, in
     their own colors: moving up, accelerating down. Class small."""
-    fig = kit.Fig('hw12-elevator-fbd', 300, 250,
+    fig = kit.Fig('hw12-elevator-fbd', 350, 250,
                   'Free-body diagram of the person: a dot with the normal force F_N, 532 N, pointing up and the force '
                   'of gravity F_G, 686 N, pointing down; the downward arrow is longer. Beside it, the velocity points '
-                  'up and the acceleration points down.')
+                  'up, and the acceleration and the net force F_net point down.')
     s = 0.15
     fig.add(fig.fbd(100, 118, [('\\vec{F}_N', 90, 532 * s, ), ('\\vec{F}_G', 270, 686 * s)]))
     fig.add(fig.text(108, 78, '532 N', 'ds'), fig.text(108, 233, '686 N', 'ds'))     # sizes the text gives
     fig.add(fig.vec(205, 150, 90, 60, 'vel', '\\vec{v}'),
             fig.vec(250, 90, 270, 60, 'acc', '\\vec{a}'),
+            fig.net(305, 90, 270, 60, 'force', '\\vec{F}_net', lab=(4, 20)),
             fig.text(228, 186, 'moving up,', 'ds', 'middle'),
             fig.text(228, 204, 'slowing down', 'ds', 'middle'))
     return fig.save()
@@ -87,7 +89,7 @@ def hw13_truck_box():
                   'Left: a flatbed truck driving to the right with a box on its bed; an arrow above shows the '
                   'acceleration, 2.5 m/s² to the right. Right: the free-body diagram of the box: the normal force F_N '
                   'up and the force of gravity F_G down, equal in length, and a short static friction force f_s '
-                  'pointing forward, to the right. The acceleration is drawn beside it, also to the right.')
+                  'pointing forward, to the right. The acceleration and the net force F_net are drawn beside it, also to the right.')
     fig.add(fig.panels(('The truck speeds up', 'The box'), splits=[262], y=18, top=36, bottom=222))
     t = fig.truck(130, 196, 220)
     bx = t.bed[0] + 50
@@ -96,6 +98,7 @@ def hw13_truck_box():
     k = 0.7                                   # units per newton
     fig.add(fig.fbd(330, 126, [('\\vec{F}_N', 90, 118 * k), ('\\vec{F}_G', 270, 118 * k), ('\\vec{f}_s', 0, 30 * k)],
                     beside=[('\\vec{a}', 0, 40, 'acc')], beside_at=(404, 66)))
+    fig.add(fig.net(384, 190, 0, 40, 'force', '\\vec{F}_net'))
     fig.add(fig.note(x=256, y=228))           # the truck sketch is not to scale; the diagram is
     return fig.save()
 
