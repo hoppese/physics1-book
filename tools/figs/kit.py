@@ -561,6 +561,8 @@ class Fig:
             out.append(self.head(x1, y1, ang + 180, role, L, W))
         if register:
             self.segs.append((x1, y1, x2, y2))
+        if dash and role == 'force':            # a component of a force: tests/test_figs.py adds them up
+            self.comps = getattr(self, 'comps', []) + [(x1, y1, x2 - x1, y1 - y2)]
         return self.line(sx1, sy1, sx2, sy2, role, width, dash, 'butt') + ''.join(out)
 
     def vec(self, x, y, ang, length, role='force', label=None, lab=None, dash=None, width=None, avoid=()):
