@@ -147,7 +147,7 @@ class H(SimpleHTTPRequestHandler):
             out = build()
             warns = [l.strip() for l in out.splitlines() if l.strip().startswith(f'homework {int(nn)}:') and 'sentences in a row' in l or 'Traceback' in l or 'Error' in l]
             # one save = one commit: this page and any pictures added to it
-            git('add', '--', f'pages/{nn}.html', *([f'pages/img'] if os.path.isdir(IMG) else []))
+            git('add', '--', f'pages/{nn}.html', 'video-spaces.json', *([f'pages/img'] if os.path.isdir(IMG) else []))
             changed = not git('diff', '--cached', '--quiet')[0]
             if changed:
                 what = re.sub(r'\s+', ' ', data.get('summary') or '').strip()[:200] or f'Homework {int(nn)}: edited'

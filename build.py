@@ -32,6 +32,7 @@ The schedule (tools/course.json) is read from the Spring 2027 course map (course
 """
 import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import videospaces         # the lasting ids of the video places, and which have their video
 import glossary            # important terms are clickable for a short definition (glossary.json)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -512,12 +513,14 @@ WRITTEN_IN_BOOK = False      # True: the week's written homework shows on the bo
 
 # the videos that are on YouTube: {"title": {"yt": id}}, written by the recording studio (intro-physics-ii/videos/studio), never by hand
 VIDEOS = json.load(open(os.path.join(HERE, 'videos.json'), encoding='utf8')) if os.path.exists(os.path.join(HERE, 'videos.json')) else {}
-def book_video(vid, title):
+def book_video(vid, title, page=None, spaces=None):
     """A video on a book page: the full video, never one that stops for questions. One still to be recorded is a quiet line
-    (video_todo's marked space stays on the graded Bridges, which intro-physics-i builds with these functions)."""
+    (video_todo's marked space stays on the graded Bridges, which intro-physics-i builds with these functions).
+    The page itself asks which places have their video (video-list.json, video-list.js): publishing one needs no new page."""
     t = re.sub(r'\s*[(]Seth.*?[)]$', '', title)
-    if vid == 'todo': vid = (VIDEOS.get(html.unescape(t)) or {}).get('yt') or 'todo'
-    return video(vid, t) if vid != 'todo' else f'<p class="vid-soon">Video to come: {t}</p>'
+    if vid != 'todo': return video(vid, t)
+    old = (VIDEOS.get(html.unescape(t)) or {}).get('yt'); v = spaces and spaces.video(page, title) or old and {'yt': old}
+    return videospaces.wrap(spaces and spaces.id(page, title), html.unescape(t), f'<p class="vid-soon">Video to come: {t}</p>', lambda y: video(y, t), v and {'yt': v['yt']})
 
 def written_note(k, nn):
     """The public page's one line in place of the set. The Bridges it names are the pages that have the set's marker."""
@@ -536,9 +539,11 @@ def main():
     import bookfind
     os.makedirs(OUT, exist_ok=True)
     import shutil; shutil.copy(os.path.join(HERE, 'hw.css'), os.path.join(OUT, 'hw.css'))
-    for f in ('find.js', 'find.css'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
+    for f in ('find.js', 'find.css', 'video-list.js', 'video-list.json'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
     ver = lambda f: hashlib.md5(open(os.path.join(HERE, f), 'rb').read()).hexdigest()[:8]
     FIND = f'<link rel="stylesheet" href="find.css?v={ver("find.css")}"><script defer src="find.js?v={ver("find.js")}"></script></head>'
+    WATCH = f'<script defer src="video-list.js?v={ver("video-list.js")}"></script></head>'; spaces = videospaces.Spaces(HERE, 'p1', write=True)
+    for t in spaces.said: print('  video places: ' + t)
     book, pages = bookfind.Book(os.path.join(HERE, 'glossary.json'), glossary.CASED, os.path.join(HERE, 'index-terms.json'), skip_sections=('outline',),
                                 quiet=('memorize',), name='the Physics 1 book'), []
     if os.path.isdir(os.path.join(HERE, 'pages', 'img')): shutil.copytree(os.path.join(HERE, 'pages', 'img'), os.path.join(OUT, 'img'), dirs_exist_ok=True)   # figures added in the editor
@@ -562,7 +567,7 @@ def main():
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'{page_name(k)}: {vt}')
-            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2)), body)
+            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2), f'{k:02d}', spaces), body)
             body = dig_layout(body)
             toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
             body = zones(body, zone_labels(k, d, n, 'id="ahead"' in body))
@@ -590,7 +595,7 @@ def main():
         pages.append((f'{k:02d}.html', glossary.glossary(o, page_name(k))))
     # the strip on every page names every page, so the pages are written once all are known
     for ch, (f, o) in zip(book.chs, pages):
-        open(os.path.join(OUT, f), 'w', encoding='utf8').write(o.replace('</head>', FIND, 1).replace('<body>', '<body>' + book.bar(ch), 1))
+        open(os.path.join(OUT, f), 'w', encoding='utf8').write((o.replace('</head>', WATCH, 1) if 'class="vspace"' in o else o).replace('</head>', FIND, 1).replace('<body>', '<body>' + book.bar(ch), 1))
     def front(f, title, desc, h1, lead, body, page):
         o = HEAD.format(title=title, desc=desc).replace('</head>', FIND, 1) + book.bar(page=page)
         o += f'<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span><h1>{h1}</h1><p class="how">{lead}</p></div></header><main class="in">{body}</main></body></html>\n'
