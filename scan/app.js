@@ -2,7 +2,7 @@
 // (see the Content-Security-Policy in index.html). A draft is kept on the device for a day in case the browser
 // closes the page while the camera is open.
 import { findPage, pageShape, flatten, clean, goodShape } from './pipeline.js';
-import { readLink, fileName, fullName, problemList, problemWords, moodleName, fileSort, notUsable, MOODLE } from './names.js';
+import { readLink, fileName, fullName, problemList, problemWords, moodleName, fileSort, notUsable } from './names.js';
 
 const P = window.PdfPages, app = document.getElementById('app'), sayEl = document.getElementById('say');
 const LONG = 2600;       // photos are kept at this many pixels on the long side
@@ -15,7 +15,7 @@ const DAY = 24 * 3600 * 1000;
 const FORM = '&action=editsubmission';   // the assignment's own page for adding files, not one screen before it
 
 const link = readLink(location.hash);
-const S = { who: { last: link.last, first: link.first }, title: link.title || 'Written homework', code: link.code, cmid: link.cmid, due: link.due, probs: link.problems, pages: [], files: {}, saved: false };
+const S = { who: { last: link.last, first: link.first }, title: link.title || 'Written homework', code: link.code, assign: link.assign, due: link.due, probs: link.problems, pages: [], files: {}, saved: false, made: false, unsure: false };   // made: these pages are in a PDF already; unsure: pages were added to older ones, so the problems may have changed
 const HW = link.title ? moodleName(link.title) : 'the assignment';   // its name in Moodle
 const draftKey = `${link.code || link.title || 'hw'}|${link.last}|${link.first}|${link.problems}`;
 
@@ -47,12 +47,12 @@ async function store(mode, f) {
   const d = await db; if (!d) return null;
   return new Promise((ok) => { try { const t = d.transaction('d', mode), r = f(t.objectStore('d')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => ok(null); } catch { ok(null); } });
 }
-const saveDraft = () => store('readwrite', (o) => (S.pages.length ? o.put({ when: Date.now(), who: S.who, probs: S.probs, pages: S.pages, files: S.files }, draftKey) : o.delete(draftKey)));
+const saveDraft = () => store('readwrite', (o) => (S.pages.length ? o.put({ when: Date.now(), who: S.who, probs: S.probs, made: S.made, pages: S.pages, files: S.files }, draftKey) : o.delete(draftKey)));
 async function openDraft() {
   const keys = (await store('readonly', (o) => o.getAllKeys())) || [];
   for (const k of keys) { const v = await store('readonly', (o) => o.get(k)); if (!v || Date.now() - v.when > DAY) await store('readwrite', (o) => o.delete(k)); }
   const d = await store('readonly', (o) => o.get(draftKey));
-  if (d && d.pages?.length) { S.pages = d.pages; S.files = d.files || {}; if (d.who?.last || d.who?.first) S.who = d.who; S.probs = d.probs ?? S.probs; return true; }
+  if (d && d.pages?.length) { S.pages = d.pages; S.files = d.files || {}; if (d.who?.last || d.who?.first) S.who = d.who; S.probs = d.probs ?? S.probs; S.made = !!d.made; return d.when; }
   return false;
 }
 
@@ -168,7 +168,7 @@ const top = () => [h('h1', {}, S.title), S.due && h('p', { class: 'soft' }, `Due
 function start(bad = []) {
   show(top(), bad.map((t) => h('p', { class: 'note', role: 'alert' }, t)), h('div', { class: 'two' },
     h('section', { class: 'card' }, h('h2', {}, TOUCH ? 'Photograph paper pages' : 'Photos of paper pages'), h('p', { class: 'soft' }, 'One page per photo, all four corners showing. A slant or a shadow is fine.'), TOUCH && camera('Take a photo', 'btn go wide'), library('Choose photos', TOUCH ? 'btn wide' : 'btn go wide')),
-    h('section', { class: 'card' }, h('h2', {}, 'I already have a PDF'), h('p', { class: 'soft' }, 'It can go straight into ', S.cmid ? h('a', { href: MOODLE + S.cmid, target: '_blank', rel: 'noopener noreferrer' }, HW) : HW, ' in Moodle. Or choose it here to put your name on every page, or to add photos to it.'), pdfPick('Choose a PDF', 'btn go wide'))),
+    h('section', { class: 'card' }, h('h2', {}, 'I already have a PDF'), h('p', { class: 'soft' }, 'It can go straight into ', S.assign ? h('a', { href: S.assign, target: '_blank', rel: 'noopener noreferrer' }, HW) : HW, ' in Moodle. Or choose it here to put your name on every page, or to add photos to it.'), pdfPick('Choose a PDF', 'btn go wide'))),
   h('p', { class: 'soft' }, 'You can mix photos and PDFs. Everything stays on this device until you hand in the finished PDF in Moodle. Paper is fine too.'));
 }
 
@@ -181,8 +181,8 @@ function nameCard(open) {
 
 // Which problems are in this file: from the Bridge, or typed here. It goes on every page and in the file's name.
 function probLine(open) {
-  if (S.probs && !open) return h('p', {}, 'In this file: ', h('b', {}, problemWords(S.probs)), ' ', btn('Change', (e) => { const c = probLine(true); e.target.closest('p').replaceWith(c); c.querySelector('input').focus(); }, '', { 'aria-label': 'Change the problems' }));
-  return h('p', {}, h('label', {}, 'Problems in this file (optional, such as 1-2) ', h('input', { value: S.probs, maxlength: 40, id: 'n-probs', oninput: (e) => { S.probs = problemList(e.target.value); }, onchange: saveDraft })));
+  if (S.probs && !open && !S.unsure) return h('p', {}, 'In this file: ', h('b', {}, problemWords(S.probs)), ' ', btn('Change', (e) => { const c = probLine(true); e.target.closest('p').replaceWith(c); c.querySelector('input').focus(); }, '', { 'aria-label': 'Change the problems' }));
+  return h('p', {}, h('label', {}, S.unsure ? 'You added to older pages. Which problems are in this file now? ' : 'Problems in this file, such as 1-2 ', h('input', { value: S.probs, maxlength: 40, id: 'n-probs', oninput: (e) => { S.probs = problemList(e.target.value); S.unsure = false; }, onchange: saveDraft })));
 }
 
 function pages(bad = []) {
@@ -198,8 +198,7 @@ function pages(bad = []) {
       p.parts > 1 && h('div', { class: 'soft' }, `Very long page: it will be cut into ${p.parts} letter pages, with a small overlap so no line is lost.`), p.wide && h('div', { class: 'soft' }, 'Wide page: turned sideways to fill the sheet.')),
       h('div', { class: 'small' }, btn('↑', () => move(i, -1), 'up', { 'aria-label': `Move page ${i + 1} earlier`, disabled: i === 0 }), btn('↓', () => move(i, 1), 'dn', { 'aria-label': `Move page ${i + 1} later`, disabled: i === S.pages.length - 1 }), p.kind === 'photo' && btn('Check', () => look(p), '', { 'aria-label': `Check page ${i + 1}` }), btn('Delete', () => dropKeep(i), '', { 'aria-label': `Delete page ${i + 1}` }))));
   show(top(), bad.map((t) => h('p', { class: 'note', role: 'alert' }, t)), nameCard(), probLine(), S.pages.some((p) => p.kind === 'photo') && h('p', { class: 'soft' }, 'Tap a page’s picture to see it large or to fix its corners.'), h('ol', { class: 'pages', 'aria-label': 'Your pages, in order' }, S.pages.map(item)),
-    h('div', { class: 'row' }, TOUCH && camera('Photograph another page'), library(TOUCH ? 'Choose photos' : 'Add photos'), pdfPick('Add a PDF')), h('p', {}), btn('I’m done for this assignment', finish, 'go wide'),
-    h('p', { class: 'soft' }, 'Finish today: unfinished pages are kept for one day only.'));
+    h('div', { class: 'row' }, TOUCH && camera('Photograph another page'), library(TOUCH ? 'Choose photos' : 'Add photos'), pdfPick('Add a PDF')), h('p', {}), h('p', { class: 'soft' }, 'These pages stay on this device for one day.'), btn('Make my PDF', finish, 'go wide'));
 }
 const look = async (p) => { await busy('Opening the page…'); await hold(p); result(p); };
 
@@ -249,7 +248,7 @@ function result(p) {
   show(h('h1', {}, `Page ${S.pages.indexOf(p) + 1}: can you read everything?`), !p.sure && h('p', { class: 'note', role: 'alert' }, reason(p)), h('div', { class: 'side' }, h('img', { class: 'sheet', src: urlOf(p.out), alt: 'Your page, straightened and cleaned' }),
     h('div', {}, h('div', { class: 'seg', role: 'group', 'aria-label': 'Look of the page' }, styles.map(([k, t]) => btn(t, () => p.style !== k && again('Changing the look…', () => { p.style = k; }), '', { 'aria-pressed': String(p.style === k) }))),
       h('div', { class: 'row three' }, btn('Rotate', () => again('Turning the page…', () => { p.corners = [p.corners[3], ...p.corners.slice(0, 3)]; }), '', { 'aria-label': 'Rotate a quarter turn' }), btn('Fix corners', () => outline(p)), retake(p)),
-      camera('Add another page', 'btn go wide'), h('div', { class: 'row two-up' }, btn('See all pages', () => { held = null; pages(); }), btn('I’m done', finish)))));
+      camera('Add another page', 'btn go wide'), h('div', { class: 'row two-up' }, btn('See all pages', () => { held = null; pages(); }), btn('Make my PDF', finish)))));
 }
 
 async function finish() {
@@ -261,22 +260,36 @@ async function finish() {
 async function make(before = 0) {   // before: the size of the PDF that was too big
   await busy(before ? 'Making a smaller PDF…' : 'Making your PDF…');
   let r; try { r = await build(before > 0); } catch (e) { console.error(e); return pages([`The PDF could not be made (${e.message || e}). Your pages are still here. If a PDF is very large, remove it and hand it in to Moodle by itself.`]); }
-  S.saved = false;
+  S.saved = false; S.made = true; S.unsure = false; saveDraft();
   const name = fileName({ ...S.who, code: S.code, title: S.title, problems: S.probs }), file = new File([r.blob], name, { type: 'application/pdf' }), url = urlOf(r.blob), size = r.blob.size, over = size > MAX_MB * 1e6;
   let share = false; try { share = TOUCH && !!navigator.canShare?.({ files: [file] }); } catch { /* no share sheet here */ }
   const keep = share ? btn('Save the PDF', async () => { try { await navigator.share({ files: [file] }); S.saved = true; } catch { /* closed without choosing */ } }, 'go wide') : h('a', { class: 'btn go wide', href: url, download: name, onclick: () => { S.saved = true; } }, 'Save the PDF');
   const less = before > 0 && size < before * 0.9, heavy = size > BIG_MB * 1e6 && h('div', { class: 'note' }, h('p', {}, over ? `This is over ${MAX_MB} MB, the most Moodle takes in one file.` : `This is a big file (Moodle takes up to ${MAX_MB} MB), so it may be slow to upload.`, before ? ' It cannot be made smaller here. In the app that made your PDF, export it at a lower quality.' : ''), !before && btn('Make a smaller file', () => make(size)));
-  const clear = h('div', {}, h('div', { class: 'row' }, btn('Change my pages', () => pages()), btn('Clear this device…', ask))), wipe = async () => { S.pages = []; S.files = {}; await saveDraft(); start(); say('Erased.'); };
-  function ask() {
-    const no = btn('Keep them', () => { box.replaceWith(clear); clear.querySelector('button').focus(); }), box = h('section', { class: 'card', role: 'group', 'aria-label': 'Erase from this device?' }, h('h2', {}, 'Erase this homework from this device?'),
-      h('p', {}, `This erases ${S.pages.length === 1 ? 'your page' : `your ${S.pages.length} pages`} and the PDF on this screen. There is no undo.`), h('p', { class: S.saved ? '' : 'note' }, S.saved ? 'The copy of the PDF that you saved, and anything already in Moodle, stays.' : 'You have not saved the PDF yet. Photos you took with this page may not be in your photo library.'), h('div', { class: 'row' }, no, btn('Erase', wipe)));
+  const clear = h('div', {}, h('div', { class: 'row' }, btn('Change my pages', () => pages()), btn('Start a new file', again), btn('Clear this device…', ask))), wipe = async () => { await fresh(); say('Erased.'); };
+  function again() { if (S.saved) return fresh(); ask('Start a new file?', 'Start a new file'); }
+  function ask(title = 'Erase this homework from this device?', yes = 'Erase') {
+    if (typeof title !== 'string') { title = 'Erase this homework from this device?'; yes = 'Erase'; }
+    const no = btn('Keep them', () => { box.replaceWith(clear); clear.querySelector('button').focus(); }), box = h('section', { class: 'card', role: 'group', 'aria-label': title }, h('h2', {}, title),
+      h('p', {}, `This erases ${S.pages.length === 1 ? 'your page' : `your ${S.pages.length} pages`} and the PDF on this screen. There is no undo.`), h('p', { class: S.saved ? '' : 'note' }, S.saved ? 'The copy of the PDF that you saved, and anything already in Moodle, stays.' : 'You have not saved the PDF yet. Photos you took with this page may not be in your photo library.'), h('div', { class: 'row' }, no, btn(yes, wipe)));
     clear.replaceWith(box); no.focus(); box.scrollIntoView({ block: 'nearest' });
   }
   show(top(), h('section', { class: 'card' }, h('h2', {}, '1. Save your PDF'), h('p', {}, h('span', { class: 'file' }, name), ` (${plural(r.n, 'page')}, ${mb(size)}${less ? `, was ${mb(before)}` : ''})`),
     heavy, r.lost && h('p', { class: 'note' }, 'One page of your PDF came out empty. Open the PDF and check it.'), less && h('p', { class: 'soft' }, 'The pictures in it are a little less sharp. Open it and check that you can read everything.'),
     keep, share && h('p', { class: 'soft' }, 'In the menu that opens, choose “Save to Files”.'), h('a', { class: 'btn wide', href: url, target: '_blank', rel: 'noopener' }, 'Open it to check')),
-  h('section', { class: 'card' }, h('h2', {}, '2. Hand it in'), h('p', {}, 'It is not handed in yet. ', S.cmid ? 'The button opens ' : 'Go back to Moodle and open ', h('b', {}, HW), S.cmid ? ': ' : '. Choose Add submission (or Edit submission), then ', 'add this file next to any that are there, and press ', h('b', {}, 'Save changes'), '. Files you added before stay.'), S.cmid && h('a', { class: 'btn go wide', href: MOODLE + S.cmid + FORM, target: '_blank', rel: 'noopener noreferrer' }, 'Hand it in on Moodle')), clear);
+  h('section', { class: 'card' }, h('h2', {}, '2. Hand it in'), h('p', {}, 'It is not handed in yet. ', S.assign ? 'The button opens ' : 'Go back to Moodle and open ', h('b', {}, HW), S.assign ? ': ' : '. Choose Add submission (or Edit submission), then ', 'add this file next to any that are there, and press ', h('b', {}, 'Save changes'), '. Files you added before stay.'), h('p', { class: 'note' }, h('b', {}, 'You are done only when'), ' this file’s name, with today’s time, is in Moodle’s list under “File submissions”.'), S.assign && h('a', { class: 'btn go wide', href: S.assign + FORM, target: '_blank', rel: 'noopener noreferrer' }, 'Hand it in on Moodle')), clear);
 }
 
-(async () => { document.title = S.title; if (await openDraft()) pages(); else start(); })();
+// A new file begins empty: no pages, and the problems of the link it was opened with (none, from the assignment).
+async function fresh() { S.pages = []; S.files = {}; S.probs = link.problems; S.made = S.unsure = S.saved = false; await saveDraft(); start(); }
+// Pages from earlier: never mixed with today's without asking. (A page the phone closed a few minutes ago, with the camera open, just goes on.)
+function older(when) {
+  const what = S.probs ? ` (${problemWords(S.probs)})` : '', n = plural(S.pages.length, 'page'), t = new Date(when).toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+  const add = btn(S.made ? 'Add to those pages' : 'Go on with those pages', () => { if (S.made) { S.unsure = true; S.probs = ''; } pages(); }, S.made ? 'wide' : 'go wide'), neu = btn('Start a new file', fresh, S.made ? 'go wide' : 'wide');
+  show(top(), h('section', { class: 'card' }, h('h2', {}, `${n}${what} from ${t}`), h('p', {}, S.made ? 'You made a PDF of them. Start a new file for other problems.' : 'You have not made a PDF of them yet. A new file erases them.'), S.made ? [neu, add] : [add, neu]));
+}
+(async () => {
+  document.title = S.title; const when = await openDraft();
+  if (!when) start(); else if (!S.made && Date.now() - when < 10 * 60000) pages(); else older(when);
+  setTimeout(() => loadPdfLib().catch(() => {}), 500);   // so that everything after this works without a connection
+})();
 window.__scan = { S, build };   // for the tests
