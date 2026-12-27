@@ -39,16 +39,16 @@ def hw21_work_angle():
 def hw21_crate_push():
     """Page 21, the Example in "Get ready: work and kinetic energy": a 25 N push slides a 4.0 kg crate 2.0 m from
     rest across a floor with μ_k = 0.30; kinetic friction is 11.8 N. Left: the crate's start and end, 2.0 m apart.
-    Right: its free-body diagram, to scale at k = 1.5 units per newton (F_N = F_G = (4.0)(9.8) = 39.2 N, which the
+    Right: its free-body diagram, to scale at k = 2.2 units per newton (F_N = F_G = (4.0)(9.8) = 39.2 N, which the
     text's friction line multiplies out; push 25 N; f_k 11.8 N). F_N and F_G are at right angles to the motion: they
     do no work. Class medium."""
-    fig = kit.Fig('hw21-crate-push', 440, 236,
+    fig = kit.Fig('hw21-crate-push', 440, 290,
                   'Left: a crate of mass 4.0 kg on a floor with μ_k = 0.30, and a dashed outline of where it ends up, '
                   '2.0 m to the right. Right: its free-body diagram: the push F_push to the right, kinetic friction '
                   'f_k to the left, about half as long, and the normal force F_N up and gravity F_G down, equal. Beside it, the net '
                   'force F_net, to the right.')
-    fig.add(fig.panels(('The crate slides 2.0 m', 'The crate'), splits=[262], y=18, top=36, bottom=222))
-    gy, sx, ex, bw, bh = 168, 62, 202, 52, 42       # 2.0 m = 140 units
+    fig.add(fig.panels(('The crate slides 2.0 m', 'The crate'), splits=[262], y=18, top=36, bottom=276))
+    gy, sx, ex, bw, bh = 186, 62, 202, 52, 42       # 2.0 m = 140 units
     fig.add(fig.ground(14, 250, gy))
     fig.add(ghost(fig, ex, gy, bw, bh))
     fig.add(fig.block(sx, gy, bw, bh, kind='crate'))
@@ -57,11 +57,11 @@ def hw21_crate_push():
     fig.add(fig.ext(sx, gy - bh - 4, sx, yd - 6), fig.ext(ex, gy - bh - 4, ex, yd - 6),
             fig.dim(sx, yd, ex, yd, 'd = 2.0 m', side=-1))
     fig.add(fig.math(sx, gy + 32, 'm = 4.0 kg', 'middle'), fig.math(196, gy + 32, 'μ_k = 0.30', 'middle'))
-    k = 1.5                                   # units per newton
-    fig.add(fig.fbd(340, 128, [('\\vec{F}_N', 90, 39.2 * k), ('\\vec{F}_G', 270, 39.2 * k),
+    k = 2.2                                   # units per newton
+    fig.add(fig.fbd(330, 158, [('\\vec{F}_N', 90, 39.2 * k), ('\\vec{F}_G', 270, 39.2 * k),
                                ('\\vec{F}_push', 0, 25 * k), ('\\vec{f}_k', 180, 11.8 * k)]))
-    fig.add(fig.net(382, 194, 0, 13.2 * k + 8, 'force', '\\vec{F}_net'))
-    fig.add(fig.note(x=256, y=228))           # the sketch is not to scale; the diagram is
+    fig.add(fig.fnet(376, 232))
+    fig.add(fig.note(x=256, y=282))           # the sketch is not to scale; the diagram is
     return fig.save()
 
 

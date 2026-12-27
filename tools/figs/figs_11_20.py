@@ -14,14 +14,14 @@ import kit
 def hw11_sled():
     """Page 11, the Example in "Get ready: Newton's second law": a rope pulls a 25 kg sled across smooth ice with a
     horizontal 60 N. Left: the set-up; right: the sled's free-body diagram, with the acceleration beside it.
-    Lengths 0.3 units per newton: F_T = 60 N; F_N = F_G = mg (245 N for 25 kg; the ice is smooth, so no friction).
+    Lengths 0.45 units per newton: F_T = 60 N; F_N = F_G = mg (245 N for 25 kg; the ice is smooth, so no friction).
     Class medium."""
-    fig = kit.Fig('hw11-sled', 440, 250,
+    fig = kit.Fig('hw11-sled', 440, 310,
                   'Left: a 25 kg wooden sled on steel runners, on smooth ice, pulled to the right by a horizontal rope with 60 N. Right: its '
                   'free-body diagram: the normal force F_N up and the force of gravity F_G down, equal in length, and '
                   'a shorter tension F_T pointing right. The acceleration and the net force F_net are drawn beside it, also to the right.')
-    fig.add(fig.panels(('The sled on ice', 'Its free-body diagram'), splits=[250], y=18, top=36, bottom=236))
-    gy = 176
+    fig.add(fig.panels(('The sled on ice', 'Its free-body diagram'), splits=[250], y=18, top=36, bottom=296))
+    gy = 200
     fig.add(fig.rect(16, gy, 220, 7, None, 'glass', 0), fig.line(16, gy, 236, gy, 'edge', 1.3, cap='butt'))   # ice
     # the sled: a wooden deck of slats on struts, steel runners curling up at the front, the rope tied there
     x0, x1, dy = 46, 140, gy - 20
@@ -35,12 +35,12 @@ def hw11_sled():
     ry = gy - 14
     fig.add(fig.rope(x1 + 14, ry, 196, ry, 2.6))
     fig.add(fig.vec(196, ry, 0, 36, 'force', '60 N', lab=(-20, -20)))
-    fig.add(fig.text(70, 214, 'smooth ice', 'ds', 'middle'))
-    k = 0.3                                       # units per newton
-    fig.add(fig.fbd(330, 130, [('\\vec{F}_N', 90, 245 * k), ('\\vec{F}_G', 270, 245 * k), ('\\vec{F}_T', 0, 60 * k)],
-                    beside=[('\\vec{a}', 0, 40, 'acc')], beside_at=(404, 74)))
-    fig.add(fig.net(384, 194, 0, 40, 'force', '\\vec{F}_net'))
-    fig.add(fig.note(x=240, y=242))
+    fig.add(fig.text(70, 238, 'smooth ice', 'ds', 'middle'))
+    k = 0.45                                      # units per newton
+    fig.add(fig.fbd(320, 166, [('\\vec{F}_N', 90, 245 * k), ('\\vec{F}_G', 270, 245 * k), ('\\vec{F}_T', 0, 60 * k)],
+                    beside=[('\\vec{a}', 0, 40, 'acc')], beside_at=(400, 100)))
+    fig.add(fig.fnet(386, 238))
+    fig.add(fig.note(x=240, y=302))
     return fig.save()
 
 
@@ -100,8 +100,8 @@ def hw14_falling():
         forces = [('\\vec{F}_G', 270, G)] + ([('\\vec{D}', 90, D)] if D else [])
         fig.add(fig.fbd(x, y0, forces))
         if A:
-            fig.add(fig.vec(x + 62, 60, 270, A, 'acc', '\\vec{a}', lab=(14, -6)))
-            fig.add(fig.net(x + 62, 140, 270, A + 12, 'force', '\\vec{F}_net', lab=(20, 14)))
+            fig.add(fig.vec(x + 56, 60, 270, A, 'acc', '\\vec{a}', lab=(14, -6)))
+            fig.add(fig.fnet(x + 56, 136, lab=(28, -G / 4)))
         else:
             fig.add(fig.math(x + 66, 86, 'a = 0', 'middle', 'acc', 16), fig.math(x + 66, 165, '\\vec{F}_net = 0', 'middle', 'force', 16))
     fig.add(fig.math(34, y0 - 20, 'D = 0', 'middle', 'muted', 16))
@@ -111,7 +111,7 @@ def hw14_falling():
 def hw15_two_blocks():
     """Page 15, the Example in "Get ready: Newton's 3rd law": a 9.0 N push moves a 3.0 kg block, which pushes a
     1.5 kg block ahead of it, on a frictionless floor. Top: the set-up. Bottom: the horizontal forces on each block
-    (the 3rd-law pair at the contact, 3.0 N each way). 7 units per newton. Class medium."""
+    (the 3rd-law pair at the contact, 3.0 N each way). 9 units per newton. Class medium."""
     fig = kit.Fig('hw15-two-blocks', 440, 290,
                   'Top: on a frictionless floor, a 9.0 N push to the right acts on a 3.0 kg block, which touches a '
                   '1.5 kg block in front of it. Bottom: the horizontal forces on each block. On the 3.0 kg block: the '
@@ -129,27 +129,27 @@ def hw15_two_blocks():
     fig.add(fig.text(390, gy + 30, 'frictionless floor', 'ds', 'end'))
     fig.add(fig.line(10, 150, 430, 150, 'rule', 1.2, cap='butt'))
     fig.add(fig.text(220, 176, 'The horizontal forces on each block', 'pt', 'middle'))
-    k = 7                                   # units per newton
-    y, x1, x2 = 232, 110, 320
-    fig.add(fig.text(x1 + 10, 278, 'the 3.0 kg block', 'nm', 'middle'),
-            fig.text(x2 + 10, 278, 'the 1.5 kg block', 'nm', 'middle'))
-    fig.add(fig.fbd(x1, y, [dict(label='\\vec{F}', ang=0, len=9.0 * k, lab=(-31, -20)),
+    k = 9                                   # units per newton
+    y, x1, x2 = 232, 78, 320
+    fig.add(fig.text(x1 + 62, 278, 'the 3.0 kg block', 'nm', 'middle'),
+            fig.text(x2 + 40, 278, 'the 1.5 kg block', 'nm', 'middle'))
+    fig.add(fig.fbd(x1, y, [dict(label='\\vec{F}', ang=0, len=9.0 * k, lab=(-40, -20)),
                             dict(label='\\vec{F}_{2 on 1}', ang=180, len=3.0 * k, lab=(-2, -22))]))
     fig.add(fig.fbd(x2, y, [dict(label='\\vec{F}_{1 on 2}', ang=0, len=3.0 * k, lab=(2, -22))]))
     fig.add(fig.text(x1 + 34, y + 22, '9.0 N', 'ds', 'middle'), fig.text(x1 - 14, y + 22, '3.0 N', 'ds', 'middle'),
             fig.text(x2 + 14, y + 22, '3.0 N', 'ds', 'middle'))
-    fig.add(fig.net(x1 + 92, y, 0, 6.0 * k, 'force', '\\vec{F}_net'), fig.net(x2 + 66, y, 0, 3.0 * k, 'force', '\\vec{F}_net'))
+    fig.add(fig.fnet(x1 + 100, y, 0, lab=(-22, -24)), fig.fnet(x2 + 66, y, 1, lab=(-10, -24)))
     return fig.save()
 
 
 def hw16_cart_pulley():
-    """Page 16, the Example in "Get ready: ropes and pulleys": a 4.0 kg cart on a frictionless table, tied over a
-    pulley to a 1.5 kg block hanging off the edge. Left: the set-up; middle and right: the free-body diagram of
-    each, with its acceleration beside it (the way the system moves). Lengths 2.4 units per newton: F_T = 11 N on
-    both, the hanging block's weight 14.7 N (both stated), the cart's F_N = F_G = 39 N (4.0 kg). Class medium."""
+    """Page 16, the Example in "Get ready: ropes and pulleys": a 3.5 kg cart on a frictionless table, tied over a
+    pulley to a 2.5 kg block hanging off the edge. Left: the set-up; middle and right: the free-body diagram of
+    each, with its acceleration beside it (the way the system moves). Lengths 2.8 units per newton: F_T = 14.3 N on
+    both, the hanging block's weight 24.5 N (both stated), the cart's F_N = F_G = 34.3 N (3.5 kg). Class medium."""
     fig = kit.Fig('hw16-cart-pulley', 460, 290,
-                  'Left: a 4.0 kg cart on a frictionless table, joined by a rope over a pulley at the table edge to a '
-                  '1.5 kg block hanging below. Middle: the cart’s free-body diagram: the normal force F_N up and the '
+                  'Left: a 3.5 kg cart on a frictionless table, joined by a rope over a pulley at the table edge to a '
+                  '2.5 kg block hanging below. Middle: the cart’s free-body diagram: the normal force F_N up and the '
                   'force of gravity F_G down, equal in length, and the tension F_T to the right; its acceleration '
                   'points right. Right: the hanging block’s free-body diagram: the tension F_T up, shorter than the '
                   'force of gravity F_G down; its acceleration points down. Beside each, the net force F_net points the way it accelerates.')
@@ -166,18 +166,19 @@ def hw16_cart_pulley():
     fig.add(fig.cord(76 + 43, cart.centre[1], px, cart.centre[1]), cart,
             fig.cord(px + pr, py, px + pr, 196), fig.pulley(px, py, pr))
     fig.add(fig.block(px + pr, 230, 62, 34, kind='box'))
-    fig.add(fig.math(px + pr - 6, 218, '1.5 kg', 'middle', size=14, halo=False))
-    fig.add(fig.math(76, ty - 50, '4.0 kg', 'middle', size=16))
+    fig.add(fig.math(px + pr - 6, 218, '2.5 kg', 'middle', size=14, halo=False))
+    fig.add(fig.math(76, ty - 50, '3.5 kg', 'middle', size=16))
     fig.add(fig.text(87, ty + 32, 'frictionless', 'ds', 'middle'))
-    k = 2.4                                    # units per newton
-    fig.add(fig.fbd(250, 150, [('\\vec{F}_N', 90, 39.2 * k), ('\\vec{F}_G', 270, 39.2 * k), ('\\vec{F}_T', 0, 11 * k)],
+    k = 2.8                                    # units per newton
+    fig.add(fig.fbd(250, 150, [('\\vec{F}_N', 90, 34.3 * k), ('\\vec{F}_G', 270, 34.3 * k), ('\\vec{F}_T', 0, 14.29 * k)],
                     beside=[('\\vec{a}', 0, 36, 'acc')], beside_at=(312, 84)))
-    fig.add(fig.net(290, 224, 0, 36, 'force', '\\vec{F}_net', lab=(-14, -24)), fig.net(366, 206, 270, 36, 'force', '\\vec{F}_net', lab=(0, 18)))
+    fig.add(fig.fnet(286, 224, lab=(-14, -24)))
     bx = 400                                   # the block's diagram: values to its right, a to its left
-    fig.add(fig.fbd(bx, 150, [dict(label='\\vec{F}_T', ang=90, len=11 * k, lab=(0, -16)),
-                              dict(label='\\vec{F}_G', ang=270, len=14.7 * k, lab=(0, 18))],
-                    beside=[('\\vec{a}', 270, 36, 'acc')], beside_at=(366, 150)))
-    fig.add(fig.text(bx + 9, 141, '11 N', 'ds', 'start'), fig.text(bx + 9, 174, '14.7 N', 'ds', 'start'))
+    fig.add(fig.fbd(bx, 150, [dict(label='\\vec{F}_T', ang=90, len=14.29 * k, lab=(0, -16)),
+                              dict(label='\\vec{F}_G', ang=270, len=24.5 * k, lab=(0, 18))],
+                    beside=[('\\vec{a}', 270, 36, 'acc')], beside_at=(364, 122)))
+    fig.add(fig.fnet(364, 176, lab=(0, 18)))
+    fig.add(fig.text(bx + 9, 136, '14.3 N', 'ds', 'start'), fig.text(bx + 9, 184, '24.5 N', 'ds', 'start'))
     fig.add(fig.note(x=208, y=286))
     return fig.save()
 
@@ -214,7 +215,7 @@ def hw18_banked():
     fig.add(fig.angle(x, y, 46, 90, 90 + th, 'θ', lr=58))
     fig.add(fig.math(x + 8, tip[1] + 22, 'F_N cos θ', 'start', 'force', 16),
             fig.math(x - 10, y + 24, 'F_N sin θ', 'end', 'force', 16))
-    fig.add(fig.vec(426, 120, 180, 40, 'acc', '\\vec{a}', lab=(20, -18)), fig.net(430, 196, 180, 44, 'force', '\\vec{F}_net'))
+    fig.add(fig.vec(426, 120, 180, 40, 'acc', '\\vec{a}', lab=(20, -18)), fig.fnet(430, 196))
     fig.add(fig.note(x=210, y=252))
     return fig.save()
 
@@ -248,7 +249,7 @@ def hw19_hilltop():
     x, y = 316, 124
     fig.add(fig.fbd(x, y, [('\\vec{F}_N', 90, 6820 * k), ('\\vec{F}_G', 270, 10800 * k)],
                     beside=[('\\vec{a}', 270, 44, 'acc')], beside_at=(392, y - 30)))
-    fig.add(fig.net(388, y + 38, 270, 44, 'force', '\\vec{F}_net', lab=(0, 18)))
+    fig.add(fig.fnet(388, y + 38, lab=(0, 18)))
     fig.add(fig.text(x - 10, y - 30, '6820 N', 'ds', 'end'), fig.text(x - 10, y + 50, '10,800 N', 'ds', 'end'))
     fig.add(fig.note(x=230, y=246))
     return fig.save()

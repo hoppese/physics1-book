@@ -449,6 +449,7 @@ class Fig:
         self.name, self.w, self.h, self.alt = name, w, h, alt
         self.defs, self.parts = [], []
         self.boxes = []     # label boxes (x0, y0, x1, y1, text): checked for overlaps on save
+        self.fbds, self.nets = [], []      # each free-body diagram's forces, and (its number, length) of each F_net
         self.segs = []      # vector shafts (x1, y1, x2, y2): labels must not cross them
         self.keep = []      # boxes of drawn objects (blocks, carts, ...): automatic labels keep out of them
 
@@ -590,6 +591,16 @@ class Fig:
         if label:
             s += self.vlabel(x, y, x2, y2, label, role, lab, gap=12)
         return Part(s, tip=(x2, y2), tail=(x, y))
+
+    def fnet(self, x, y, i=-1, lab=None):
+        """F_net beside a free-body diagram already on the figure (the i-th one): the sum of its arrows at their own
+        scale, tail at (x, y). Never a length of its own."""
+        F = self.fbds[i]
+        dx = sum(d['len'] * math.cos(math.radians(d['ang'])) for d in F)
+        dy = sum(d['len'] * math.sin(math.radians(d['ang'])) for d in F)
+        L = math.hypot(dx, dy)
+        self.nets.append((i % len(self.fbds), L))
+        return self.net(x, y, round(math.degrees(math.atan2(dy, dx)), 2), L, 'force', '\\vec{F}_net', lab=lab)
 
     def vlabel(self, x1, y1, x2, y2, label, role='ink', lab=None, avoid=(), gap=7):
         """Place a vector's label near its tip: beside the last third of the arrow or just past the tip, whichever
@@ -1183,7 +1194,7 @@ class Fig:
         forces: list of (label, angle, length) or dicts with keys label, ang, len, and optionally role ('force'),
                 lab=(dx, dy) (label centre relative to the tip: a manual override), start=(dx, dy) (where the
                 arrow starts, relative to the centre: for a box when the point of application matters).
-                Lengths are in units times `scale`: draw them roughly to scale, equal forces equal.
+                Lengths are in units times `scale`: one scale for all of them, and none under MIN_ARROW (tests/test_figs.py).
         body:   'dot' (a particle, the default) or 'box' (a box of size `box`).
         axes:   None, or dict(ang=0, lx=.., ly=.., labels=('x', 'y')) to draw (tilted) axes through the centre.
         beside: things drawn BESIDE the diagram, never on it: list of (label, angle, length, kind) with kind 'net'
@@ -1196,6 +1207,7 @@ class Fig:
             d = dict(label=i[0], ang=i[1], len=i[2]) if isinstance(i, (tuple, list)) else dict(i)
             d.setdefault('role', 'force'); d['len'] *= scale
             F.append(d)
+        self.fbds.append(F)
         if axes:
             a = dict(ang=0, lx=None, ly=None, labels=('x', 'y'))
             a.update(axes)

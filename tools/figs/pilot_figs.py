@@ -63,18 +63,18 @@ def hw10_lamp():
 
 def hw12_elevator_fbd():
     """Page 12, the Example in "Get ready": a 70 kg person in an elevator going up and slowing down. F_N = 532 N up
-    and mg = 686 N down, drawn to scale (0.15 units per newton); velocity and acceleration BESIDE the diagram, in
+    and mg = 686 N down, drawn to scale (0.19 units per newton); velocity and acceleration BESIDE the diagram, in
     their own colors: moving up, accelerating down. Class small."""
-    fig = kit.Fig('hw12-elevator-fbd', 350, 250,
+    fig = kit.Fig('hw12-elevator-fbd', 350, 290,
                   'Free-body diagram of the person: a dot with the normal force F_N, 532 N, pointing up and the force '
                   'of gravity F_G, 686 N, pointing down; the downward arrow is longer. Beside it, the velocity points '
                   'up, and the acceleration and the net force F_net point down.')
-    s = 0.15
-    fig.add(fig.fbd(100, 118, [('\\vec{F}_N', 90, 532 * s, ), ('\\vec{F}_G', 270, 686 * s)]))
-    fig.add(fig.text(108, 78, '532 N', 'ds'), fig.text(108, 233, '686 N', 'ds'))     # sizes the text gives
+    s = 0.19
+    fig.add(fig.fbd(100, 132, [('\\vec{F}_N', 90, 532 * s, ), ('\\vec{F}_G', 270, 686 * s)]))
+    fig.add(fig.text(108, 86, '532 N', 'ds'), fig.text(108, 222, '686 N', 'ds'))     # sizes the text gives
     fig.add(fig.vec(205, 150, 90, 60, 'vel', '\\vec{v}'),
             fig.vec(250, 90, 270, 60, 'acc', '\\vec{a}'),
-            fig.net(305, 90, 270, 60, 'force', '\\vec{F}_net', lab=(4, 20)),
+            fig.fnet(305, 90, lab=(4, 20)),
             fig.text(228, 186, 'moving up,', 'ds', 'middle'),
             fig.text(228, 204, 'slowing down', 'ds', 'middle'))
     return fig.save()
@@ -83,23 +83,23 @@ def hw12_elevator_fbd():
 def hw13_truck_box():
     """Page 13, the Example in "Get ready: friction": a 12 kg box rides on a truck bed while the truck speeds up at
     2.5 m/s². Left: the set-up; right: the box's free-body diagram, with static friction pointing FORWARD and the
-    acceleration beside it. Lengths: F_G = F_N (mg = 118 N, from the text's 12 kg; 0.7 units per newton), f_s = 30 N.
+    acceleration beside it. Lengths: F_G = F_N (mg = 118 N, from the text's 12 kg; 0.95 units per newton), f_s = 30 N.
     440 wide, not 520, so its labels stay readable on a phone. Class medium."""
-    fig = kit.Fig('hw13-truck-box', 440, 236,
+    fig = kit.Fig('hw13-truck-box', 440, 290,
                   'Left: a flatbed truck driving to the right with a box on its bed; an arrow above shows the '
                   'acceleration, 2.5 m/s² to the right. Right: the free-body diagram of the box: the normal force F_N '
                   'up and the force of gravity F_G down, equal in length, and a short static friction force f_s '
                   'pointing forward, to the right. The acceleration and the net force F_net are drawn beside it, also to the right.')
-    fig.add(fig.panels(('The truck speeds up', 'The box'), splits=[262], y=18, top=36, bottom=222))
-    t = fig.truck(130, 196, 220)
+    fig.add(fig.panels(('The truck speeds up', 'The box'), splits=[262], y=18, top=36, bottom=276))
+    t = fig.truck(130, 226, 220)
     bx = t.bed[0] + 50
-    fig.add(fig.ground(12, 250, 196), t, fig.block(bx, t.bed[2], 38, 30, kind='crate'))
-    fig.add(fig.vec(92, 66, 0, 64, 'acc', 'a = 2.5 m/s^2', lab=(6, -16)))
-    k = 0.7                                   # units per newton
-    fig.add(fig.fbd(330, 126, [('\\vec{F}_N', 90, 118 * k), ('\\vec{F}_G', 270, 118 * k), ('\\vec{f}_s', 0, 30 * k)],
-                    beside=[('\\vec{a}', 0, 40, 'acc')], beside_at=(404, 66)))
-    fig.add(fig.net(384, 190, 0, 40, 'force', '\\vec{F}_net'))
-    fig.add(fig.note(x=256, y=228))           # the truck sketch is not to scale; the diagram is
+    fig.add(fig.ground(12, 250, 226), t, fig.block(bx, t.bed[2], 38, 30, kind='crate'))
+    fig.add(fig.vec(92, 86, 0, 64, 'acc', 'a = 2.5 m/s^2', lab=(6, -16)))
+    k = 0.95                                  # units per newton
+    fig.add(fig.fbd(322, 156, [('\\vec{F}_N', 90, 118 * k), ('\\vec{F}_G', 270, 118 * k), ('\\vec{f}_s', 0, 30 * k)],
+                    beside=[('\\vec{a}', 0, 40, 'acc')], beside_at=(402, 90)))
+    fig.add(fig.fnet(384, 230))
+    fig.add(fig.note(x=256, y=282))           # the truck sketch is not to scale; the diagram is
     return fig.save()
 
 
