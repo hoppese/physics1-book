@@ -1,9 +1,11 @@
 // names.js: what the link carries, and file names. No page needed (tested in node).
 // Everything travels after the # of the address, which browsers never send to a server:
-//   #t=Written Homework 3 & f=WH03 & p=3-4 & l=Rivera & g=Ana & d=Friday, Feb 12 & m=12345   (title, file code, the problems of this
-//   Bridge, last name, given name, when it is due, the number of the Moodle assignment). Only a NUMBER is taken for Moodle, never an address, so a doctored link
-//   cannot send a student to another site.
+//   #t=Written Homework 3 & f=WH03 & p=3-4 & l=Rivera & g=Ana & d=Friday, Feb 12 & m=(the assignment's address)
+//   (title, file code, the problems of this Bridge, last name, given name, when it is due, the Moodle assignment's own address).
+// The address is taken only if it is an assignment at Earlham's Moodle (or on the course's private test server, which nobody outside can reach),
+// so a doctored link cannot send a student to another site. A bare number is an assignment at Earlham.
 export const MOODLE = 'https://moodle.earlham.edu/mod/assign/view.php?id=';
+const ASSIGN = /^(?:https:\/\/moodle\.earlham\.edu|http:\/\/100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}:8080)\/mod\/assign\/view\.php\?id=\d{1,9}$/;
 
 const tidy = (s, n = 80) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
@@ -17,14 +19,14 @@ export function splitMoodleName(s) {
 }
 /** How a name is written on the pages: "Ana Rivera". */
 export const fullName = ({ first, last }) => [first, last].filter(Boolean).join(' ');
-export function scanLink(base, { title = '', code = '', last = '', first = '', due = '', cmid = '', problems = '' } = {}) {
+export function scanLink(base, { title = '', code = '', last = '', first = '', due = '', assign = '', problems = '' } = {}) {
   const q = new URLSearchParams();
-  for (const [k, v] of [['t', title], ['f', code], ['p', problems], ['l', last], ['g', first], ['d', due], ['m', String(cmid || '')]]) if (v) q.set(k, v);
+  for (const [k, v] of [['t', title], ['f', code], ['p', problems], ['l', last], ['g', first], ['d', due], ['m', String(assign || '')]]) if (v) q.set(k, v);
   return base.split('#')[0] + '#' + q;
 }
 export function readLink(hash) {
   const q = new URLSearchParams(String(hash || '').replace(/^#/, '')), m = q.get('m') || '';
-  return { title: tidy(q.get('t')), code: tidy(q.get('f'), 20).replace(/[^\w-]/g, ''), problems: problemList(q.get('p')), last: tidy(q.get('l')), first: tidy(q.get('g')), due: tidy(q.get('d')), cmid: /^\d{1,9}$/.test(m) ? m : '' };
+  return { title: tidy(q.get('t')), code: tidy(q.get('f'), 20).replace(/[^\w-]/g, ''), problems: problemList(q.get('p')), last: tidy(q.get('l')), first: tidy(q.get('g')), due: tidy(q.get('d')), assign: /^\d{1,9}$/.test(m) ? MOODLE + m : ASSIGN.test(m) ? m : '' };
 }
 /** What the assignment is called in Moodle's list: "Written Homework 3" is "Written HW 3" there. */
 export const moodleName = (title) => String(title || '').replace(/^Written Homework (?=\d+$)/, 'Written HW ');
@@ -50,10 +52,11 @@ export function problemWords(p) {
   const n = String(p || '').split('+').filter(Boolean); if (!n.length) return '';
   return n.length === 1 ? `problem ${n[0]}` : `problems ${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
 }
-/** RiveraAna-Set03-problems3-4-WedFeb10-161502.pdf: whose, which set, which problems, when it was made. The time to the second is in it, so
+/** p3-4-WedFeb10-Set03-RiveraAna-161502.pdf: which problems, the day, the set, whose, the time. The problems and the day come first because
+ *  Moodle's file box on a phone shows only about 12 letters of a name; and a set's files sort by problem. The time to the second is in it, so
  *  no two files of a student ever have the same name: Moodle never has to ask whether a new one should replace an old one. */
 export function fileName({ last, first, code, title, problems = '', at = new Date() }) {
   const two = (n) => String(n).padStart(2, '0'), en = (o) => at.toLocaleDateString('en-US', o);
-  return [plain(last) + plain(first) || 'Homework', String(code || '').replace(/^WH(?=\d+$)/, 'Set') || plain(title) || 'Homework', problems && `problem${/[-+]/.test(problems) ? 's' : ''}${problems}`,
-    en({ weekday: 'short' }) + en({ month: 'short' }) + at.getDate(), two(at.getHours()) + two(at.getMinutes()) + two(at.getSeconds())].filter(Boolean).join('-') + '.pdf';
+  return [problems && `p${problems}`, en({ weekday: 'short' }) + en({ month: 'short' }) + at.getDate(), String(code || '').replace(/^WH(?=\d+$)/, 'Set') || plain(title) || 'Homework',
+    plain(last) + plain(first), two(at.getHours()) + two(at.getMinutes()) + two(at.getSeconds())].filter(Boolean).join('-') + '.pdf';
 }
