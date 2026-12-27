@@ -433,15 +433,14 @@ def toc_html(toc):
                  else f'<a href="#{a}">{t}</a>')
     return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
 
-HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><div><p>Start each problem from a principle or an equation, and show these five writing skills:</p>'
+HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><div><p>Start each problem from a principle or an equation, and show these three writing skills:</p>'
          '<ol><li><b>Units on every answer.</b></li>'
-         '<li><b>Vector arrows:</b> on every vector, and on nothing that is not a vector.</li>'
-         '<li><b>A diagram with labeled axes and a + direction:</b> a motion diagram, a graph or a picture.</li>'
-         '<li><b>Write the equation with symbols first, numbers last.</b></li>'
-         '<li><b>Steps a reader can follow, with a closing line</b> that says why your answer is reasonable.</li></ol>'
-         '<p>Each problem is graded on its physics, out of its own points. The five skills are graded once for the whole set: the first time you miss a skill costs 1 point, '
-         'and later slips of the same kind are circled but cost nothing more.</p>'
-         '<p>Writing never costs more than 4 of the set’s 15 points, and a problem you honestly try never scores below half a point.</p></div></details>')
+         '<li><b>Correct vector symbols:</b> an arrow on every vector, and none on anything that is not a vector. For a magnitude, \\(v\\) and \\(|\\vec v|\\) are both fine.</li>'
+         '<li><b>Clear diagrams:</b> labeled axes and a + direction, on a motion diagram, a graph or a picture.</li></ol>'
+         '<p>Also write the equation with symbols first and numbers last, take steps a reader can follow, and end with a line that says why your answer is reasonable.</p>'
+         '<p>Each problem is graded on its physics, out of 2 points: 12 points for the six. Each writing skill is worth 1 point, given once for the whole set: the first miss costs that point, '
+         'and later misses of the same kind are circled but cost nothing more.</p>'
+         '<p>A problem you honestly try never scores below half a point.</p></div></details>')
 HOWTO_STUDY = HOWTO[:HOWTO.index('<p>Each problem is graded')] + '</div></details>'   # test practice is not graded: the skills without the points
 def written_set(k, nn):
     """<!--WRITTEN:NN--> -> the week's written homework (pages/written/NN.html), the whole set on every Bridge of the
@@ -450,7 +449,8 @@ def written_set(k, nn):
     On Bridge k the columns for classes not yet held are grayed, but their cards still open: a student may start early.
     Without the page's script every problem is shown in full. Problems only: no solutions in this repository.
     A part with data-practice (test practice: no points, not collected) is only on its "Study for Test N" page, and that
-    page shows nothing else of the set. Two sets can be on one page (Bridges 18, 27 and 35), so every id has the set's number."""
+    page shows nothing else of the set. An article with data-extra (extra practice: optional, not collected) is the last card of its
+    column, without a number (wp-N-x). Two sets can be on one page (Bridges 18, 27 and 35), so every id has the set's number."""
     f = os.path.join(HERE, 'pages', 'written', nn + '.html')
     if not os.path.exists(f): return ''
     t = re.sub(r'^\s*<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S).strip()
@@ -468,21 +468,21 @@ def written_set(k, nn):
         notes = ''.join(re.findall(r'<p class="wpart-note">.*?</p>', rest, re.S))
         if study: about, notes = about + notes, ''
         cols += (f'<div class="wcol{" later" if late else ""}"><p class="wcol-h"><b>{head}</b> <span>{pts}{" · not yet" if late else ""}</span></p>{notes}')
-        for body in re.findall(r'<article class="wprob">(.*?)</article>', rest, re.S):
-            h = re.search(r'<h4>Problem (\d+)\.\s*(.*?)\s*<span>(.*?)</span></h4>', body, re.S)
-            n, title, pp = h.group(1), h.group(2), h.group(3)
-            cols += (f'<button type="button" class="wcard" data-p="{N}-{n}" aria-expanded="false" aria-controls="wp-{N}-{n}"><small>Problem {n}</small><b>{title}</b><span>{pp}</span></button>')
+        for body in re.findall(r'<article class="wprob"(?: data-extra="1")?>(.*?)</article>', rest, re.S):
+            h = re.search(r'<h4>(?:Problem (\d+)|Extra practice)\.\s*(.*?)\s*<span>(.*?)</span></h4>', body, re.S)
+            n, title, pp = h.group(1) or 'x', h.group(2), h.group(3)
+            cols += (f'<button type="button" class="wcard" data-p="{N}-{n}" aria-expanded="false" aria-controls="wp-{N}-{n}"><small>{"Extra practice" if n == "x" else f"Problem {n}"}</small><b>{title}</b><span>{pp}</span></button>')
             note = f'<p class="wnote">This one is for after {day}\'s class. You can start it now if you like.</p>' if late else ''
             views += f'<article class="wprob" id="wp-{N}-{n}">{body.strip()}{note}</article>'
         cols += '</div>'
-    if study:   # (nothing here is graded: only the five skills, not the points; and why the numbers do not start at 1)
+    if study:   # (nothing here is graded: only the three skills, not the points; and why the numbers do not start at 1)
         first = min((int(x) for x in re.findall(r'class="wcard" data-p="\d+-(\d+)"', cols)), default=1)
         before = f' Problems 1 to {first - 1} were the homework you turned in.' if first > 2 else ''
         top = f'<h3 id="written-{N}">Test practice from written homework {N}</h3>{about}<p>Choose a problem to read it.{before}</p>'
     else:
         note = (' The grayed problems are for after ' + ' and '.join(d + "'s" for d in later) + (' class.' if len(later) == 1 else ' classes.') + ' You can start them early.' if later else ' Every problem is open now.')
         top = (f'<h3 id="written-{N}">Written homework {N}</h3><p class="moodle-note">Due <b>{esc(html.unescape(m.group(2)))}</b>, on paper or as a PDF: '
-               f'{m.group(3)} points for the whole set. Choose a problem to read it.{note}{elsewhere}</p>')
+               f'{m.group(3)} points for the whole set: 2 for each problem and 3 for writing skills. Choose a problem to read it.{note}{elsewhere}</p>')
     # where to hand it in: the Bridges fill this block with a QR code or a button that carries the student's name
     hand = '' if study else (f'<div class="handin" data-set="{N}" data-due="{esc(html.unescape(m.group(2)))}" data-scan="{SCAN}"><h4>Hand it in</h4>'
                              f'<p>On paper in class, or as a PDF in Written HW {N} in Moodle. <a href="{SCAN}" target="_blank" rel="noopener">Scan my pages</a></p></div>')
