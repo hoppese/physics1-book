@@ -243,7 +243,7 @@ def hw38_buoyancy():
     for yy, L in ((y0 + 16, 26), (y1 - 16, 34)):    # deeper on the side: a longer push, the same on both sides
         fig.add(fig.arrow(x0 - 2 - L, yy, x0 - 2, yy, 'force', 2, L=9, W=3.8),
                 fig.arrow(x1 + 2 + L, yy, x1 + 2, yy, 'force', 2, L=9, W=3.8))
-    fig.add(fig.net(262, by + 34, 90, 64, 'force', '\\vec{F}_B', lab=(0, -14)),
+    fig.add(fig.net(262, by + 34, 90, 60, 'force', '\\vec{F}_B', lab=(0, -14)),
             fig.text(262, by + 62, 'net push', 'ds', 'middle'))
     return fig.save()
 
