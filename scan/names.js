@@ -1,7 +1,7 @@
 // names.js: what the link carries, and file names. No page needed (tested in node).
 // Everything travels after the # of the address, which browsers never send to a server:
-//   #t=Written Homework 3 & f=WH03 & l=Rivera & g=Ana & d=Monday, Feb 15 & m=12345   (title, file code, last name, given
-//   name, when it is due, the number of the Moodle assignment). Only a NUMBER is taken for Moodle, never an address, so a doctored link
+//   #t=Written Homework 3 & f=WH03 & p=3-4 & l=Rivera & g=Ana & d=Friday, Feb 12 & m=12345   (title, file code, the problems of this
+//   Bridge, last name, given name, when it is due, the number of the Moodle assignment). Only a NUMBER is taken for Moodle, never an address, so a doctored link
 //   cannot send a student to another site.
 export const MOODLE = 'https://moodle.earlham.edu/mod/assign/view.php?id=';
 
@@ -17,14 +17,14 @@ export function splitMoodleName(s) {
 }
 /** How a name is written on the pages: "Ana Rivera". */
 export const fullName = ({ first, last }) => [first, last].filter(Boolean).join(' ');
-export function scanLink(base, { title = '', code = '', last = '', first = '', due = '', cmid = '' } = {}) {
+export function scanLink(base, { title = '', code = '', last = '', first = '', due = '', cmid = '', problems = '' } = {}) {
   const q = new URLSearchParams();
-  for (const [k, v] of [['t', title], ['f', code], ['l', last], ['g', first], ['d', due], ['m', String(cmid || '')]]) if (v) q.set(k, v);
+  for (const [k, v] of [['t', title], ['f', code], ['p', problems], ['l', last], ['g', first], ['d', due], ['m', String(cmid || '')]]) if (v) q.set(k, v);
   return base.split('#')[0] + '#' + q;
 }
 export function readLink(hash) {
   const q = new URLSearchParams(String(hash || '').replace(/^#/, '')), m = q.get('m') || '';
-  return { title: tidy(q.get('t')), code: tidy(q.get('f'), 20).replace(/[^\w-]/g, ''), last: tidy(q.get('l')), first: tidy(q.get('g')), due: tidy(q.get('d')), cmid: /^\d{1,9}$/.test(m) ? m : '' };
+  return { title: tidy(q.get('t')), code: tidy(q.get('f'), 20).replace(/[^\w-]/g, ''), problems: problemList(q.get('p')), last: tidy(q.get('l')), first: tidy(q.get('g')), due: tidy(q.get('d')), cmid: /^\d{1,9}$/.test(m) ? m : '' };
 }
 /** What the assignment is called in Moodle's list: "Written Homework 3" is "Written HW 3" there. */
 export const moodleName = (title) => String(title || '').replace(/^Written Homework (?=\d+$)/, 'Written HW ');
@@ -37,5 +37,23 @@ export function fileSort({ name = '', type = '' }) {
 /** The sentence for a file the scanner cannot take. */
 export const notUsable = (name) => `${name} is not a photo or a PDF.` + (/\.(docx?|pages|odt|rtf|pptx?|key|xlsx?|numbers)$/i.test(name) ? ' Export it as a PDF, then choose that.' : ' Choose photos of your pages, or a PDF.');
 const plain = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join('');
-/** RiveraAna-WH03.pdf */
-export function fileName({ last, first, code, title }) { return `${plain(last) + plain(first) || 'Homework'}-${code || plain(title) || 'Homework'}.pdf`; }
+/** Problem numbers as the student or the link gives them: "1 to 2", "1, 2" and "1-2" are all "1-2" (a run); "1, 2, 4" is "1+2+4".
+ *  '' when there is no number in it. */
+export function problemList(s) {
+  const t = tidy(s, 60).replace(/(\d+)\s*(?:-|\u2013|to|through)\s*(\d+)/gi, (all, a, b) => (+b > +a && +b - +a < 20 ? Array.from({ length: +b - +a + 1 }, (_, i) => +a + i).join(' ') : `${a} ${b}`));
+  const n = [...new Set((t.match(/\d{1,2}/g) || []).map(Number).filter(Boolean))].sort((a, b) => a - b);
+  return n.length > 1 && n.at(-1) - n[0] === n.length - 1 ? `${n[0]}-${n.at(-1)}` : n.join('+');
+}
+/** "3-4" -> "problems 3 and 4", "5-7" -> "problems 5 to 7", "2" -> "problem 2", "1+2+4" -> "problems 1, 2 and 4". */
+export function problemWords(p) {
+  const run = /^(\d+)-(\d+)$/.exec(p || ''); if (run) return `problems ${run[1]} ${+run[2] === +run[1] + 1 ? 'and' : 'to'} ${run[2]}`;
+  const n = String(p || '').split('+').filter(Boolean); if (!n.length) return '';
+  return n.length === 1 ? `problem ${n[0]}` : `problems ${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
+}
+/** RiveraAna-Set03-problems3-4-WedFeb10-161502.pdf: whose, which set, which problems, when it was made. The time to the second is in it, so
+ *  no two files of a student ever have the same name: Moodle never has to ask whether a new one should replace an old one. */
+export function fileName({ last, first, code, title, problems = '', at = new Date() }) {
+  const two = (n) => String(n).padStart(2, '0'), en = (o) => at.toLocaleDateString('en-US', o);
+  return [plain(last) + plain(first) || 'Homework', String(code || '').replace(/^WH(?=\d+$)/, 'Set') || plain(title) || 'Homework', problems && `problem${/[-+]/.test(problems) ? 's' : ''}${problems}`,
+    en({ weekday: 'short' }) + en({ month: 'short' }) + at.getDate(), two(at.getHours()) + two(at.getMinutes()) + two(at.getSeconds())].filter(Boolean).join('-') + '.pdf';
+}
