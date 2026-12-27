@@ -510,10 +510,14 @@ UNIT = {'kin': 'Kinematics', 'force': 'Forces & Newton’s laws', 'enmo': 'Energ
 SCAN = 'https://hoppese.github.io/physics1-book/scan/'   # the homework scanner (scan/, copied from the private course repository: never edit it here)
 WRITTEN_IN_BOOK = False      # True: the week's written homework shows on the book pages too, as it does on the graded Bridges
 
+# the videos that are on YouTube: {"title": {"yt": id}}, written by the recording studio (intro-physics-ii/videos/studio), never by hand
+VIDEOS = json.load(open(os.path.join(HERE, 'videos.json'), encoding='utf8')) if os.path.exists(os.path.join(HERE, 'videos.json')) else {}
 def book_video(vid, title):
     """A video on a book page: the full video, never one that stops for questions. One still to be recorded is a quiet line
     (video_todo's marked space stays on the graded Bridges, which intro-physics-i builds with these functions)."""
-    return video(vid, title) if vid != 'todo' else f'<p class="vid-soon">Video to come: {re.sub(r"\s*[(]Seth.*?[)]$", "", title)}</p>'
+    t = re.sub(r'\s*[(]Seth.*?[)]$', '', title)
+    if vid == 'todo': vid = (VIDEOS.get(html.unescape(t)) or {}).get('yt') or 'todo'
+    return video(vid, t) if vid != 'todo' else f'<p class="vid-soon">Video to come: {t}</p>'
 
 def written_note(k, nn):
     """The public page's one line in place of the set. The Bridges it names are the pages that have the set's marker."""
