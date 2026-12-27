@@ -24,6 +24,8 @@
       const put = (x, y) => { x = Math.max(-W, Math.min(W, Math.round(x))); y = Math.max(-H, Math.min(H, Math.round(y))); const o = pos[k === 'A' ? 'B' : 'A']; if (Math.hypot(x - o[0], y - o[1]) < 2) return; if (x !== pos[k][0] || y !== pos[k][1]) { pos[k] = [x, y]; draw(); } };
       let held = false;
       g.addEventListener('pointerdown', (ev) => { held = true; g.setPointerCapture(ev.pointerId); ev.preventDefault(); g.focus({ preventScroll: true }); });
+      // a finger: the drag is the ball's, not the page's (touch-action on a part of an SVG is not enough)
+      ['touchstart', 'touchmove'].forEach((t) => g.addEventListener(t, (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false }));
       g.addEventListener('pointermove', (ev) => { if (!held) return; const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()); put(p.x / S, -p.y / S); });
       ['pointerup', 'pointercancel'].forEach((t) => g.addEventListener(t, () => { held = false; }));
       g.addEventListener('keydown', (ev) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key]; if (!d) return; ev.preventDefault(); put(pos[k][0] + d[0], pos[k][1] + d[1]); });
