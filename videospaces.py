@@ -98,7 +98,21 @@ def wrong(j):
         for s in e['stops']:
             if not (isinstance(s, list) and len(s) == 2 and type(s[0]) in (int, float) and 0 <= s[0] < 36000 and is_(ITEM, s[1])): out.append(f'{i}: a stop is [seconds, question id], not {s!r}')
     return out
-def dump(j):
+
+KINDS, LONGEST = ('correction', 'not-counted'), 240
+def wrong_notices(j):
+    """The same for notices.json, the corrections that students see in red (intro-physics-i/afterclass/notices.py writes it): plain words, short, never an answer."""
+    is_ = lambda pat, x: isinstance(x, str) and re.fullmatch(pat, x)
+    if not isinstance(j, dict) or set(j) != {'v', 'updated', 'notices'} or j['v'] != 1 or not is_(WHEN, j['updated']) or not isinstance(j['notices'], dict): return ['it must be {"v": 1, "updated": time, "notices": {...}} and nothing else']
+    out = []
+    for i, n in j['notices'].items():
+        if not isinstance(n, dict) or set(n) != {'page', 'q', 'kind', 'date', 'text'}: out.append(f'{i}: it must have page, q, kind, date and text, and nothing else'); continue
+        if not is_(SPACE, i) or not is_(ITEM, n['page']) or not (n['q'] is None or is_(ITEM, n['q'])) or n['kind'] not in KINDS or not is_(r'\d{4}-\d\d-\d\d', n['date']): out.append(f'{i}: a wrong id, page, question, kind or date')
+        t = n['text']
+        if not isinstance(t, str) or len(t) > LONGEST or re.search(r'[<>\n]', t) or (not t.strip() and n['kind'] == 'correction') or (n['kind'] == 'not-counted' and n['q'] is None): out.append(f'{i}: plain words, at most {LONGEST} letters'); continue
+        if re.search(r'\b(answer|solution|correct (choice|option)|right (choice|option))s?\b[^.]{0,20}(\bis\b|\bare\b|:|=)', t, re.I): out.append(f'{i}: it seems to give an answer away, and everyone can read this file')
+    return out
+def dump(j, key='videos'):
     """The list as a file: one line for each video, so a change is one line in the history."""
-    v = ',\n'.join(f'  {json.dumps(i)}: {json.dumps(e)}' for i, e in sorted(j['videos'].items()))
-    return f'{{"v": 1, "updated": {json.dumps(j["updated"])}, "videos": {{' + (f'\n{v}\n' if v else '') + '}}\n'
+    v = ',\n'.join(f'  {json.dumps(i)}: {json.dumps(e, ensure_ascii=False)}' for i, e in sorted(j[key].items()))
+    return f'{{"v": 1, "updated": {json.dumps(j["updated"])}, "{key}": {{' + (f'\n{v}\n' if v else '') + '}}\n'

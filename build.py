@@ -539,7 +539,7 @@ def main():
     import bookfind
     os.makedirs(OUT, exist_ok=True)
     import shutil; shutil.copy(os.path.join(HERE, 'hw.css'), os.path.join(OUT, 'hw.css'))
-    for f in ('find.js', 'find.css', 'video-list.js', 'video-list.json'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
+    for f in ('find.js', 'find.css', 'video-list.js', 'video-list.json', 'notices.json'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
     ver = lambda f: hashlib.md5(open(os.path.join(HERE, f), 'rb').read()).hexdigest()[:8]
     FIND = f'<link rel="stylesheet" href="find.css?v={ver("find.css")}"><script defer src="find.js?v={ver("find.js")}"></script></head>'
     WATCH = f'<script defer src="video-list.js?v={ver("video-list.js")}"></script></head>'; spaces = videospaces.Spaces(HERE, 'p1', write=True)

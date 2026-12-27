@@ -1,4 +1,4 @@
-"""python3 tests/test_videolist.py: video-list.json is public and may hold only ids, times and YouTube ids; every video place on the pages keeps its lasting id.
+"""python3 tests/test_videolist.py: video-list.json is public and may hold only ids, times and YouTube ids; notices.json only short corrections, no answer; every video place on the pages keeps its lasting id.
 The same file in physics1-book, physics2-book and astro-book."""
 import copy, json, os, sys
 sys.dont_write_bytecode = True
@@ -21,6 +21,11 @@ bad(lambda x, e: e['stops'].append([5, 'How long does it fall?']))
 bad(lambda x, e: e['stops'].append(['5', 'stop'])); bad(lambda x, e: e['stops'].append([-1, 'stop'])); bad(lambda x, e: e['stops'].append([True, 'stop']))
 bad(lambda x, e: e.update(yt='https://youtu.be/dQw4w9WgXcQ')); bad(lambda x, e: e.update(updated='last week')); bad(lambda x, e: x['videos'].update({'Free fall': e}))
 bad(lambda x, e: e.pop('stops')); bad(lambda x, e: x.update(v=2))
+
+n = json.load(open(os.path.join(ROOT, 'notices.json'), encoding='utf8')); assert V.wrong_notices(n) == [], V.wrong_notices(n)
+note = lambda **x: {'v': 1, 'updated': now, 'notices': {'p1-ac17-1': {'page': 'p1-ac17', 'q': 'cart', 'kind': 'correction', 'date': '2027-02-03', 'text': 'Read “4 kg” as “5 kg”.', **x}}}
+assert V.wrong_notices(note()) == [] and V.wrong_notices(note(kind='not-counted', text='')) == [] and json.loads(V.dump(note(), 'notices')) == note()
+for x in ({'text': ''}, {'text': 'x' * 241}, {'text': '<b>Read</b>'}, {'text': 'The right answer is 3 N.'}, {'text': 'Answer: B'}, {'kind': 'regrade'}, {'q': 'a b'}, {'date': 'Feb 3'}, {'kind': 'not-counted', 'q': None}, {'key': 'B'}): assert V.wrong_notices(note(**x)), x
 
 s = V.Spaces(ROOT); assert not s.said, ('video-spaces.json is behind the pages: python3 build.py', s.said)
 for page, path in V.sources(ROOT):
