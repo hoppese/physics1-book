@@ -190,6 +190,8 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="stylesheet" href="hw.css">
 <script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']]}},options:{{menuOptions:{{settings:{{inTabOrder:false}}}}}},startup:{{pageReady:function(){{return MathJax.startup.defaultPageReady().then(function(){{if(!window.ResizeObserver)return;var o=new ResizeObserver(function(l){{l.forEach(function(e){{var c=e.target;if(c.scrollWidth>c.clientWidth+1)c.setAttribute('tabindex','0');else c.removeAttribute('tabindex')}})}});document.querySelectorAll('mjx-container[display="true"],mjx-container.m-wide').forEach(function(c){{o.observe(c)}})}})}}}}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body>'''
+# equations not yet set are small gray bars, never raw code (mathwait.js; the doubled braces are for HEAD.format)
+HEAD = HEAD.replace('<script>window.MathJax', '<script>' + re.sub(r'^/\*.*?\*/\n', '', open(os.path.join(HERE, 'mathwait.js'), encoding='utf8').read(), flags=re.S).replace('{', '{{').replace('}', '}}') + '</script><script>window.MathJax', 1)
 
 # The Weekly Sprint (the course's weekly timed game for extra credit; the leaderboard service is "the board"). Every
 # Physics 1 sprint, with the line students see on sprints.html. The ids and titles follow the board's drill list
