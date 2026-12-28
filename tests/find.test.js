@@ -6,7 +6,7 @@ const first = (q) => (F.search(ix, q).hits[0] || {}).url;
 
 test('the expected page comes first', () => {
   for (const [q, urls] of [['free-body diagram', ['10.html', '11.html']], ['acceleration', ['02.html']], ['momentum', ['25.html']], ['torque', ['31.html']],
-    ['friction', ['13.html']], ['projectile', ['06.html']], ['buoyancy', ['38.html', '39.html']]]) assert.ok(urls.includes(first(q)), `${q}: ${first(q)}`);
+    ['friction', ['13.html']], ['projectile', ['06.html']], ['buoyancy', ['optional-fluids-at-rest.html']]]) assert.ok(urls.includes(first(q)), `${q}: ${first(q)}`);
 });
 test('beginnings and misspellings', () => {
   assert.equal(first('accelaration'), first('acceleration')); assert.equal(first('torq'), '31.html'); assert.equal(first('fricton'), '13.html');

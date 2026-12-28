@@ -208,6 +208,9 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 # equations not yet set are small gray bars, never raw code (mathwait.js; the doubled braces are for HEAD.format)
 HEAD = HEAD.replace('<script>window.MathJax', '<script>' + re.sub(r'^/\*.*?\*/\n', '', open(os.path.join(HERE, 'mathwait.js'), encoding='utf8').read(), flags=re.S).replace('{', '{{').replace('}', '}}') + '</script><script>window.MathJax', 1)
 
+# a number and its unit stay on one line (unitjoin.js)
+HEAD = HEAD.replace('</head>', '<script>' + re.sub(r'^/\*.*?\*/\n', '', open(os.path.join(HERE, 'unitjoin.js'), encoding='utf8').read(), flags=re.S).replace('{', '{{').replace('}', '}}') + '</script></head>', 1)
+
 # The Weekly Sprint (the course's weekly timed game for extra credit; the leaderboard service is "the board"). Every
 # Physics 1 sprint, with the line students see on sprints.html. The ids and titles follow the board's drill list
 # (intro-physics-i/board/src/drills.js; the astronomy drills there are left out). play: the public page; a drill's timed

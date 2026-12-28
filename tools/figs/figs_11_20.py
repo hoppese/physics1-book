@@ -76,8 +76,8 @@ def hw14_ramp_block():
             fig.arrow(cx, cy, *p2, 'force', 1.8, dash='6 4', register=True))
     fig.add(fig.fbd(cx, cy, [dict(label='\\vec{F}_G', ang=270, len=G, lab=(16, 10)), ('\\vec{F}_N', th + 90, perp), ('\\vec{f}_s', th, par)]))
     fig.add(fig.angle(cx, cy, 40, 270, 270 + th, 'θ', lr=54))
-    fig.add(fig.math(cx - 30, p1[1] + 24, 'F_G sin θ', 'end', 'force', 16),
-            fig.math(p2[0] + 12, p2[1] + 10, 'F_G cos θ', 'start', 'force', 16))
+    fig.add(fig.math(cx - 0.6 * (cx - p1[0]) - 6, cy + 0.6 * (p1[1] - cy) - 14, 'F_G sin θ', 'end', 'force', 16),      # each beside its own dashed piece
+            fig.math(cx + 0.7 * (p2[0] - cx) + 10, cy + 0.7 * (p2[1] - cy) - 2, 'F_G cos θ', 'start', 'force', 16))
     fig.add(fig.math(424, 246, '\\vec{F}_net = 0', 'middle', 'force'))
     return fig.save()
 
@@ -117,7 +117,7 @@ def _slope_fbd(fig, cx, cy, th, G, fr, sign, name, lab=None):
     p1, p2, g = kit.pt(cx, cy, 180 + th, par), kit.pt(cx, cy, th - 90, perp), (cx, cy + G)
     if sign > 0:
         fig.add(fig.guide(*p1, *g), fig.guide(*p2, *g), fig.arrow(cx, cy, *p1, 'force', 1.8, dash='6 4', register=True))
-        fig.add(fig.math(p1[0] - 8, p1[1] + 22, 'F_G sin θ', 'end', 'force', 16))
+        fig.add(fig.math(cx - 0.6 * (cx - p1[0]) - 6, cy + 0.6 * (p1[1] - cy) - 14, 'F_G sin θ', 'end', 'force', 16))
     else:
         fig.add(fig.arrow(*p2, *g, 'force', 1.8, dash='6 4', register=True))
         fig.add(fig.math((p2[0] + g[0]) / 2 + 12, (p2[1] + g[1]) / 2 + 20, 'F_G sin θ', 'start', 'force', 16))
@@ -282,7 +282,7 @@ def hw18_banked():
     fig.add(fig.fbd(x, y, [('\\vec{F}_N', 90 + th, N, ), ('\\vec{F}_G', 270, G)]))
     fig.add(fig.angle(x, y, 46, 90, 90 + th, 'θ', lr=58))
     fig.add(fig.math(x + 8, tip[1] + 22, 'F_N cos θ', 'start', 'force', 16),
-            fig.math(x - 10, y + 24, 'F_N sin θ', 'end', 'force', 16))
+            fig.math(x - 22, y + 21, 'F_N sin θ', 'end', 'force', 16))
     fig.add(fig.vec(426, 120, 180, 40, 'acc', '\\vec{a}', lab=(20, -18)), fig.fnet(430, 196))
     fig.add(fig.note(x=210, y=252))
     return fig.save()
