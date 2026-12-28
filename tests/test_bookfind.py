@@ -6,7 +6,8 @@ import bookfind
 BOOK = tempfile.mkdtemp(prefix='physics1-book-test-')
 subprocess.run([sys.executable, os.path.join(ROOT, 'build.py'), BOOK], check=True, capture_output=True)
 SRC = os.path.join(ROOT, 'pages')
-CHAPTERS = [os.path.basename(f) for f in sorted(glob.glob(os.path.join(SRC, '[0-9][0-9].html')))]
+CHAPTERS = [os.path.basename(f) for f in sorted(glob.glob(os.path.join(SRC, '[0-9][0-9].html')) + glob.glob(os.path.join(SRC, '[0-9][0-9][a-z].html')), key=lambda f: os.path.basename(f).replace('.html', ''))]   # 29, 29b, 30
+CHAPTERS += ['final.html'] + [os.path.basename(f) for f in sorted(glob.glob(os.path.join(SRC, 'optional-*.html')))]   # after the classes: the final's study page, then the optional pages
 TERMS = os.path.join(ROOT, 'index-terms.json')
 QUIET = {'memorize'}
 
