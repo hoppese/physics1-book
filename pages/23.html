@@ -42,6 +42,19 @@
     <li><b>Which idea?</b> Energy, when you want <b>speeds at two places</b> and the path or the time does not matter. Force, when you need the acceleration at an instant.</li>
   </ul>
   <figure class="fig medium"><img src="img/hw23-energy-diagram.svg" alt="An energy diagram. A curve shows the potential energy U against position x: high on the left, a valley, then a hill on the right that rises above a flat dashed line at the total energy E. Between the curve and the line, a double arrow marks the kinetic energy K. Where the line meets the curve, on each side of the valley, dots mark the turning points. Over the hill, where U is more than E, the object cannot go."><figcaption>Reading an energy diagram.</figcaption></figure>
+  <details class="calc"><summary>Calculus: the force is the slope of U, with a minus sign</summary><div>
+    <p>On an energy diagram, the force always pushes toward lower \(U\), and harder where the curve is steeper:</p>
+    <p>\[ F_x = -\dfrac{dU}{dx} \]</p>
+    <div class="cq" role="group" aria-label="Try it (not graded)">
+      <p><b>Try it (not graded):</b> A bead slides along a wire, and its potential energy is \( U = 2.5x^2 - 14x \) (\(U\) in joules, \(x\) in meters). What is the force on it at \( x = 1.6\ \text{m} \)?</p>
+      <input type="radio" name="cq-23" id="cq-23-1"><label for="cq-23-1">\( F_x = -6.0\ \text{N} \)</label>
+      <p class="cq-a no"><b>Not quite:</b> That is the slope of \(U\). The curve goes down toward \(+x\) here, so which way is the bead pushed?</p>
+      <input type="radio" name="cq-23" id="cq-23-2"><label for="cq-23-2">\( F_x = +6.0\ \text{N} \)</label>
+      <p class="cq-a ok"><b>Right:</b> The slope is \( \dfrac{dU}{dx} = 5.0x - 14 = -6.0\ \text{N} \), and the force is minus that: toward \(+x\), where \(U\) is lower.</p>
+      <input type="radio" name="cq-23" id="cq-23-3"><label for="cq-23-3">\( F_x = -16\ \text{N} \)</label>
+      <p class="cq-a no"><b>Not quite:</b> That number is \(U\) itself, in joules. The force comes from how fast \(U\) changes with \(x\).</p>
+    </div>
+  </div></details>
   <p><b>Example:</b> A child slides from rest down a frictionless playground slide 2.2 m tall.</p>
   <p>\[ m g h = \tfrac12 m v^2 \quad\Rightarrow\quad v = \sqrt{2 g h} = \sqrt{2\,(9.8\ \text{m/s}^2)(2.2\ \text{m})} = 6.6\ \text{m/s} \]</p>
   <p>A straight slide or a twisty one gives the same speed at the bottom.</p>

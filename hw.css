@@ -85,7 +85,8 @@ ol.list small { color: var(--muted); white-space: nowrap; }
 .sim-steps ol { margin: 0; padding-left: 22px; gap: 8px; }
 @media (min-width: 1280px) {
   /* (beside the sim only while at least 230px is left; in Moodle's narrower window the steps go under it) */
-  .sim-pair { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; margin-right: calc(-1 * var(--side)); }
+  /* (clear: an open fold in the margin pushes the sim down; its steps never lie over the fold) */
+  .sim-pair { clear: right; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; margin-right: calc(-1 * var(--side)); }
   .sim-pair > .card.sim { flex: 0 0 auto; } .sim-pair > .sim-steps { flex: 1 1 230px; min-width: 0; max-width: var(--col); }
   .sim-pair .card.sim { width: min(calc(var(--w) + 2px), var(--col)); }
   .sim-steps { margin-top: 4px; font-size: 15.5px; border-left: 3px solid var(--zl, var(--rule)); padding-left: 12px; }
@@ -96,6 +97,14 @@ details.calc { border: 1px solid color-mix(in srgb, var(--calc) 35%, transparent
 details.calc > summary { color: var(--calc); list-style: none; }
 details.calc > summary::-webkit-details-marker { display: none; }
 details.calc > summary::before { content: "∫"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--calc); color: var(--paper); font: 700 14px/1 Georgia, serif; }
+/* a question inside a Calculus fold: not graded, no script (the chosen answer shows its own line) */
+.cq { margin-top: 12px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--calc) 35%, transparent); }
+.cq input { float: left; margin: 7px 8px 0 0; accent-color: var(--calc); }
+.cq label { display: block; padding: 2px 0; margin-left: 24px; cursor: pointer; }
+.cq .cq-a { display: none; margin: 2px 0 8px 24px; padding-left: 10px; border-left: 3px solid var(--calc); }
+.cq input:checked + label { font-weight: 600; }
+.cq input:checked + label + .cq-a { display: block; }
+.cq .fig { background: var(--paper); border-radius: 8px; padding: 6px; }
 .calc-key { display: inline-flex; align-items: center; gap: 6px; color: var(--calc); font-weight: 600; }
 .calc-key i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--calc); color: var(--paper); font: 700 12px/1 Georgia, serif; font-style: normal; }
 /* Memorize me: the last section of every page, what students must know by heart */

@@ -94,6 +94,17 @@ def hw22_stairs_ramp():
     return fig.save()
 
 
+def hw22_force_area():
+    """Page 22, the question in the fold "Calculus: work when the force changes": 12 N for 2.5 m, then straight down to
+    zero at 6.5 m, to scale. The area is not shaded: finding it is the question. Class small."""
+    fig = kit.Fig('hw22-force-area', 300, 200,
+                  'A graph of the force in newtons against position in meters. The force is a flat 12 N from 0 to 2.5 m, '
+                  'then a straight line down to zero at 6.5 m.')
+    ax = kit.Axes(fig, 48, 30, 186, 126, (0, 7), (0, 15), 1, 3, xtitle=('x', 'm'), ytitle=('F', 'N'))
+    fig.add(ax.frame(), ax.line([(0, 12), (2.5, 12), (6.5, 0)], 'force', 2.4))
+    return fig.save()
+
+
 def hw23_energy_diagram():
     """Page 23, "Get ready: conservation of energy", after the list "1. The idea": an energy diagram. U against
     position, a flat line at the total E, the gap between them is K; the turning points are where the line meets
@@ -331,7 +342,7 @@ def hw30_fan():
     return fig.save()
 
 
-FIGS = (hw21_work_angle, hw21_crate_push, hw22_stairs_ramp, hw23_energy_diagram, hw24_spring, hw25_landing_graph,
+FIGS = (hw21_work_angle, hw21_crate_push, hw22_stairs_ramp, hw22_force_area, hw23_energy_diagram, hw24_spring, hw25_landing_graph,
         hw26_skaters, hw27_clay_cart, hw28_momentum_sum, hw30_fan)
 
 if __name__ == '__main__':

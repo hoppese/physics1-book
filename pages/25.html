@@ -63,6 +63,15 @@
   <details class="calc"><summary>Calculus: impulse as an integral</summary><div>
     <p>Newton’s 2nd law in its original form is \( \vec F_\text{net} = \dfrac{d\vec p}{dt} \). Integrate over the collision:</p>
     <p>\[ \vec J = \int_{t_i}^{t_f} \vec F_\text{net}\, dt = \vec p_f - \vec p_i \]</p>
+    <div class="cq" role="group" aria-label="Try it (not graded)">
+      <p><b>Try it (not graded):</b> A racket pushes on a ball with a net force that grows as \( F = 3600\,t \) (\(F\) in newtons, \(t\) in seconds). What impulse does the ball get in the first 0.020 s?</p>
+      <input type="radio" name="cq-25" id="cq-25-1"><label for="cq-25-1">1.44 N·s</label>
+      <p class="cq-a no"><b>Not quite:</b> That is the final force, 72 N, for the whole time. The force was smaller before.</p>
+      <input type="radio" name="cq-25" id="cq-25-2"><label for="cq-25-2">0.72 N·s</label>
+      <p class="cq-a ok"><b>Right:</b> \( J = \int_0^{0.020\ \text{s}} 3600\,t\,dt = 1800\,(0.020)^2 = 0.72\ \text{N·s} \): the area of a triangle.</p>
+      <input type="radio" name="cq-25" id="cq-25-3"><label for="cq-25-3">72 N·s</label>
+      <p class="cq-a no"><b>Not quite:</b> 72 is the force at the end, in newtons. The impulse adds up \( F\,dt \) over the push.</p>
+    </div>
   </div></details>
   <!--OPENSTAX:9.2-->
   <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on impulse: a ball bouncing off a wall, landing with bent knees, and what an airbag really changes.</p>
