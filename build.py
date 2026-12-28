@@ -440,8 +440,8 @@ HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><
          '<li><b>Correct vector symbols:</b> an arrow on every vector, and none on anything that is not a vector. For a magnitude, \\(v\\) and \\(|\\vec v|\\) are both fine.</li>'
          '<li><b>Clear diagrams:</b> labeled axes and a + direction, on a motion diagram, a graph or a picture.</li></ol>'
          '<p>Also write the equation with symbols first and numbers last, take steps a reader can follow, and end with a line that says why your answer is reasonable.</p>'
-         '<p>Each problem is graded on its physics, out of 2 points: 12 points for the six. Each writing skill is worth 1 point, given once for the whole set: the first miss costs that point, '
-         'and later misses of the same kind are circled but cost nothing more.</p>'
+         '<p>Each problem is graded on its physics, out of 2 points: 12 points for the six. Each writing skill is worth 1 point, given once for the whole set: the first slip is only circled, '
+         'and a second slip of the same kind (say, two answers without the right unit) costs that point. Later ones cost nothing more.</p>'
          '<p>A problem you honestly try never scores below half a point.</p></div></details>')
 HOWTO_STUDY = HOWTO[:HOWTO.index('<p>Each problem is graded')] + '</div></details>'   # test practice is not graded: the skills without the points
 def written_set(k, nn):
@@ -595,6 +595,21 @@ def main():
         o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
         o += body + f'<p class="nav">{prev_}<a href="index.html">Contents</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
         pages.append((f'{k:02d}.html', glossary.glossary(o, page_name(k))))
+    # optional pages (pages/optional-*.html): in the book only, after the course's own pages. In no Bridge, on no test, worth no points (Seth, 2026-12-27)
+    for f in sorted(x for x in os.listdir(os.path.join(HERE, 'pages')) if re.fullmatch(r'optional-[\w-]+\.html', x)):
+        raw = open(os.path.join(HERE, 'pages', f), encoding='utf8').read(); id = f[:-5]
+        title, question = (re.search(rf'<!--{k}:(.*?)-->', raw, re.S).group(1).strip() for k in ('TITLE', 'QUESTION'))
+        body = raw[raw.index('<section'):]; warns.extend(w.replace('homework ', '') for w in lint(id, body) if 'no Memorize me' not in w)
+        body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
+        body = re.sub(r'(<figure class="card sim".*?</figure>)\s*(<ol class="steps">.*?</ol>)', r'<div class="sim-pair">\1<div class="sim-steps"><b class="dig-k">Try this</b>\2</div></div>', body, flags=re.S)
+        body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
+        body = dig_layout(re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2), id, spaces), body))
+        body = re.sub(r'<!--.*?-->', '', body, flags=re.S); toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
+        body = book.add(id, f, 'Optional', title, body, num='Optional', note='not on a test', sub=part_name)
+        o = HEAD.format(title=f'Optional: {title} · Physics 1', desc=esc(f'An optional page: {title}.')) + ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
+             f'<h1>Optional: {title}</h1><dl class="facts"><dt>Graded?</dt><dd>No. Nothing here is due, graded or on a test. It is here for anyone who wants more.</dd></dl><p class="bigq"><b>The question</b> {question}</p></div></header>')
+        o += '<main class="in">' + toc_html(toc) + body + f'<p class="nav"><span></span><a href="index.html">Contents</a><span></span></p></main>{JS}</body></html>\n'
+        pages.append((f, glossary.glossary(o, f'Optional: {title}')))
     # the strip on every page names every page, so the pages are written once all are known
     for ch, (f, o) in zip(book.chs, pages):
         open(os.path.join(OUT, f), 'w', encoding='utf8').write((o.replace('</head>', WATCH, 1) if 'class="vspace"' in o else o).replace('</head>', FIND, 1).replace('<body>', '<body>' + book.bar(ch), 1))

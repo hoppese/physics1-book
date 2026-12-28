@@ -1,7 +1,7 @@
-<!-- Bridge 14: after class 14 (Friction), before class 15 (Drag & terminal speed), a Friday: Paddy Friday teaser.
+<!-- Bridge 14: after class 14 (Friction), before class 15 (Friction in depth), a Friday: Paddy Friday teaser.
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
      Graded questions: moodle/src/hw14.py. -->
-<!--QUESTION:Why does a falling object stop speeding up?-->
+<!--QUESTION:How far does a sliding thing go before it stops?-->
 <section id="back">
   <h2>Practice: friction</h2>
   <ul class="know">
@@ -26,54 +26,48 @@
     <li>Open <b>Presets</b> and pick <b>Block on a ramp</b>. Click <b>Block 1</b>: is \(F_\text{N}\) bigger or smaller than its weight?</li>
   </ol>
   <!--OPENSTAX:6.2-->
-  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a crate at steady speed, a push that is too small, a block resting on a ramp, and the crate above.</p>
+  <p class="moodle-note">In Moodle, <b>questions 1–3</b> are on this class: a box pulled at an angle, a push that is too small, and when a crate breaks free.</p>
   <!--WRITTEN:05-->
 </section>
 
 <section id="ahead">
-  <h2>Prep: drag and terminal speed</h2>
-  <p>Air and water push back on anything moving through them. Friday is about that push, and why a falling object stops speeding up.</p>
-  <h3>1. The idea</h3>
+  <h2>Prep: friction and Newton’s 2nd law</h2>
+  <p>Friday puts friction into the 2nd law. It answers two questions: how far does a sliding thing go, and how steep can a ramp get before things slip?</p>
+  <h3>1. Sliding to a stop</h3>
   <ul class="know">
-    <li><b>Drag</b> \(D\) is the force of the air (or water) on a moving object. It points <b>opposite the velocity</b>.</li>
-    <li>Unlike kinetic friction, drag <b>grows with speed</b>. For a ball, a car or a skydiver in air:
-      \[ D = \tfrac12\, C \rho A v^2 \]
-      Here \(C\) is the drag coefficient (about 0.3 to 1.2, set by the shape), \( \rho = 1.2\ \text{kg/m}^3 \) is the density of air, and \(A\) is the area facing the wind.</li>
-    <li>Twice the speed means four times the drag.</li>
-    <li>Drop something from rest. At first \( D = 0 \) and \( a = g \). As it speeds up, drag grows, the net force shrinks, and so does the acceleration.</li>
-    <li>When drag has grown to equal the weight, the net force is zero. The speed stops changing: this is the <b>terminal speed</b>.
-      \[ \tfrac12\, C\rho A v_t^2 = mg \qquad\Rightarrow\qquad v_t = \sqrt{\dfrac{2mg}{C\rho A}} \]</li>
+    <li>Give a crate a shove across a level floor and let go. The push is over, so kinetic friction is the only force along the floor.</li>
+    <li>So friction <b>is</b> the net force, and it points against the velocity:
+      \[ \mu_k mg = ma \qquad\Rightarrow\qquad a = \mu_k g \]
+      The mass cancels: a heavy crate and a light one slow down alike.</li>
+    <li>The acceleration is constant, so the rest is motion you know. From the speed \(v_0\) to a stop:
+      \[ 0 = v_0^2 - 2\,a\,d \qquad\Rightarrow\qquad d = \dfrac{v_0^2}{2\mu_k g} \]</li>
+    <li>The distance grows with the <b>square</b> of the starting speed. That is why speeding matters so much when you brake.</li>
   </ul>
-  <figure class="fig medium"><img src="img/hw14-falling.svg" alt="Three free-body diagrams of a falling object, each with the force of gravity F_G pointing down. Just let go: no drag, and the acceleration points down. Speeding up: an upward drag force D, shorter than F_G, and a smaller acceleration. At terminal speed: D as long as F_G, and no acceleration. Beside each, the net force F_net: down, then down but shorter, then zero."><figcaption>Falling from rest: drag grows until it matches the weight.</figcaption></figure>
-  <p><b>Example:</b> An 80 kg skydiver falls belly-down, with \( C = 0.80 \) and \( A = 0.70\ \text{m}^2 \).</p>
-  <p>\[ v_t = \sqrt{\dfrac{2\,(80\ \text{kg})(9.8\ \text{m/s}^2)}{(0.80)(1.2\ \text{kg/m}^3)(0.70\ \text{m}^2)}} \approx 48\ \text{m/s} \]</p>
-  <details class="calc"><summary>Calculus: the speed of a falling object with drag</summary><div>
-    <p>With down positive and \( b = \tfrac12 C\rho A \), Newton’s 2nd law is a differential equation:</p>
-    <p>\[ m\dfrac{dv}{dt} = mg - b v^2 \qquad\Rightarrow\qquad v(t) = v_t \tanh\!\left(\dfrac{g t}{v_t}\right) \]</p>
-    <p>The speed creeps up toward \(v_t\) but never quite reaches it.</p>
-  </div></details>
-  <!--VIDEO:todo|Drag and terminal speed: why a falling skydiver stops speeding up (Seth, 3 minutes or less)-->
-  <h3>2. A fall with shrinking acceleration</h3>
-  <!-- GAME WANTED: drop objects with drag (choose mass, area, shape; coffee filters, a skydiver opening a chute); predict the terminal speed, then drop and read the v–t graph -->
-  <!--SIM:motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4.8:1,2.4:1,1.2:1,0.6:1,0.3:1,0:2-->
+  <p><b>Example:</b> A crate starts across the floor at 4.5 m/s, with \( \mu_k = 0.35 \).</p>
+  <p>\[ a = (0.35)(9.8\ \text{m/s}^2) = 3.43\ \text{m/s}^2 \qquad d = \dfrac{(4.5\ \text{m/s})^2}{2\,(3.43\ \text{m/s}^2)} = 2.95\ \text{m} \]</p>
+  <!--VIDEO:todo|How far does it slide? Newton’s 2nd law with kinetic friction (Seth, 3 minutes or less)-->
+  <h3>2. Shoved up a ramp</h3>
+  <ul class="know">
+    <li>While the crate still slides <b>up</b>, two things slow it: friction and gravity’s part along the slope. Both point down the ramp.</li>
+    <li>Once it stops, friction can turn around. Static friction now points up the ramp and holds the crate, if it can grip hard enough.</li>
+  </ul>
+  <figure class="fig medium"><img src="img/hw14-sliding.svg" alt="Left: a crate sliding to the right on a level floor, with its velocity to the right. Its free-body diagram: the force of gravity F_G down, the normal force F_N up, equally long, and kinetic friction f_k to the left. The net force F_net beside it points left, as long as the friction. Right: a crate sliding up a ramp at angle θ, with its velocity up the slope. Its free-body diagram: F_G straight down, F_N out of the slope, and f_k down the slope. The net force F_net beside it points down the slope and is longer than the friction."><figcaption>After the shove: nothing pushes forward any more, and friction points against the sliding.</figcaption></figure>
+  <h3>3. Try it (not graded): how far?</h3>
+  <!--SIM:forces-lab?lab=eyJ2IjoxLCJlIjpbWyJzdXJmYWNlIiwxLC0zLDAsMCw5LDAuNDUsMC4zNV0sWyJibG9jayIsMiwtMi40LDAuMTUsNSwwLjQsMC4zLDAsNC41LDAsMC41LDAuNF1dfQ&stage=3-->
   <ol class="steps">
-    <li>You are on <b>Program the motion</b> with <b>Acceleration pieces</b>. The cart stands in for a falling object: as drag grows, each 1 s piece halves the acceleration. (The first piece is already less than \(g\): it is the average over that second.)</li>
-    <li>Before you run it, sketch the velocity graph. Each piece adds \( a_x\,\Delta t \): work out the final velocity before you read <b>vₓ after</b> in the panel.</li>
-    <li>Press <b>▶ Run</b>. Where is the v–t graph steepest? Where is it flat?</li>
-    <li>Once the acceleration is zero, what does that say about the forces on a falling object?</li>
+    <li>This is the crate of the example: 5 kg, already moving at 4.5 m/s. Press <b>▶ Run</b> and see where it stops.</li>
+    <li><b>Predict:</b> with twice the mass, does it slide farther? Click <b>Block 2</b>, change its mass, and run again.</li>
+    <li>Now halve the starting velocity \(v_x\) instead. How much of the distance is left?</li>
   </ol>
   <h3>Paddy Friday</h3>
   <p><b>Think it over for Friday’s class.</b> There is nothing to hand in.</p>
   <p>Paddy (75 kg) is on the ground with the rope sliding through his hands, while the full 180 kg barrel hangs from the other end. How big a friction force would his grip need to hold the barrel still, and could he stay on the ground while doing it?</p>
-  <!--OPENSTAX:6.4-->
-  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on drag: forces at terminal speed, a skydiver’s terminal speed, and the acceleration on the way there.</p>
+  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on this Prep: how far a crate slides, a faster start, and a skier coasting uphill.</p>
 </section>
 
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
     <li>Friction: \( f_k = \mu_k F_\text{N} \) and \( f_s \le \mu_s F_\text{N} \).</li>
-    <li>Drag points opposite the velocity and grows with the speed.</li>
-    <li>At terminal speed the net force is zero.</li>
   </ul>
 </section>

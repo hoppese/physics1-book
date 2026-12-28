@@ -1,33 +1,38 @@
-<!-- Bridge 15: after class 15 (Drag & terminal speed), before class 16 (Newton's 3rd law & interacting objects).
+<!-- Bridge 15: after class 15 (Friction in depth), before class 16 (Newton's 3rd law & interacting objects).
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
      Graded questions: moodle/src/hw15.py. -->
 <!--QUESTION:When you push on something, what pushes back?-->
 <section id="back">
-  <h2>Practice: drag and terminal speed</h2>
+  <h2>Practice: how far, and how steep</h2>
   <ul class="know">
-    <li>Drag points opposite the velocity and grows with speed:
-      \[ D = \tfrac12\, C \rho A v^2 \qquad \rho_\text{air} = 1.2\ \text{kg/m}^3 \]</li>
-    <li>Because of the \(v^2\): twice the speed, four times the drag.</li>
-    <li>Falling from rest: the acceleration starts at \(g\) and shrinks as drag grows. The velocity graph starts steep and flattens out.</li>
-    <li>At terminal speed, drag equals weight, the net force is zero and the velocity stays constant:
-      \[ v_t = \sqrt{\dfrac{2mg}{C\rho A}} \]</li>
-    <li>Same shape, four times the mass: twice the terminal speed (the \(m\) is under a square root). A bigger area gives a smaller terminal speed: that is how a parachute works.</li>
+    <li>Draw the free-body diagram first. Then use Newton’s 2nd law twice: <b>across</b> the surface for \(F_\text{N}\), <b>along</b> it for \(a\).</li>
+    <li>Sliding on a level floor with nothing pushing: \( a = \mu_k g \), against the velocity. The mass cancels.</li>
+    <li>Tilt a ramp slowly. Static friction grows to match \( mg\sin\theta \), until it reaches its limit. Just before the block slips,
+      \[ \mu_s\, mg\cos\theta = mg\sin\theta \qquad\Rightarrow\qquad \mu_s = \tan\theta \]
+      The mass cancels again. So the angle where a block slips measures \(\mu_s\).</li>
+    <li>Once it slips, friction drops to kinetic and the block speeds up down the ramp:
+      \[ a = g\,(\sin\theta - \mu_k\cos\theta) \]</li>
+    <li>On a ramp, kinetic friction points <b>against the sliding</b>: up the ramp for a block going down, down the ramp for a block going up.</li>
   </ul>
-  <!--VIDEO:todo|Terminal speed: coffee filters and a skydiver, worked through (Seth, 3 minutes or less)-->
-  <h3>Try it (not graded): build a terminal speed</h3>
-  <!-- GAME WANTED: drop objects with drag (choose mass, area, shape; coffee filters, a skydiver opening a chute); predict the terminal speed, then drop and read the v–t graph -->
-  <!--SIM:motion-lab?activity=program&build=acceleration&start=0&velocity=0&pieces=4:1,0:4-->
+  <figure class="fig medium"><img src="img/hw15-slip.svg" alt="Left: a block on a ramp at angle θ just before it slips. Its free-body diagram: the force of gravity F_G straight down, the normal force F_N out of the slope, and static friction f_s up the slope. Beside it: F_net = 0. Right: the same block sliding down, with its velocity down the slope. F_G and F_N are the same, but kinetic friction f_k up the slope is shorter, and the net force F_net points down the slope."><figcaption>Same ramp, a moment apart: friction drops when the block lets go.</figcaption></figure>
+  <!--VIDEO:todo|At what angle does it slip? Friction on a tilted board (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): how steep?</h3>
+  <!--SIM:forces-lab?preset=incline&stage=3-->
   <ol class="steps">
-    <li>You are on <b>Program the motion</b> with <b>Acceleration pieces</b>. The cart is a falling object; each piece adds \( a_x\,\Delta t \) to its velocity.</li>
-    <li>Build a fall that reaches <b>7.5 m/s</b>: 1 s pieces, each \(a_x\) smaller than the last, the last one 0. Add pieces with <b>+ Add a piece</b>.</li>
-    <li>Press <b>▶ Run</b> and check \(v_{x,\text{end}}\) under the pieces. Did you reach 7.5 m/s?</li>
-    <li>Sketch the v–t graph you would get if drag were twice as strong. Is the terminal speed reached sooner or later?</li>
+    <li>This ramp rises at 30° and has \( \mu_s = 0.40 \). Press <b>▶ Run</b>: the block slides.</li>
+    <li><b>Predict:</b> what is the steepest angle that still holds the block?</li>
+    <li>Click the ramp and set its angle to your prediction. Then try half a degree more and half a degree less.</li>
+    <li>Double the block’s mass. Does the angle change?</li>
   </ol>
   <details class="deeper"><summary>Check your answer</summary><div>
-    <p>Sooner, and it is lower. With twice the drag at every speed, the drag matches the weight at a smaller speed.</p>
+    <p>\( \tan\theta = 0.40 \), so \( \theta = 21.8^\circ \). The mass makes no difference.</p>
   </div></details>
-  <!--OPENSTAX:6.4-->
-  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: drag on a car, doubling the speed, a baseball’s terminal speed, and stacked coffee filters.</p>
+  <details class="deeper"><summary>Dig deeper: things that fall through air</summary><div>
+    <p>The air’s push grows with speed. So a falling skydiver reaches a steady speed, where the net force on her is zero.</p>
+    <p>If you want the numbers, there is an <a href="optional-drag.html">optional page</a>. It is not on any test.</p>
+  </div></details>
+  <!--OPENSTAX:6.2-->
+  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: just enough grip on a ramp, a skid mark, a crate that slips, and a sled pulled uphill.</p>
   <!--WRITTEN:05-->
 </section>
 
@@ -59,13 +64,12 @@
     <li>The partner has the same magnitude, the opposite direction and the same type. For a book on a table, what is the partner of the table’s push?</li>
   </ol>
   <!--OPENSTAX:5.5-->
-  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the 3rd law: a truck and a bug, two blocks pushed together, and the partner of a weight. The drill counts separately, once it is in Moodle.</p>
+  <p class="moodle-note">In Moodle, <b>questions 6–8</b> are on the 3rd law: a truck and a bug, two blocks pushed together, and the partner of a weight. The drill counts separately, once it is in Moodle.</p>
 </section>
 
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
-    <li>Drag points opposite the velocity and grows with the speed.</li>
     <li>Newton’s third law: \( \vec F_{A\text{ on }B} = -\vec F_{B\text{ on }A} \): same magnitude, opposite direction, on different objects.</li>
   </ul>
 </section>
