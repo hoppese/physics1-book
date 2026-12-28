@@ -1,7 +1,7 @@
-<!-- Bridge 31: after class 31 (Rotational kinematics), before class 32 (Torque, moment of inertia & rotational energy).
+<!-- Bridge 31: after class 31 (Rotational kinematics), before class 32 (Torque).
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
-     Graded questions: moodle/src/hw31.py. No rotation sims yet: both activities are hands-on predictions, with GAME WANTED notes. -->
-<!--QUESTION:What makes something start to turn?-->
+     Graded questions: afterclass/pages/31.js. No rotation sims yet: both activities are hands-on predictions, with GAME WANTED notes. -->
+<!--QUESTION:Why is the handle on the far side of the door?-->
 <section id="back">
   <h2>Practice: rotational kinematics</h2>
   <ul class="know">
@@ -28,8 +28,8 @@
 </section>
 
 <section id="ahead">
-  <h2>Prep: torque, moment of inertia and rotational energy</h2>
-  <p>A force makes things speed up. Wednesday asks what makes things start to <b>turn</b>, and why some things are harder to spin than others.</p>
+  <h2>Prep: torque</h2>
+  <p>A force makes things speed up. Friday asks what makes things start to <b>turn</b>.</p>
   <h3>1. The idea</h3>
   <ul class="know">
     <li>A force turns an object about an axis only if its line misses the axis. Push a door toward its hinges and nothing turns.</li>
@@ -37,11 +37,7 @@
       \[ \tau = rF\sin\phi = r_\perp F \]
       The <b>lever arm</b> \( r_\perp \) is the perpendicular distance from the axis to the line of the force.</li>
     <li>Same force, bigger lever arm, bigger torque: that is why door handles sit far from the hinges. Counterclockwise torques count as positive, clockwise as negative.</li>
-    <li>The <b>moment of inertia</b> \(I\) says how hard it is to change an object’s spin. It depends on how the mass is spread out, not just how much there is:
-      \[ I = \sum m r^2 \]</li>
-    <li>For common shapes of mass \(M\) and radius \(R\): hoop \( MR^2 \); solid disk \( \tfrac12 MR^2 \); solid ball \( \tfrac25 MR^2 \); hollow ball \( \tfrac23 MR^2 \); rod of length \(L\) about its middle \( \tfrac1{12} ML^2 \), about one end \( \tfrac13 ML^2 \).</li>
-    <li>A spinning object has <b>rotational kinetic energy</b>, even if it goes nowhere:
-      \[ K_\text{rot} = \tfrac12 I\omega^2 \]</li>
+    <li>When several forces act, add their torques with their signs. The sum is the <b>net torque</b> \( \tau_\text{net} \), and its sign says which way the object starts to turn.</li>
   </ul>
   <p><b>Example:</b> You pull on a 0.30 m wrench with 75 N, at right angles to the handle.</p>
   <p>\[ \tau = rF\sin 90^\circ = (0.30\ \text{m})(75\ \text{N}) = 22.5\ \text{N·m} \]</p>
@@ -55,12 +51,8 @@
     <li>Now try it on a real door, pushing with one finger at each place. Does it match your prediction?</li>
     <li>Push at the handle but straight toward the hinges. Predict the torque first, then try.</li>
   </ol>
-  <details class="calc"><summary>Calculus: moments of inertia from an integral</summary><div>
-    <p>For a smooth object, the sum becomes an integral over its mass:</p>
-    <p>\[ I = \int r^2\,dm \qquad \text{rod about one end: } I = \int_0^L x^2 \dfrac{M}{L}\,dx = \tfrac13 ML^2 \]</p>
-  </div></details>
   <!--OPENSTAX:10.6-->
-  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on the new ideas: the torque of a dumbbell on your elbow, the best way to push a door, and the energy of a spinning bicycle wheel.</p>
+  <p class="moodle-note">In Moodle, the Prep questions are on torque: a dumbbell on your elbow, a wrench you cannot pull straight, and a seesaw in Rotation Bench.</p>
 </section>
 
 <section id="memorize">
@@ -68,7 +60,5 @@
   <ul>
     <li>The pairs: x and θ, v and ω, a and α. The constant-acceleration equations carry over with the new letters.</li>
     <li>Torque: \( \tau = rF\sin\phi = r_\perp F \), in N·m.</li>
-    <li>Moment of inertia: \( I = \sum m r^2 \).</li>
-    <li>Rotational kinetic energy: \( K_\text{rot} = \tfrac12 I\omega^2 \).</li>
   </ul>
 </section>

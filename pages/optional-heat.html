@@ -1,0 +1,78 @@
+<!-- Optional page: temperature and heat. Seth, 2026-12-27: fluids and heat are not taught in the course this year, so that mechanics gets the time,
+     but the text, questions and videos are kept here, ready to use. Not in a Bridge, not on a test, no points. Moved here from the old Bridge 40 (Prep).
+     The questions between the PRACTICE marks are written by intro-physics-i/afterclass/optional_page.mjs from
+     intro-physics-i/afterclass/pages/optional-heat.js: change them there. -->
+<!--TITLE:Temperature and heat-->
+<!--QUESTION:Where does energy go when it seems to disappear?-->
+<section id="idea">
+  <h2>Temperature and heat</h2>
+  <p>A braking car stops, and its kinetic energy seems to vanish. It is now in the jiggling of molecules: too many to track one at a time, but we can track their average.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Temperature</b> measures the average kinetic energy of the random motion of molecules:
+      \[ \overline{K} = \tfrac32 k_B T \qquad k_B = 1.38\times10^{-23}\ \text{J/K} \]
+      with \(T\) in kelvin: \( T = T_C + 273 \).</li>
+    <li>That gives a typical molecule’s speed, the root-mean-square speed, with \(M\) the molar mass in kg/mol:
+      \[ v_\text{rms} = \sqrt{\dfrac{3RT}{M}} \qquad R = 8.31\ \text{J/(mol·K)} \]</li>
+    <li><b>Thermal energy</b> \(E_\text{th}\) is the total energy of all that random motion. Friction, drag and crashes turn ordered motion into it.</li>
+    <li><b>Heat</b> \(Q\) is energy that flows because of a temperature difference, from hot to cold. Warming a mass \(m\) by \(\Delta T\) takes
+      \[ Q = mc\,\Delta T \]
+      where the specific heat \(c\) is 4186 J/(kg·K) for water and 450 J/(kg·K) for iron.</li>
+    <li><b>First law of thermodynamics:</b> \( \Delta E_\text{th} = Q + W \), with \(W\) the work done <b>on</b> the system. Energy is always conserved, once thermal energy is counted.</li>
+    <li><b>Second law</b> (in one line): heat flows on its own only from hot to cold, and ordered energy that spreads into random motion never all comes back.</li>
+  </ul>
+  <p><b>Example:</b> A 1200 kg car brakes from 25 m/s to a stop. Its kinetic energy,</p>
+  <p>\[ K = \tfrac12 (1200\ \text{kg})(25\ \text{m/s})^2 = 3.75\times10^{5}\ \text{J}, \]</p>
+  <p>goes into its four iron brake discs, 24 kg in all. If they keep it all:</p>
+  <p>\[ \Delta T = \dfrac{Q}{mc} = \dfrac{3.75\times10^{5}\ \text{J}}{(24\ \text{kg})(450\ \text{J/(kg·K)})} = 35\ \text{K} \]</p>
+  <!--VIDEO:todo|Temperature is jiggling: heat, thermal energy and the first law (Seth, 3 minutes or less)-->
+  <h3>2. How fast are the air molecules?</h3>
+  <!--SIM:kinetic-theory-speeds?T=300&M=28&hide=1-->
+  <ol class="steps">
+    <li>Nitrogen (<b>Molar mass M</b> 28 g/mol), most of the air, at <b>Temperature T</b> 300 K. Predict \(v_\text{rms}\), then press <b>tap to check</b> beside <b>RMS speed</b>.</li>
+    <li><b>Predict:</b> raise the temperature four times, to 1200 K. Does \(v_\text{rms}\) go up four times? Set it and check.</li>
+    <li>Back at 300 K, set <b>Molar mass M</b> to 4 (helium). Predict how much faster it is. Why do lighter molecules move faster?</li>
+    <li>Turn on the <b>Curve</b> button to see the spread of speeds. Does any single molecule have “the” speed?</li>
+  </ol>
+  <!-- The Microstates sim (Intro-physics-sims/microstates: coins, one block, two blocks sharing energy units, why heat flows from hot to cold) goes here
+       as soon as that site has it: put a SIM line for it here, and three steps. -->
+  <h3>Paddy and the bricks</h3>
+  <p>By the end of the day, the barrel has fallen 42 m, and Paddy has been hauled up and has fallen back down. Energy is conserved, so where did every joule of all that gravitational energy go?</p>
+  <p>If the 160 kg of bricks (the empty barrel is the other 20 kg) had soaked up their share as heat, about how much warmer would they have got? (Brick: \( c \approx 840\ \text{J/(kg·K)} \).)</p>
+</section>
+
+<section id="questions">
+  <h2>Practice questions</h2>
+  <p>Work each one on paper before you open its answer.</p>
+<!--PRACTICE:begin-->
+  <h3>1. A mug of tea</h3>
+  <p>How much heat does it take to warm a mug of water, \(0.26\ \text{kg}\) of it, from \(21\ \text{°C}\) to \(79\ \text{°C}\)? (Water: \( c = 4186\ \text{J/(kg·K)} \); ignore the mug itself.)</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>\( \Delta T = 79 - 21 = 58\ {}^\circ\text{C} = 58\ \text{K} \) (a change of one degree Celsius is a change of one kelvin).</p><p>\[ Q = m c\,\Delta T = (0.26\ \text{kg})(4186\ \text{J/(kg·K)})(58\ \text{K}) \]</p><p>\[ Q = 63100\ \text{J} = 63.1\ \text{kJ} \]</p><p>The same energy would lift the water about 25 km straight up: water takes a lot of energy to warm.</p></div></details>
+  <h3>2. Squeezed, and losing heat</h3>
+  <p>A piston squeezes the gas in a cylinder, doing \(430\ \text{J}\) of work on it. At the same time, \(190\ \text{J}\) of heat flows out of the gas into the cooler cylinder walls.</p><p>By how much does the gas’s thermal energy change? (A rise is positive, a drop negative.)</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>Work done on the gas: \( W = +430\ \text{J} \). Heat into the gas: \( Q = -190\ \text{J} \) (it flows out).</p><p>\[ \Delta E_\text{th} = Q + W = -190\ \text{J} + 430\ \text{J} = 240\ \text{J} \]</p><p>Positive: the gas warms up. Energy is conserved once thermal energy and heat are counted.</p></div></details>
+  <h3>3. Helium and nitrogen at one temperature</h3>
+  <p>A balloon of helium (molar mass 4 g/mol) and a balloon of nitrogen (molar mass 28 g/mol) sit side by side in a room, at the same temperature.</p><p>How does the average kinetic energy of a helium atom’s motion from place to place, its \( \tfrac12 m v^2 \), compare with that of a nitrogen molecule?</p><ol type="A"><li>The nitrogen molecule’s is 7 times bigger, in proportion to its mass</li><li>The nitrogen molecule’s is bigger, because it is heavier</li><li>They are the same</li><li>The helium atom’s is bigger, because helium atoms move faster</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>C.</b></p><p>\( \overline{K} = \tfrac32 k_B T \), and nothing in it depends on the kind of molecule. Same temperature, same average kinetic energy. (A nitrogen molecule can also spin; temperature measures the motion from place to place, which is what this counts.)</p><p>The speeds differ: \( v_\text{rms} = \sqrt{\dfrac{3RT}{M}} \), so helium atoms move \( \sqrt{\dfrac{28}{4}} = \sqrt7 \approx 2.6 \) times faster on average than nitrogen molecules.</p></div></details>
+  <h3>4. How fast the molecules move</h3>
+  <p>What is the root-mean-square speed of nitrogen molecules (molar mass \(28\ \text{g/mol}\)) in the air of a room at \(23\ \text{°C}\)? Use \( R = 8.31\ \text{J/(mol·K)} \).</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>In kelvin: \( 23 + 273 = 296\ \text{K} \). In kg/mol: \( 0.028 \).</p><p>\[ v_\text{rms} = \sqrt{\dfrac{3RT}{M}} \]</p><p>\[ v_\text{rms} = \sqrt{\dfrac{3\,(8.31)(296)}{0.028}}\ \text{m/s} \]</p><p>\[ v_\text{rms} = 513\ \text{m/s} \]</p><p>Faster than a passenger jet, and every molecule keeps changing direction.</p></div></details>
+  <h3>5. A hotter gas</h3>
+  <p>A gas is heated until its temperature in kelvin is nine times as high. Its molecules’ root-mean-square speed becomes…</p><ol type="A"><li>Nine times as big</li><li>The same: they are the same molecules</li><li>Three times as big</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>C.</b></p><p>\[ \sqrt{\dfrac{3R\,(9T)}{M}} = \sqrt{9}\,\sqrt{\dfrac{3RT}{M}} = 3\,v_\text{rms} \]</p></div></details>
+  <h3>6. Bathtub or tea?</h3>
+  <p>A bathtub holds \(150\ \text{kg}\) of water at \(40\ \text{°C}\); a cup holds \(0.25\ \text{kg}\) of tea at \(90\ \text{°C}\). Which has more thermal energy?</p><ol type="A"><li>They have the same: thermal energy and temperature are the same thing</li><li>The tea, because it is hotter</li><li>The bathtub</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>C.</b></p><p>Per molecule, the tea’s jiggling is only about 16% more (363 K against 313 K). The bathtub has 600 times as many molecules, so its thermal energy is far bigger.</p><p>Pour the tea into the bath, though, and heat flows from the tea to the bath water: heat follows the temperature difference.</p></div></details>
+  <!--PRACTICE:end-->
+</section>
+
+<section id="know">
+  <h2>The short list</h2>
+  <ul>
+    <li>\( T = T_C + 273 \)</li>
+    <li>Temperature measures the average kinetic energy of the molecules: \( \overline{K} = \tfrac32 k_B T \).</li>
+    <li>Heat: \( Q = mc\,\Delta T \).</li>
+    <li>First law: \( \Delta E_\text{th} = Q + W \).</li>
+    <li>Heat flows on its own from hot to cold.</li>
+  </ul>
+</section>

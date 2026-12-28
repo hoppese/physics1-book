@@ -1,0 +1,39 @@
+<!-- Optional page: two bodies, one center of mass. Seth, 2026-12-27: fluids and heat are not taught in the course this year, so that mechanics gets the time,
+     but the text, questions and videos are kept here, ready to use. Not in a Bridge, not on a test, no points. Moved here from the old Bridge 38 (after Test 4).
+     The questions between the PRACTICE marks are written by intro-physics-i/afterclass/optional_page.mjs from
+     intro-physics-i/afterclass/pages/optional-two-bodies.js: change them there. -->
+<!--TITLE:Two bodies, one center of mass-->
+<!--QUESTION:Pluto pulls Charon, and Charon pulls back. So what does Pluto itself go around?-->
+<section id="idea">
+  <h2>Both bodies move</h2>
+  <p>The Moon goes around the Earth. The Earth is pulled just as hard, so it moves too.</p>
+  <ul class="know">
+    <li>Gravity pulls on every mass: \( F = \dfrac{G\,m_1 m_2}{r^2} \), which near the ground is just \(mg\).</li>
+    <li>Two bodies in orbit both go around their shared center of mass, with equal and opposite pulls. Measured from the center of body 1, that point is at
+      \[ x_\text{CoM} = \dfrac{m_2\,d}{m_1 + m_2} \]
+      with \(d\) the distance between the two centers.</li>
+    <li>Each body goes once around its own circle in one period \(T\). Its circle’s radius is its distance from the center of mass, and its speed is \( v = \dfrac{2\pi r}{T} \).</li>
+  </ul>
+  <p><b>Example:</b> Two stars, \(6.0\times10^{30}\) kg and \(2.0\times10^{30}\) kg, are \(8.4\times10^{10}\) m apart and go around once every 77 days (\(6.65\times10^{6}\) s). How fast does the <b>lighter</b> one move?</p>
+  <p>From the heavier star, the center of mass is</p>
+  <p>\[ x_\text{CoM} = \dfrac{(2.0\times10^{30}\ \text{kg})(8.4\times10^{10}\ \text{m})}{8.0\times10^{30}\ \text{kg}} = 2.1\times10^{10}\ \text{m} \]</p>
+  <p>away. So the lighter star’s circle has radius \( 8.4\times10^{10}\ \text{m} - 2.1\times10^{10}\ \text{m} = 6.3\times10^{10}\ \text{m} \):</p>
+  <p>\[ v = \dfrac{2\pi\,(6.3\times10^{10}\ \text{m})}{6.65\times10^{6}\ \text{s}} = 6.0\times10^{4}\ \text{m/s} \]</p>
+  <h3>Try it (not graded): Pluto wobbles</h3>
+  <!--SIM:momentum-lab?mode=space&preset=pluto-->
+  <ol class="steps">
+    <li>You are on <b>Space</b>, <b>Pluto and Charon</b>: Pluto (\(1.30\times10^{22}\) kg) and Charon (\(1.59\times10^{21}\) kg), \(1.96\times10^{4}\) km apart.</li>
+    <li>Predict where their center of mass is: how far from Pluto’s center? Pluto’s radius is 1190 km. Is the point inside Pluto?</li>
+    <li>The <b>center of mass</b> marker is already on. Is it inside Pluto? (Press <b>+</b> a few times to look closer.) Then press <b>▶ Run</b> and watch Pluto itself. What does it circle?</li>
+  </ol>
+</section>
+
+<section id="questions">
+  <h2>Practice questions</h2>
+  <p>Work each one on paper before you open its answer.</p>
+<!--PRACTICE:begin-->
+  <h3>1. The big one wobbles too</h3>
+  <p>The Sun (mass \( 1.99\times10^{30}\ \text{kg} \)) and Jupiter (mass \( 1.90\times10^{27}\ \text{kg} \)) are \( 7.78\times10^{11}\ \text{m} \) apart, center to center. Gravity makes both of them go around their shared center of mass, each on its own circle, once every \(4330\ \text{days}\) (ignore the other planets).</p><p>How fast does the center of the Sun move on its circle?</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>With the Sun at \( x = 0 \): </p><p>\[ x_\text{CoM} = \dfrac{m\,d}{M + m} \]</p><p>\[ x_\text{CoM} = \dfrac{(1.90\times10^{27}\ \text{kg})(7.78\times10^{11}\ \text{m})}{1.99\times10^{30}\ \text{kg}} \]</p><p>\[ x_\text{CoM} = 7.42\times10^{8}\ \text{m} \]</p><p>One period is \( 4330\times86400\ \text{s} = 3.74\times10^{8}\ \text{s} \), so</p><p>\[ v = \dfrac{2\pi x_\text{CoM}}{T} = \dfrac{2\pi (7.42\times10^{8}\ \text{m})}{3.74\times10^{8}\ \text{s}} \]</p><p>\[ v = 12.5\ \text{m/s} \]</p><p>That center of mass is outside the Sun (its radius is \( 6.96\times10^{8}\ \text{m} \)), so the Sun circles a point in empty space. Astronomers find planets around other stars by spotting exactly this kind of wobble.</p></div></details>
+  <!--PRACTICE:end-->
+</section>

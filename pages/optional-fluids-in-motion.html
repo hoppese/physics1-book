@@ -1,0 +1,106 @@
+<!-- Optional page: fluids in motion: continuity and Bernoulli. Seth, 2026-12-27: fluids and heat are not taught in the course this year, so that mechanics gets the time,
+     but the text, questions and videos are kept here, ready to use. Not in a Bridge, not on a test, no points. Moved here from the old Bridges 39 (Prep) and 40 (Practice).
+     The questions between the PRACTICE marks are written by intro-physics-i/afterclass/optional_page.mjs from
+     intro-physics-i/afterclass/pages/optional-fluids-in-motion.js: change them there. -->
+<!--TITLE:Fluids in motion: continuity and Bernoulli-->
+<!--QUESTION:Why does fast-moving air push less?-->
+<section id="idea">
+  <h2>Fluids in motion</h2>
+  <p>Now the fluid starts to flow: water from a hose, blood through an artery, air over a roof. Two rules cover most of it.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Water hardly compresses, so whatever volume flows into a pipe each second must flow out. The <b>flow rate</b> is \( Q = Av \), in m³/s. Along a pipe:
+      \[ A_1 v_1 = A_2 v_2 \]
+      This is the <b>continuity equation</b>. Where the pipe narrows, the fluid speeds up.</li>
+    <li><b>Bernoulli’s equation</b> is energy conservation for each cubic meter of flowing fluid:
+      \[ p_1 + \tfrac12 \rho v_1^2 + \rho g y_1 = p_2 + \tfrac12 \rho v_2^2 + \rho g y_2 \]
+      Here \( \tfrac12 \rho v^2 \) is kinetic energy per volume and \( \rho g y \) is gravitational energy per volume.</li>
+    <li>At one height: where the fluid is <b>faster</b>, its pressure is <b>lower</b>.</li>
+  </ul>
+  <details class="deeper"><summary>Dig deeper: Why faster means lower pressure</summary><div>
+    <p>What speeds the fluid up? A push from behind: the pressure is higher where it is slow than where it is fast.</p>
+    <p>Bernoulli holds for a smooth flow with no friction (no viscosity). Real blood and real air come close enough for good estimates.</p>
+  </div></details>
+  <p><b>Example:</b> A plaque narrows an artery to half its normal area. Blood flowing at 0.40 m/s must speed up to</p>
+  <p>\[ v_2 = v_1 \dfrac{A_1}{A_2} = (0.40\ \text{m/s})(2) = 0.80\ \text{m/s} \]</p>
+  <p>At the same height, Bernoulli gives the pressure drop in the narrow part:</p>
+  <p>\[ p_1 - p_2 = \tfrac12 \rho \left(v_2^2 - v_1^2\right) = \tfrac12 (1060\ \text{kg/m}^3)\left(0.64 - 0.16\right)\text{m}^2/\text{s}^2 = 254\ \text{Pa} \]</p>
+  <p>Lower pressure inside, the same pressure outside: the artery wall gets squeezed inward.</p>
+  <figure class="fig medium"><img src="img/hw39-artery.svg" alt="An artery cut along its length, with blood flowing to the right. In the middle a plaque on the wall narrows it to half its area. The velocity arrow in the wide part, 0.40 m/s, is half as long as the one in the narrow part, 0.80 m/s, where the pressure is lower."><figcaption>Narrower means faster, and faster means lower pressure.</figcaption></figure>
+  <!--VIDEO:todo|Continuity and Bernoulli: faster means lower pressure (Seth, 3 minutes or less)-->
+  <h3>2. Predict first: fast air pushes less</h3>
+  <!-- GAME WANTED: a pipe-flow sim: drag the walls to narrow or widen a pipe (or raise it), with dye streaks for speed and pressure gauges along it; predict each gauge reading before revealing -->
+  <p>You need two sheets of paper, a garden hose or faucet, and a spoon. Write each prediction down first.</p>
+  <ol class="steps">
+    <li>Hold the two sheets hanging side by side, about 4 cm apart. Predict: you blow hard down the gap between them. Do they fly apart or come together? Try it.</li>
+    <li>Hold one sheet by its edge just under your lower lip, so it droops. Predict: you blow straight out over the top of it. Does it droop further or rise?</li>
+    <li>Hang a spoon loosely by its handle and bring its curved back up to a thin stream from the faucet. Predict: pushed away, or pulled in?</li>
+    <li>Cover half the end of a running hose with your thumb. Using \( A_1 v_1 = A_2 v_2 \), predict how much faster the water comes out.</li>
+  </ol>
+  <!--OPENSTAX:14.5-->
+</section>
+
+<section id="jet">
+  <h2>Pipes, roofs and leaky tanks</h2>
+  <ul class="know">
+    <li>Continuity: \( A_1 v_1 = A_2 v_2 \). Narrower means faster.</li>
+    <li>Bernoulli, energy per cubic meter of fluid:
+      \[ p_1 + \tfrac12 \rho v_1^2 + \rho g y_1 = p_2 + \tfrac12 \rho v_2^2 + \rho g y_2 \]</li>
+    <li>At one height, faster flow means lower pressure. Wind over a roof, air between two sheets of paper, blood in a narrowed artery.</li>
+    <li>In a pipe of one size the speed cannot change, so climbing \(y\) costs pressure: \( \rho g\,\Delta y \).</li>
+    <li>A hole a depth \(h\) below the surface of an open tank:
+      \[ v = \sqrt{2gh} \]
+      the same speed as something dropped from height \(h\).</li>
+  </ul>
+  <details class="deeper"><summary>Dig deeper: Why a leaking tank gives the free-fall speed</summary><div>
+    <p>Use Bernoulli between the surface and the hole. Both places are at air pressure, and the surface barely moves.</p>
+  </div></details>
+  <!--VIDEO:todo|Bernoulli in three places: a hose, a roof, a leaky tank (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): predict where the jet lands</h3>
+  <!-- GAME WANTED: a leaky tank: set the water depth and the hole height, predict where the jet lands on the floor (place a cup), then open the hole; first try scores -->
+  <p>Use the leaky bottle from <a href="optional-fluids-at-rest.html">Fluids at rest</a>, with one hole, standing on a table edge or a box. Calculate before you pour.</p>
+  <figure class="fig small"><img src="img/hw40-leaky-bottle.svg" alt="An open plastic bottle, with no cap, standing on a box on a counter. The water surface is 10 cm above a small hole in the side, and the hole is 20 cm above the counter. Water leaves the hole sideways; a cup on the counter marks the guess for where it lands, at a distance marked with a question mark."><figcaption>Where the cup goes is your prediction.</figcaption></figure>
+  <ol class="steps">
+    <li>Leave the cap off. Fill the bottle so the water surface is 10 cm above the hole, and keep it topped up. Predict the jet’s speed with \( v = \sqrt{2gh} \).</li>
+    <li>The hole is 20 cm above the counter. The jet leaves sideways, so it is a projectile. Predict how far out it lands.</li>
+    <li>Put a cup where you predict, then uncover the hole. How close were you? Friction in the small hole makes real jets a little slower.</li>
+    <li>Predict what happens to the landing spot as the water level drops.</li>
+  </ol>
+  <!--OPENSTAX:14.6-->
+</section>
+
+<section id="questions">
+  <h2>Practice questions</h2>
+  <p>Work each one on paper before you open its answer.</p>
+<!--PRACTICE:begin-->
+  <h3>1. The pressure in a narrow pipe</h3>
+  <p>Water (density \(1000\ \text{kg/m}^{3}\)) flows through a level pipe at \(2.5\ \text{m/s}\), with a pressure of \(205\ \text{kPa}\). Farther along, the pipe narrows, and there the water flows at \(7.9\ \text{m/s}\).</p><p>What is the pressure in the narrow part?</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>Level pipe: \( p_2 = p_1 - \tfrac12 \rho \left(v_2^2 - v_1^2\right) \). The drop is</p><p>\[ \tfrac12 (1000\ \text{kg/m}^{3})\left((7.9\ \text{m/s})^2 - (2.5\ \text{m/s})^2\right) = 28080\ \text{Pa} \]</p><p>\[ p_2 = 205000\ \text{Pa} - 28080\ \text{Pa} = 177\ \text{kPa} \]</p><p>Faster water, lower pressure: the higher pressure behind it is what speeds it up into the narrow part.</p></div></details>
+  <h3>2. An artery that bulges</h3>
+  <p>An aneurysm is a weak spot where an artery’s wall bulges out, so the artery is wider there. Blood flows steadily through it, at about the same height all along.</p><p>Compared with the normal part just before it, how do the blood’s speed and pressure in the bulge compare?</p><ol type="A"><li>Slower, and its pressure is lower too</li><li>The same speed and the same pressure, since the same blood flows through</li><li>Faster, because it has more room, and its pressure is lower</li><li>Slower, and its pressure is higher</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>D.</b></p><p>Continuity: \( A_1 v_1 = A_2 v_2 \), so where the area is bigger the speed is smaller.</p><p>Bernoulli at one height: \( p_1 + \tfrac12 \rho v_1^2 = p_2 + \tfrac12 \rho v_2^2 \). With \( v_2 < v_1 \), \( p_2 > p_1 \). The bulge has the higher pressure, which pushes its weak wall out further: an aneurysm tends to grow.</p></div></details>
+  <h3>3. Blood in the capillaries</h3>
+  <p>Blood leaves the heart through the aorta, of cross-section \(3.2\ \text{cm}^{2}\), at \(0.28\ \text{m/s}\). It ends up spread among billions of capillaries, whose cross-sections add up to about \(2400\ \text{cm}^{2}\).</p><p>How fast does the blood move through a capillary?</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>Continuity: \( v_2 = v_1 \dfrac{A_1}{A_2} \). The areas are both in cm², so their ratio needs no conversion:</p><p>\[ v_2 = (0.28\ \text{m/s})\,\dfrac{3.2\ \text{cm}^{2}}{2400\ \text{cm}^{2}} \]</p><p>\[ v_2 = 3.73\times10^{-4}\ \text{m/s} = 0.373\ \text{mm/s} \]</p><p>A crawl of less than a millimeter a second: time for oxygen to pass through the capillary walls.</p></div></details>
+  <h3>4. Water pumped upstairs</h3>
+  <p>Water (density \(1000\ \text{kg/m}^{3}\)) flows at \(1.4\ \text{m/s}\) through a pipe at ground level, at a pressure of \(225\ \text{kPa}\). From there the pipe, neither narrower nor wider, rises \(6.5\ \text{m}\) to an apartment upstairs.</p><p>Ignoring friction in the pipe, what is the water’s pressure there?</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>The speed is the same at both ends (one cross-section all along), so Bernoulli leaves \( p_1 + \rho g y_1 = p_2 + \rho g y_2 \): \( p_2 = p_1 - \rho g\,\Delta y \). Wherever \(y = 0\) is put, only the difference in height \(\Delta y\) matters.</p><p>\[ \rho g\,\Delta y = (1000\ \text{kg/m}^{3})(9.8\ \text{m/s}^{2})(6.5\ \text{m}) = 63700\ \text{Pa} \]</p><p>\[ p_2 = 225000\ \text{Pa} - 63700\ \text{Pa} = 161\ \text{kPa} \]</p><p>The speed, \(1.4\ \text{m/s}\), does not matter here.</p></div></details>
+  <h3>5. Filling a bucket</h3>
+  <p>Water flows at \(2.1\ \text{m/s}\) through a garden hose whose inside is \(2.2\ \text{cm}\) across. How long does it take to fill a \(11\ \text{L}\) bucket?</p><p>Use \( 1\ \text{L} = 10^{-3}\ \text{m}^3 \).</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>\[ A = \pi r^2 = \pi\,(0.011\ \text{m})^2 \]</p><p>\[ A = 3.80\times10^{-4}\ \text{m}^2 \]</p><p>\[ Q = A v = 7.98\times10^{-4}\ \text{m}^3/\text{s} \]</p><p>\[ t = \dfrac{V}{Q} = \dfrac{1.10\times10^{-2}\ \text{m}^3}{7.98\times10^{-4}\ \text{m}^3/\text{s}} \]</p><p>\[ t = 13.8\ \text{s} \]</p></div></details>
+  <h3>6. Two hanging sheets</h3>
+  <p>You hold two sheets of paper hanging side by side, a few centimeters apart, and blow hard down the gap between them. What do they do?</p><ol type="A"><li>They move together</li><li>They stay where they are, because the air just passes between them</li><li>They fly apart, pushed by the air you blow</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>A.</b></p><p>Bernoulli at one height: \( p + \tfrac12 \rho v^2 \) is the same along the flow, so where \(v\) is bigger, \(p\) is smaller. The still air outside pushes harder than the fast air between: the sheets come together.</p></div></details>
+  <h3>7. Water piped upstairs</h3>
+  <p>Water flows steadily through a pipe that has the same width all along, from the basement up to the second floor. Compared with the water in the basement, the water on the second floor has…</p><ol type="A"><li>The same speed and the same pressure</li><li>The same speed and a lower pressure</li><li>A lower speed and the same pressure, because it slows as it climbs</li><li>A lower speed and a lower pressure</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>B.</b></p><p>Continuity: same \(A\), same \(v\). Bernoulli: \( \tfrac12 \rho v^2 \) is the same at both floors, so \( p_\text{up} = p_\text{down} - \rho g\,\Delta y \): lower upstairs.</p></div></details>
+  <!--PRACTICE:end-->
+</section>
+
+<section id="know">
+  <h2>The short list</h2>
+  <ul>
+    <li>Continuity: \( A_1 v_1 = A_2 v_2 \).</li>
+    <li>At one height, where the fluid is faster its pressure is lower.</li>
+  </ul>
+</section>

@@ -1,0 +1,77 @@
+<!--QUESTION:What does it take for something to stay perfectly still? Is zero net force enough, or can balanced forces still set it turning?-->
+<!-- Bridge 34b: after class 34b (Collisions that spin), before class 35 (Static equilibrium), a Friday: Paddy Friday teaser.
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     The balance activity uses the Center of Mass sim (masses on one line, y = 5 m): a light rod balances where its center of mass is. -->
+<section id="back">
+  <h2>Practice: collisions that spin</h2>
+  <ul class="know">
+    <li>When things meet on an axle, add up the angular momentum about the axle, with signs, before and after. With no outside torque, the total is kept.</li>
+    <li>Three kinds of angular momentum appear in these problems: a turning body, \( I\omega \); a small mass on a circle, \( m r^2\omega \); a small mass moving in a line, \( m v r_\perp \).</li>
+    <li>Something that lands from straight above, or comes straight at the axle, brings none. It still adds to \(I\), so everything turns more slowly.</li>
+    <li>If they end up turning together, kinetic energy is lost, as in any sticky collision.</li>
+    <li>\(L\) can be handed over as well as shared. Turn a spinning wheel upside down while you sit on a free stool, and you and the stool must turn the other way to keep the total the same.</li>
+  </ul>
+  <p><b>Example:</b> A solid-disk merry-go-round, 140 kg and 1.4 m in radius, turns counterclockwise at 0.60 rad/s. A 32 kg child runs at 2.5 m/s along its edge, clockwise, against the turning, and jumps on at the rim.</p>
+  <p>\[ I_\text{disk} = \tfrac12 (140\ \text{kg})(1.4\ \text{m})^2 = 137\ \text{kg·m}^2 \qquad I_\text{child} = (32\ \text{kg})(1.4\ \text{m})^2 = 62.7\ \text{kg·m}^2 \]</p>
+  <p>\[ L = I_\text{disk}\,\omega_i - m v r_\perp = 82.3 - (32)(2.5)(1.4) = -29.7\ \text{kg·m}^2\text{/s} \]</p>
+  <p>\[ \omega_f = \dfrac{L}{I_\text{disk} + I_\text{child}} = \dfrac{-29.7}{200}\ \text{rad/s} = -0.15\ \text{rad/s} \]</p>
+  <p>Negative: she brought more angular momentum than it had, so it now turns slowly clockwise, her way.</p>
+  <!--VIDEO:todo|A collision that spins: angular momentum before and after (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): drop a ring on a spinning disk</h3>
+  <!--SIM:rotation-lab?preset=ringDrop&hide=1-->
+  <ol class="steps">
+    <li>You are in <b>Rotation Bench</b>: a disk turns freely, and a ring that is not turning drops onto it.</li>
+    <li><b>Predict:</b> which stays the same as the ring lands: the angular velocity, the angular momentum, or the kinetic energy?</li>
+    <li>Press <b>▶ Run</b>, then show the values and check all three.</li>
+  </ol>
+  <!--OPENSTAX:11.3-->
+  <p class="moodle-note">In Moodle, the Practice questions are on this class: a child steps onto a merry-go-round, the energy lost, and a ring dropped on a turntable in Rotation Bench.</p>
+  <!--WRITTEN:13-->
+</section>
+
+<section id="ahead">
+  <h2>Prep: static equilibrium</h2>
+  <p>Friday is about things that do not move at all: a bridge, a ladder, your arm holding a cup. Nothing speeds up, and nothing starts to turn.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>An object in <b>static equilibrium</b> has no acceleration and no angular acceleration. So two things must be true:
+      \[ \sum \vec F = 0 \qquad\text{and}\qquad \sum \tau = 0 \]
+      The first is one equation per axis: \( \sum F_x = 0 \) and \( \sum F_y = 0 \).</li>
+    <li><b>Zero net force is not enough.</b> Push up on one side of a steering wheel and down on the other, equally hard: the forces cancel, but the wheel turns.</li>
+    <li>Torque about a chosen point: \( \tau = rF\sin\phi \), with \(r\) from the point to where the force acts. Take counterclockwise as positive.</li>
+    <li>If nothing turns, the net torque is zero about <b>every</b> point. So choose your point where an unknown force acts: its torque is zero there, and it drops out.</li>
+    <li>Gravity acts at the <b>center of gravity</b> (the center of mass). An object stays upright only while its center of gravity is above its base. That is why you lean forward to stand up from a chair.</li>
+  </ul>
+  <p><b>Example:</b> Your forearm is horizontal, holding a 5.0 kg dumbbell 0.35 m from the elbow. The biceps pulls straight up, 0.045 m from the elbow (ignore the forearm’s own weight). Take torques about the elbow, so the force from the joint drops out:</p>
+  <p>\[ F_\text{b}\,(0.045\ \text{m}) = (5.0\ \text{kg})(9.8\ \text{m/s}^2)(0.35\ \text{m}) \quad\Rightarrow\quad F_\text{b} = 381\ \text{N} \]</p>
+  <p>That is about eight times the dumbbell’s 49 N weight.</p>
+  <figure class="fig medium"><img src="img/hw34-forearm.svg" alt="The forearm drawn as a horizontal bar, with the elbow at its left end and the hand at its right. The biceps pulls straight up, 381 N, 0.045 m from the elbow. The dumbbell pushes down on the hand, 49 N, 0.35 m from the elbow: a far shorter arrow. The joint pushes down at the elbow itself."><figcaption>The forearm with each force drawn where it acts; the joint’s push has no lever arm about the elbow.</figcaption></figure>
+  <details class="deeper"><summary>Dig deeper: The push on the elbow joint</summary><div>
+    <p>Then \( \sum F_y = 0 \) says the upper arm bone pushes <b>down</b> on the elbow with \( 381 - 49 = 332\ \text{N} \).</p>
+  </div></details>
+  <!--VIDEO:todo|Static equilibrium: forces and torques both zero (Seth, 3 minutes or less)-->
+  <h3>2. Balance the rod</h3>
+  <!-- GAME WANTED: a seesaw or plank on a movable support: hang masses at chosen spots, predict where the support must go (or the force each support gives) before letting go, then see it balance or tip -->
+  <!--SIM:center-of-mass?m1=4&x1=1&y1=5&m2=2&x2=6&y2=5&m3=1&x3=9&y3=5&hide=1-->
+  <ol class="steps">
+    <li>A light rod at \(y = 5\) m holds <b>Mass 1</b> (4 kg) at \(x = 1\) m, <b>Mass 2</b> (2 kg) at 6 m, <b>Mass 3</b> (1 kg) at 9 m.</li>
+    <li>Predict where a single support must go for the rod to balance. Use torques: about the support, the clockwise and counterclockwise torques must cancel.</li>
+    <li>A rod balances under its center of mass. Press <b>tap to check</b> beside \(x_\text{CoM}\).</li>
+    <li>Now change <b>Mass 3</b> so the rod balances at \(x = 5\) m. Work it out first, then type it in and check.</li>
+  </ol>
+  <h3>Paddy Friday</h3>
+  <p><b>Think it over for Friday’s class.</b> There is nothing to hand in.</p>
+  <p>The pulley at the top hangs from a beam bolted to the wall. With the full 180 kg barrel hanging still and the rope tied off at the ground, how hard do the two strands of rope pull down on the pulley?</p>
+  <p>When Paddy unties the rope and holds on, does the load the beam must carry go up or down?</p>
+  <!--OPENSTAX:12.1-->
+  <p class="moodle-note">In Moodle, the Prep questions are on static equilibrium: a steering wheel, how far out on a plank, and a rope that holds up a beam.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>No net outside torque: the total angular momentum is conserved.</li>
+    <li>Static equilibrium: \( \sum \vec F = 0 \) and \( \sum \tau = 0 \).</li>
+    <li>Gravity acts at the center of gravity (the center of mass).</li>
+  </ul>
+</section>

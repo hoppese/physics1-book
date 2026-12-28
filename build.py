@@ -39,6 +39,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'site')
 SIMS = 'https://hoppese.github.io/Intro-physics-sims/'
 DAYS = json.load(open(os.path.join(HERE, 'tools', 'course.json'), encoding='utf8'))
+def class_ids(days):
+    """The classes' numbers: their places in the list, except that one with "inserted": true (put in later) takes the
+    number of the class before it and a letter: 29, '29b', 30 (schedule/classes.py in the course repository: the same)."""
+    out, n, x = [], 0, 'a'
+    for d in days:
+        if d.get('inserted'): x = chr(ord(x) + 1); out.append(f'{n}{x}')
+        else: n += 1; x = 'a'; out.append(n)
+    return out
+IDS = class_ids(DAYS)
+def at(k): return IDS.index(k)                       # class k's place in the list, from 0
+def nn(k): return f'{k:02d}' if isinstance(k, int) else str(k).zfill(3)          # in file names: '07', '29b'
+def cid(s): s = str(s).lstrip('0'); return int(s) if s.isdigit() else s          # '07' -> 7, '29b' -> '29b'
 TOC = json.load(open(os.path.join(HERE, 'tools', 'openstax_toc.json'), encoding='utf8'))
 MOODLE = json.load(open(os.path.join(HERE, 'moodle_links.json'))) if os.path.exists(os.path.join(HERE, 'moodle_links.json')) else {}
 SIMNAME = {'motion-diagram': 'Motion Diagram', 'motion-lab': 'Motion Bench', 'drop-and-toss': 'Drop and Toss', 'forces-lab': 'Forces Bench',
@@ -104,6 +116,9 @@ FIT = {"center-of-mass?m1=3&x1=2&y1=5&m2=1.5&x2=5&y2=5&m3=2&x3=8&y3=5&hide=1": [
        "momentum-lab?mode=space&preset=moon&hide=forces": [[900,767],[700,698],[600,1192],[0,1192]],
        "momentum-lab?mode=space&preset=pluto": [[900,767],[700,698],[600,1192],[0,1192]],
        "momentum-lab?mode=space&preset=satellite&bodies=A,5.972e24,0,0,0,0,6371000;B,1200,0,-7000000,8000,0,0": [[900,767],[700,698],[600,1192],[0,1192]],
+       "momentum-lab?mode=table&preset=split&hide=1": [[900, 767], [700, 698], [600, 1258], [0, 1258]],
+       "rotation-lab?preset=ringDrop&hide=1": [[900, 742], [700, 640], [600, 1216], [0, 1216]],
+       "circular-motion?s=puck&hide=1": [[900, 577], [700, 600], [600, 890], [0, 900]],
        "momentum-lab?mode=table&preset=crossing&hide=1&stage=3": [[900, 767], [700, 698], [600, 1227], [0, 1227]],
        "momentum-lab?mode=table&preset=split": [[900,767],[700,698],[600,1295],[0,1258]],
        "momentum-lab?mode=track&preset=chase": [[900,737],[700,698],[600,1167],[0,1150]],
@@ -386,9 +401,10 @@ def test_name(day):
     return day['title'].split(':')[0] if day['kind'].startswith('T') else ''
 
 def study_for(k):
-    """'Test 1' for a page whose next class is a test (9, 20, 29, 37), else ''. Such a page is not a Bridge: it is the
+    """'Test 1' for a page whose next class is a test, else ''. Such a page is not a Bridge: it is the
     test's study page (Seth, 2026-12-22: nothing due and nothing graded before a test, study material instead)."""
-    return test_name(DAYS[k]) if 1 <= k < len(DAYS) else ''
+    if k == 'final': return 'the final'      # pages/final.html: after the last class, so in no gap of the calendar (Seth, 2026-12-27)
+    return test_name(DAYS[at(k) + 1]) if k in IDS[:-1] else ''
 
 def page_name(k):
     return f'Study for {study_for(k)}' if study_for(k) else f'Bridge {k}'
@@ -397,17 +413,18 @@ def when(day): return f'{WD[day["dow"]]}, {day["d"]}'
 
 def study_top(k):
     """The top of a study page (also used by intro-physics-i/afterclass/build.py for the same page with its problems)."""
-    n = DAYS[k]
+    if k == 'final': what, day = 'The final exam', f'<b>after the last class, {when(DAYS[-1])}</b>; the date is in the exam schedule'
+    else: n = DAYS[at(k) + 1]; what, day = study_for(k), f'{esc(n["title"].split(": ")[-1])}, <b>{when(n)}, in class</b>'
     return ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
-            f'<h1>Study for {study_for(k)}</h1><dl class="facts"><dt>{study_for(k)}</dt><dd>{esc(n["title"].split(": ")[-1])}, <b>{when(n)}, in class</b></dd>'
+            f'<h1>Study for {study_for(k)}</h1><dl class="facts"><dt>{what}</dt><dd>{day}</dd>'
             '<dt>Graded?</dt><dd>No. Nothing on this page is due or graded.</dd></dl></div></header>')
 
 def zone_labels(k, d, n, has_ahead):
     """The small line above each zone's heading: says in plain words which class the zone is about, with its date
-    (tools/course.json). Practice works on class k (d), Prep gets ready for class k+1 (n)."""
+    (tools/course.json). Practice works on class k (d), Prep gets ready for the next one (n)."""
     if test_name(d): back = f'after {test_name(d)} in class {k}, {when(d)}'
     else: back = f'what we did in class {k}, {when(d)}'
-    ahead = f'for class {k + 1}, {when(n)}'
+    ahead = f'for class {IDS[at(k) + 1]}, {when(n)}'
     return {'back': back, 'ahead': ahead, 'memorize': 'know these by heart'}
 
 PREFIX = re.compile(r'^\s*(Look back|Look ahead)?\s*:?\s*(Practice|Prepare|Prep|Memorize me)\s*:?\s*', re.I)
@@ -452,7 +469,7 @@ def written_set(k, nn):
     Without the page's script every problem is shown in full. Problems only: no solutions in this repository.
     A part with data-practice (test practice: no points, not collected) is only on its "Study for Test N" page, and that
     page shows nothing else of the set. An article with data-extra (extra practice: optional, not collected) is the last card of its
-    column, without a number (wp-N-x). Two sets can be on one page (Bridges 18, 27 and 35), so every id has the set's number."""
+    column, without a number (wp-N-x). Two sets can be on one page (Bridges 18 and 27), so every id has the set's number."""
     f = os.path.join(HERE, 'pages', 'written', nn + '.html')
     if not os.path.exists(f): return ''
     t = re.sub(r'^\s*<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S).strip()
@@ -460,10 +477,10 @@ def written_set(k, nn):
     N, study = m.group(1), bool(study_for(k))
     said = ''.join(re.findall(r'<p class="wset">.*?</p>', t, re.S))   # the values and rules every problem of the set uses
     cols, views, later, about, elsewhere = '', '', [], '', ''
-    for b, day, practice, rest in re.findall(r'<div class="wpart" data-bridge="(\d+)" data-day="(\w+)"( data-practice="1")?>(.*?)(?=<div class="wpart"|</div>\s*</div>\s*$)', t, re.S):
-        if practice and not study: elsewhere = f' Practice problems for {study_for(int(b))}, not collected, are on the {page_name(int(b))} page.'
+    for b, day, practice, rest in re.findall(r'<div class="wpart" data-bridge="(\d+[b-z]?)" data-day="(\w+)"( data-practice="1")?>(.*?)(?=<div class="wpart"|</div>\s*</div>\s*$)', t, re.S):
+        if practice and not study: elsewhere = f' Practice problems for {study_for(cid(b))}, not collected, are on the {page_name(cid(b))} page.'
         if bool(practice) != study: continue
-        late = int(b) > k
+        late = at(cid(b)) > at(k)
         if late: later.append(day)
         head, info = re.search(r'<h4 class="wpart-h">(.*?)\s*<span>(.*?)</span>', rest, re.S).groups()
         pts = info.split('·')[-1].strip()
@@ -509,7 +526,7 @@ def lint(k, body):
     if 'id="memorize"' not in body: out.append(f'  homework {k}: no Memorize me section')
     return out
 
-UNIT = {'kin': 'Kinematics', 'force': 'Forces & Newton’s laws', 'enmo': 'Energy & momentum', 'rot': 'Rotation & gravity', 'fluth': 'Fluids & thermal physics'}
+UNIT = {'kin': 'Kinematics', 'force': 'Forces & Newton’s laws', 'enmo': 'Energy & momentum', 'rot': 'Rotation', 'grav': 'Gravity & orbits'}
 SCAN = 'https://hoppese.github.io/physics1-book/scan/'   # the homework scanner (scan/, copied from the private course repository: never edit it here)
 WRITTEN_IN_BOOK = False      # True: the week's written homework shows on the book pages too, as it does on the graded Bridges
 
@@ -526,7 +543,7 @@ def book_video(vid, title, page=None, spaces=None):
 
 def written_note(k, nn):
     """The public page's one line in place of the set. The Bridges it names are the pages that have the set's marker."""
-    on = [int(f[:2]) for f in sorted(os.listdir(os.path.join(HERE, 'pages'))) if re.fullmatch(r'\d\d\.html', f)
+    on = [cid(f[:-5]) for f in sorted(os.listdir(os.path.join(HERE, 'pages'))) if re.fullmatch(r'\d\d[b-z]?\.html', f)
           and f'<!--WRITTEN:{nn}-->' in open(os.path.join(HERE, 'pages', f), encoding='utf8').read()]
     if study_for(k): return f'<p class="moodle-note" id="written-{int(nn)}">More practice for {study_for(k)}, from written homework {int(nn)} (not collected), is on the same page in Moodle.</p>'
     brs = [str(b) for b in on if not study_for(b)]
@@ -551,9 +568,8 @@ def main():
     if os.path.isdir(os.path.join(HERE, 'pages', 'img')): shutil.copytree(os.path.join(HERE, 'pages', 'img'), os.path.join(OUT, 'img'), dirs_exist_ok=True)   # figures added in the editor
     shutil.copytree(os.path.join(HERE, 'scan'), os.path.join(OUT, 'scan'), dirs_exist_ok=True)   # the homework scanner, as it is
     wanted, written, warns = [], 0, []
-    for i, (d, n) in enumerate(zip(DAYS, DAYS[1:])):
-        k = i + 1
-        src = os.path.join(HERE, 'pages', f'{k:02d}.html')
+    for k, d, n in zip(IDS, DAYS, DAYS[1:]):
+        kk = nn(k); src = os.path.join(HERE, 'pages', f'{kk}.html')
         if os.path.exists(src):
             body = open(src, encoding='utf8').read(); written += 1
             qm = re.search(r'<!--QUESTION:(.*?)-->', body, re.S)   # before the header comment is dropped: it may come first
@@ -569,7 +585,7 @@ def main():
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'{page_name(k)}: {vt}')
-            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2), f'{k:02d}', spaces), body)
+            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2), kk, spaces), body)
             body = dig_layout(body)
             toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
             body = zones(body, zone_labels(k, d, n, 'id="ahead"' in body))
@@ -580,13 +596,14 @@ def main():
             toc = []
         # its place in the contents: the unit of the class it practices (after a test, of the class it prepares), as in Moodle's Book tab
         heads = dict(toc); name = '; '.join(topic(heads[z]) for z in ('back', 'ahead') if z in heads) or n['title'].split(': ')[-1]
-        body = book.add(f'{k:02d}', f'{k:02d}.html', UNIT[(n if test_name(d) else d)['unit']], name, body, num=page_name(k), note=f'{study_for(k)} {n["dow"]} {n["d"]}' if study_for(k) else f'due {n["dow"]} {n["d"]}',
+        body = book.add(kk, f'{kk}.html', UNIT[(n if test_name(d) else d)['unit']], name, body, num=page_name(k), note=f'{study_for(k)} {n["dow"]} {n["d"]}' if study_for(k) else f'due {n["dow"]} {n["d"]}',
                         zones={'back': 'Practice', 'ahead': 'Prep', 'memorize': 'Memorize me'}, sub=part_name)
-        cm = MOODLE.get(f'hw{k:02d}')
+        cm = MOODLE.get(f'hw{kk}')
         go = (f'<a class="go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else
               '')
-        prev_ = f'<a href="{k - 1:02d}.html">‹ {page_name(k - 1)}</a>' if k > 1 else '<span></span>'
-        next_ = f'<a href="{k + 1:02d}.html">{page_name(k + 1)} ›</a>' if k + 1 < len(DAYS) else '<span></span>'
+        before, then = IDS[at(k) - 1] if at(k) else None, IDS[at(k) + 1]
+        prev_ = f'<a href="{nn(before)}.html">‹ {page_name(before)}</a>' if before else '<span></span>'
+        next_ = f'<a href="{nn(then)}.html">{page_name(then)} ›</a>' if then != IDS[-1] else '<span></span>'
         o = HEAD.format(title=f'{page_name(k)} · Physics 1', desc=esc(f'After {d["title"]}, before {n["title"]}.'))
         o += study_top(k) if study_for(k) else ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd>{esc(d["title"])} ({WD[d["dow"]]}, {esc(d["d"])})</dd>'
@@ -594,22 +611,25 @@ def main():
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'{go}</div></header>')
         o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
         o += body + f'<p class="nav">{prev_}<a href="index.html">Contents</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
-        pages.append((f'{k:02d}.html', glossary.glossary(o, page_name(k))))
+        pages.append((f'{kk}.html', glossary.glossary(o, page_name(k))))
     # optional pages (pages/optional-*.html): in the book only, after the course's own pages. In no Bridge, on no test, worth no points (Seth, 2026-12-27)
-    for f in sorted(x for x in os.listdir(os.path.join(HERE, 'pages')) if re.fullmatch(r'optional-[\w-]+\.html', x)):
-        raw = open(os.path.join(HERE, 'pages', f), encoding='utf8').read(); id = f[:-5]
-        title, question = (re.search(rf'<!--{k}:(.*?)-->', raw, re.S).group(1).strip() for k in ('TITLE', 'QUESTION'))
+    # and before them the study page for the final exam (pages/final.html): it comes after the last class, so no gap of the calendar holds it
+    for f in ['final.html'] + sorted(x for x in os.listdir(os.path.join(HERE, 'pages')) if re.fullmatch(r'optional-[\w-]+\.html', x)):
+        raw = open(os.path.join(HERE, 'pages', f), encoding='utf8').read(); id = f[:-5]; final = id == 'final'
+        title, question = (m.group(1).strip() if (m := re.search(rf'<!--{k}:(.*?)-->', raw, re.S)) else page_name(id) for k in ('TITLE', 'QUESTION'))
         body = raw[raw.index('<section'):]; warns.extend(w.replace('homework ', '') for w in lint(id, body) if 'no Memorize me' not in w)
         body = re.sub(r'<!--SIM:([\w/-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
         body = re.sub(r'(<figure class="card sim".*?</figure>)\s*(<ol class="steps">.*?</ol>)', r'<div class="sim-pair">\1<div class="sim-steps"><b class="dig-k">Try this</b>\2</div></div>', body, flags=re.S)
         body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(m.group(1)), body)
         body = dig_layout(re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: book_video(m.group(1), m.group(2), id, spaces), body))
         body = re.sub(r'<!--.*?-->', '', body, flags=re.S); toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
-        body = book.add(id, f, 'Optional', title, body, num='Optional', note='not on a test', sub=part_name)
-        o = HEAD.format(title=f'Optional: {title} · Physics 1', desc=esc(f'An optional page: {title}.')) + ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
+        if final:
+            body = zones(body, dict.fromkeys(ZONE, 'know these by heart')); body = book.add(id, f, 'The final exam', title, body, num=title, zones={'memorize': 'Memorize me'}, sub=part_name)
+        else: body = book.add(id, f, 'Optional', title, body, num='Optional', note='not on a test', sub=part_name)
+        o = HEAD.format(title=f'{title} · Physics 1', desc='What the final covers, and how to practice for it.') + study_top(id) if final else HEAD.format(title=f'Optional: {title} · Physics 1', desc=esc(f'An optional page: {title}.')) + ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
              f'<h1>Optional: {title}</h1><dl class="facts"><dt>Graded?</dt><dd>No. Nothing here is due, graded or on a test. It is here for anyone who wants more.</dd></dl><p class="bigq"><b>The question</b> {question}</p></div></header>')
         o += '<main class="in">' + toc_html(toc) + body + f'<p class="nav"><span></span><a href="index.html">Contents</a><span></span></p></main>{JS}</body></html>\n'
-        pages.append((f, glossary.glossary(o, f'Optional: {title}')))
+        pages.append((f, glossary.glossary(o, title if final else f'Optional: {title}')))
     # the strip on every page names every page, so the pages are written once all are known
     for ch, (f, o) in zip(book.chs, pages):
         open(os.path.join(OUT, f), 'w', encoding='utf8').write((o.replace('</head>', WATCH, 1) if 'class="vspace"' in o else o).replace('</head>', FIND, 1).replace('<body>', '<body>' + book.bar(ch), 1))

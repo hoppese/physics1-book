@@ -1,4 +1,4 @@
-<!-- Bridge 28: after class 28 (Collisions & explosions in one dimension), before class 29 (Collisions in two dimensions & center of mass).
+<!-- Bridge 28: after class 28 (Collisions & explosions in one dimension), before class 29 (Momentum in two dimensions).
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
      Graded questions: moodle/src/hw28.py. The bench is a Momentum Bench preset, checked against its engine (crossing: 1.23 m/s at 42°). -->
 <!--QUESTION:In a crash, what can you still predict when you cannot know the forces?-->
@@ -34,17 +34,14 @@
 </section>
 
 <section id="ahead">
-  <h2>Prep: collisions in two dimensions and the center of mass</h2>
-  <p>Real crashes are rarely head-on. Wednesday takes collisions into two dimensions and finds the one point that does not care about the crash at all.</p>
+  <h2>Prep: momentum in two dimensions</h2>
+  <p>Real crashes are rarely head-on. Wednesday takes collisions and explosions into two dimensions.</p>
   <h3>1. The idea</h3>
   <ul class="know">
     <li>Momentum is a vector. In two dimensions each component is kept on its own:
       \[ P_{x,i} = P_{x,f} \qquad P_{y,i} = P_{y,f} \]</li>
     <li>Recipe: choose axes, split each momentum into components, add them, then rebuild the magnitude and direction with Pythagoras and \( \tan\theta \).</li>
-    <li>The <b>center of mass</b> is the mass-weighted average position:
-      \[ x_\text{CoM} = \dfrac{m_A x_A + m_B x_B + \dots}{m_A + m_B + \dots} \qquad y_\text{CoM} = \dfrac{m_A y_A + m_B y_B + \dots}{m_A + m_B + \dots} \]
-      It sits closer to the heavier pieces.</li>
-    <li>The total momentum is \( \vec P = M \vec v_\text{CoM} \), with \(M\) the total mass. With no outside force, the center of mass moves in a straight line at a steady speed, through any crash or explosion.</li>
+    <li>If nothing moved north or south before the crash, the total north–south momentum is zero after it too. The pieces that go north cancel the ones that go south.</li>
   </ul>
   <p><b>Example:</b> A 1200 kg car going east at 12 m/s hits a 1600 kg car going north at 10 m/s, and they lock together.</p>
   <p>\[ P_x = (1200\ \text{kg})(12\ \text{m/s}) = 14\,400\ \text{kg·m/s} \qquad P_y = (1600\ \text{kg})(10\ \text{m/s}) = 16\,000\ \text{kg·m/s} \]</p>
@@ -58,14 +55,9 @@
     <li>You are on <b>Table</b>, <b>Crash at a crossing</b>: puck A (1.4 kg) moves along +x at 1.5 m/s, puck B (0.9 kg) along +y at 2.1 m/s.</li>
     <li>They stick, and the results are hidden. Predict the speed of the pair after the crash and its angle from the +x axis.</li>
     <li>Press <b>▶ Run</b>, then <b>Show values</b>, and read the speed and angle under <b>Before → Now</b>. Were you within a few percent?</li>
-    <li>Watch the center-of-mass marker (<b>Center of mass</b>, under <b>Show</b>) during the crash. Does its path bend?</li>
   </ol>
-  <details class="calc"><summary>Calculus: the center of mass of a smooth object</summary><div>
-    <p>For a continuous object the sum becomes an integral over its mass:</p>
-    <p>\[ x_\text{CoM} = \dfrac{1}{M}\int x\,dm \]</p>
-  </div></details>
   <!--OPENSTAX:9.5-->
-  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on two dimensions: a crash at an intersection, a firework that bursts in flight, and the center of mass of a leg.</p>
+  <p class="moodle-note">In Moodle, the Prep questions are on two dimensions: a crash at an intersection, a glancing hit, and a crash at a given angle in Momentum Bench.</p>
 </section>
 
 <section id="memorize">
@@ -73,6 +65,5 @@
   <ul>
     <li>Elastic: kinetic energy is kept. Inelastic: some is lost. Stuck together: the most is lost.</li>
     <li>In two dimensions, \(P_x\) and \(P_y\) are each conserved on their own.</li>
-    <li>Center of mass: \( x_\text{CoM} = \dfrac{m_A x_A + m_B x_B + \dots}{m_A + m_B + \dots} \).</li>
   </ul>
 </section>

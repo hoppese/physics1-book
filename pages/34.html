@@ -1,15 +1,14 @@
-<!--QUESTION:What does it take for something to stay perfectly still? Is zero net force enough, or can balanced forces still set it turning?-->
-<!-- Bridge 34: after class 34 (Angular momentum & its conservation), before class 35 (Static equilibrium), a Friday: Paddy Friday teaser.
+<!--QUESTION:Can something moving in a straight line make you spin?-->
+<!-- Bridge 34: after class 34 (Angular momentum & its conservation), before class 34b (Collisions that spin).
      Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
-     Graded questions: moodle/src/hw34.py. No spinning-object sim exists yet: the Practice activity is a predict-first swivel-chair experiment.
-     The balance activity uses the Center of Mass sim (masses on one line, y = 5 m): a light rod balances where its center of mass is. -->
+     The static-equilibrium Prep is in Bridge 34b since 2026-12-28. The Practice activity is a predict-first swivel-chair experiment. -->
 <section id="back">
   <h2>Practice: angular momentum</h2>
   <ul class="know">
     <li>A spinning object has <b>angular momentum</b>
       \[ L = I\omega \]
       in kg·m²/s. A small mass \(m\) going around a circle of radius \(r\) at speed \(v\) has \( L = mvr \).</li>
-    <li>Only an outside <b>torque</b> changes it: \( \tau_\text{net} = \dfrac{\Delta L}{\Delta t} \), just as a net force changes momentum.</li>
+    <li>Only an outside <b>torque</b> changes it: \( \tau_\text{net} = \dfrac{\Delta L}{\Delta t} \), just as a net force changes momentum. A bigger brake torque stops a wheel in a shorter time.</li>
     <li>With no outside torque, \(L\) stays the same:
       \[ I_\text{i}\,\omega_\text{i} = I_\text{f}\,\omega_\text{f} \]</li>
     <li>Pull mass in toward the axis and \(I\) gets smaller, so \(\omega\) gets bigger. A skater, a diver tucking, a cat turning over as it falls.</li>
@@ -26,53 +25,46 @@
     <li>The surprise: spinning with arms out, just <b>open your hands</b> and let the bottles drop. Does your spin speed up, slow down, or stay the same? Each bottle carries off its own angular momentum, so think before you try.</li>
   </ol>
   <!--OPENSTAX:11.3-->
-  <p class="moodle-note">In Moodle, <b>questions 1–4</b> are on this class: a skater pulling in, a diver tucking, a child jumping onto a merry-go-round, and where the extra spin energy comes from.</p>
-  <!--WRITTEN:12-->
+  <p class="moodle-note">In Moodle, the Practice questions are on this class: a star that collapses, a wheel that a brake stops, and the forces streak.</p>
+  <!--WRITTEN:13-->
 </section>
 
 <section id="ahead">
-  <h2>Prep: static equilibrium</h2>
-  <p>Friday is about things that do not move at all: a bridge, a ladder, your arm holding a cup. Nothing speeds up, and nothing starts to turn.</p>
+  <h2>Prep: collisions that spin</h2>
+  <p>A child runs along the ground and jumps onto a merry-go-round, and it starts to turn. Where did its angular momentum come from?</p>
   <h3>1. The idea</h3>
   <ul class="know">
-    <li>An object in <b>static equilibrium</b> has no acceleration and no angular acceleration. So two things must be true:
-      \[ \sum \vec F = 0 \qquad\text{and}\qquad \sum \tau = 0 \]
-      The first is one equation per axis: \( \sum F_x = 0 \) and \( \sum F_y = 0 \).</li>
-    <li><b>Zero net force is not enough.</b> Push up on one side of a steering wheel and down on the other, equally hard: the forces cancel, but the wheel turns.</li>
-    <li>Torque about a chosen point: \( \tau = rF\sin\phi \), with \(r\) from the point to where the force acts. Take counterclockwise as positive.</li>
-    <li>If nothing turns, the net torque is zero about <b>every</b> point. So choose your point where an unknown force acts: its torque is zero there, and it drops out.</li>
-    <li>Gravity acts at the <b>center of gravity</b> (the center of mass). An object stays upright only while its center of gravity is above its base. That is why you lean forward to stand up from a chair.</li>
+    <li>A small mass has angular momentum about an axis even when it moves in a <b>straight line</b>:
+      \[ L = m v r_\perp \]
+      Here \(r_\perp\) is the lever arm: the perpendicular distance from the axis to the line it moves along.</li>
+    <li>As a puck slides past a post, its distance from the post changes, but \(r_\perp\) does not. So its \(L\) about the post stays the same.</li>
+    <li>Moving straight toward the axis, or straight away from it: \( r_\perp = 0 \), so \( L = 0 \).</li>
+    <li>\(L\) has a sign, like torque: counterclockwise about the axis positive, clockwise negative.</li>
+    <li><b>When things hit and share a spin,</b> the axle can push, so ordinary momentum is not kept. But the axle’s push has no lever arm: the total angular momentum about the axle <b>is</b> kept,
+      \[ L_\text{before} = L_\text{after} \]</li>
+    <li>If they stick, it is the spinning version of a sticky collision: \(L\) is kept, and kinetic energy is lost.</li>
   </ul>
-  <p><b>Example:</b> Your forearm is horizontal, holding a 5.0 kg dumbbell 0.35 m from the elbow. The biceps pulls straight up, 0.045 m from the elbow (ignore the forearm’s own weight). Take torques about the elbow, so the force from the joint drops out:</p>
-  <p>\[ F_\text{b}\,(0.045\ \text{m}) = (5.0\ \text{kg})(9.8\ \text{m/s}^2)(0.35\ \text{m}) \quad\Rightarrow\quad F_\text{b} = 381\ \text{N} \]</p>
-  <p>That is about eight times the dumbbell’s 49 N weight.</p>
-  <figure class="fig medium"><img src="img/hw34-forearm.svg" alt="The forearm drawn as a horizontal bar, with the elbow at its left end and the hand at its right. The biceps pulls straight up, 381 N, 0.045 m from the elbow. The dumbbell pushes down on the hand, 49 N, 0.35 m from the elbow: a far shorter arrow. The joint pushes down at the elbow itself."><figcaption>The forearm with each force drawn where it acts; the joint’s push has no lever arm about the elbow.</figcaption></figure>
-  <details class="deeper"><summary>Dig deeper: The push on the elbow joint</summary><div>
-    <p>Then \( \sum F_y = 0 \) says the upper arm bone pushes <b>down</b> on the elbow with \( 381 - 49 = 332\ \text{N} \).</p>
-  </div></details>
-  <!--VIDEO:todo|Static equilibrium: forces and torques both zero (Seth, 3 minutes or less)-->
-  <h3>2. Balance the rod</h3>
-  <!-- GAME WANTED: a seesaw or plank on a movable support: hang masses at chosen spots, predict where the support must go (or the force each support gives) before letting go, then see it balance or tip -->
-  <!--SIM:center-of-mass?m1=4&x1=1&y1=5&m2=2&x2=6&y2=5&m3=1&x3=9&y3=5&hide=1-->
+  <figure class="fig medium"><img src="img/hw34-line-l.svg" alt="Top view. A puck moves to the right along a straight dashed line. A post stands below the line. From the post a line at right angles meets the puck’s path: that perpendicular distance is r with a perpendicular sign, the same wherever the puck is on its line."><figcaption>However far along its line the puck is, the lever arm is the same.</figcaption></figure>
+  <p><b>Example:</b> A 25 kg child runs at 3.2 m/s along the edge of a merry-go-round at rest (\( I = 210\ \text{kg·m}^2 \)) and jumps on at the rim, 1.5 m from the axle.</p>
+  <p>\[ L_\text{before} = m v r_\perp = (25\ \text{kg})(3.2\ \text{m/s})(1.5\ \text{m}) = 120\ \text{kg·m}^2\text{/s} \]</p>
+  <p>\[ I_\text{after} = 210\ \text{kg·m}^2 + (25\ \text{kg})(1.5\ \text{m})^2 = 266\ \text{kg·m}^2 \qquad \omega = \dfrac{120}{266}\ \text{rad/s} = 0.45\ \text{rad/s} \]</p>
+  <p>Had she run straight at the axle, she would have brought no angular momentum, and nothing would turn.</p>
+  <!--VIDEO:todo|A straight line has angular momentum (Seth, 3 minutes or less)-->
+  <h3>2. Predict, then spin a book</h3>
   <ol class="steps">
-    <li>A light rod at \(y = 5\) m holds <b>Mass 1</b> (4 kg) at \(x = 1\) m, <b>Mass 2</b> (2 kg) at 6 m, <b>Mass 3</b> (1 kg) at 9 m.</li>
-    <li>Predict where a single support must go for the rod to balance. Use torques: about the support, the clockwise and counterclockwise torques must cancel.</li>
-    <li>A rod balances under its center of mass. Press <b>tap to check</b> beside \(x_\text{CoM}\).</li>
-    <li>Now change <b>Mass 3</b> so the rod balances at \(x = 5\) m. Work it out first, then type it in and check.</li>
+    <li>Stand a book upright on a smooth table and flick a coin or an eraser at it, low down, so that it hits one edge.</li>
+    <li><b>Predict:</b> aimed at the middle of the cover, does the book turn as it slides? Aimed near one edge?</li>
+    <li>Try both. Where was the lever arm about the book’s center zero?</li>
   </ol>
-  <h3>Paddy Friday</h3>
-  <p><b>Think it over for Friday’s class.</b> There is nothing to hand in.</p>
-  <p>The pulley at the top hangs from a beam bolted to the wall. With the full 180 kg barrel hanging still and the rope tied off at the ground, how hard do the two strands of rope pull down on the pulley?</p>
-  <p>When Paddy unties the rope and holds on, does the load the beam must carry go up or down?</p>
-  <!--OPENSTAX:12.1-->
-  <p class="moodle-note">In Moodle, <b>questions 5–7</b> are on static equilibrium: what has to be zero, a seesaw, and the biceps holding a ball.</p>
+  <!--OPENSTAX:11.2-->
+  <p class="moodle-note">In Moodle, the Prep questions are on the new ideas: a puck that slides past a post, clay thrown at a door, and how to jump on so that a merry-go-round turns faster.</p>
 </section>
 
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
-    <li>No net outside torque: \( I_\text{i}\,\omega_\text{i} = I_\text{f}\,\omega_\text{f} \).</li>
-    <li>Static equilibrium: \( \sum \vec F = 0 \) and \( \sum \tau = 0 \).</li>
-    <li>Gravity acts at the center of gravity (the center of mass).</li>
+    <li>Angular momentum: \( L = I\omega \); for a small mass moving in a line, \( L = m v r_\perp \).</li>
+    <li>\( \tau_\text{net} = \dfrac{\Delta L}{\Delta t} \)</li>
+    <li>No net outside torque: the total \(L\) is conserved.</li>
   </ul>
 </section>

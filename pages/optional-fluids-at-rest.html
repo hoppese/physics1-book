@@ -1,0 +1,115 @@
+<!-- Optional page: fluids at rest: pressure and buoyancy. Seth, 2026-12-27: fluids and heat are not taught in the course this year, so that mechanics gets the time,
+     but the text, questions and videos are kept here, ready to use. Not in a Bridge, not on a test, no points. Moved here from the old Bridges 38 (Prep) and 39 (Practice).
+     The questions between the PRACTICE marks are written by intro-physics-i/afterclass/optional_page.mjs from
+     intro-physics-i/afterclass/pages/optional-fluids-at-rest.js: change them there. -->
+<!--TITLE:Fluids at rest: pressure and buoyancy-->
+<!--QUESTION:How can a whole swimming pool of jostling molecules push on you with one simple rule?-->
+<section id="idea">
+  <h2>Pressure, depth and buoyancy</h2>
+  <p>A glass of water holds about \(10^{25}\) molecules, each bouncing about. Nobody can follow them one at a time, so for a fluid we track two averages instead: density and pressure.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li><b>Density</b> is mass per volume:
+      \[ \rho = \dfrac{m}{V} \]
+      in kg/m³. Water is 1000 kg/m³; air is about 1.2 kg/m³.</li>
+    <li><b>Pressure</b> is force per area:
+      \[ p = \dfrac{F}{A} \]
+      in pascals, 1 Pa = 1 N/m². It is the steady push of countless molecules hitting a surface, so it pushes straight out on every surface, in every direction.</li>
+    <li>The air above us presses with \( p_\text{atm} = 1.01\times10^{5}\ \text{Pa} \). We do not feel it because it pushes equally from every side.</li>
+    <li>Go down into a fluid and the weight of the fluid above adds pressure:
+      \[ p = p_0 + \rho g h \]
+      with \(h\) the depth below the surface, where the pressure is \(p_0\). Only the depth matters, not the shape of the container. This \(p\), with the air’s \(p_0\) included, is called the <b>absolute</b> pressure.</li>
+    <li><b>Pascal’s principle:</b> squeeze a closed fluid anywhere and the extra pressure reaches every part of it. A hydraulic lift uses this: \( \dfrac{F_1}{A_1} = \dfrac{F_2}{A_2} \), so a small force on a small piston lifts a car on a big one.</li>
+    <li><b>Buoyancy:</b> the fluid pushes harder on the bottom of an object than on its top, because the bottom is deeper. The net upward push, the <b>buoyant force</b>, equals the weight of the fluid the object pushes aside:
+      \[ F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \]</li>
+  </ul>
+  <figure class="fig small"><img src="img/hw38-buoyancy.svg" alt="A block under water. Arrows show the water pushing on every face: short arrows pushing down on the top, longer arrows pushing up on the bottom, and equal pairs pushing in from the two sides. Beside it, the net upward push, the buoyant force F_B."><figcaption>The side pushes cancel; the bottom pushes harder than the top.</figcaption></figure>
+  <p><b>Example:</b> Why do your ears hurt at the bottom of a pool? At 3.0 m down, the water adds</p>
+  <p>\[ \rho g h = (1000\ \text{kg/m}^3)(9.8\ \text{m/s}^2)(3.0\ \text{m}) = 2.94\times10^{4}\ \text{Pa} \]</p>
+  <p>That is 29 % more than the air pressure inside your ear.</p>
+  <details class="deeper"><summary>Dig deeper: The push on your eardrum</summary><div>
+    <p>On a 0.50 cm² eardrum, the unbalanced push is \( (2.94\times10^{4}\ \text{Pa}) \) \( \times\ (0.50\times10^{-4}\ \text{m}^2) \) \( = 1.5\ \text{N} \): like a 150 g weight pressing on it.</p>
+  </div></details>
+  <!--VIDEO:todo|From planets to puddles: gravity makes pressure (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|Pressure and depth: why only h matters (Seth, 3 minutes or less)-->
+  <h3>2. Predict first: the leaky bottle</h3>
+  <!-- GAME WANTED: a pressure tank: containers of different shapes (wide, narrow, slanted) filled to the same depth, with a draggable pressure gauge and holes that spurt; predict the gauge reading or which jet is fastest before revealing -->
+  <p>You need an empty plastic bottle, a pin, and a sink. Make every prediction on paper before you try it.</p>
+  <ol class="steps">
+    <li>Poke three small holes in a line down the side of the bottle, about 5 cm apart. Cover them with your fingers and fill the bottle.</li>
+    <li>Predict: when you uncover them, which jet comes out fastest, and why? Then try it over the sink.</li>
+    <li>Predict: does a hole on the far side of the bottle at the same height spurt just as fast? Try it.</li>
+    <li>Screw the cap on tight with the holes open. Predict, then watch. What pressure is pushing at the holes from outside, and from inside?</li>
+    <li>Last, on paper: a tall narrow vase and a wide bowl hold water to the same 20 cm depth. Which has the higher pressure at the bottom?</li>
+  </ol>
+  <!--OPENSTAX:14.1-->
+</section>
+
+<section id="float">
+  <h2>Floating and weighing under water</h2>
+  <ul class="know">
+    <li>Pressure grows with depth: \( p = p_0 + \rho g h \). Same depth, same pressure, whatever the container’s shape.</li>
+    <li>Pascal’s principle: extra pressure spreads through a closed fluid, so a hydraulic lift gives \( \dfrac{F_1}{A_1} = \dfrac{F_2}{A_2} \).</li>
+    <li>Archimedes: the buoyant force is the weight of the fluid pushed aside,
+      \[ F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \]</li>
+    <li>Under water, a scale reads the <b>apparent weight</b>, \( mg - F_B \).</li>
+    <li>A floating object sinks until it has pushed aside its own weight of fluid. So the fraction under water is \( \dfrac{\rho_\text{object}}{\rho_\text{fluid}} \).</li>
+  </ul>
+  <!--VIDEO:todo|Archimedes: why a steel ship floats (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): rising or falling?</h3>
+  <!-- GAME WANTED: a buoyancy tank: drop blocks of chosen density and volume into water (or salt water, or oil), or into a floating boat, and predict whether they float, how deep they sit, and whether the water level rises or falls before pressing Go -->
+  <p>You need a bowl of water, a small plastic tub that floats in it, a stone, and an ice cube. Write each prediction down first.</p>
+  <ol class="steps">
+    <li>Float an ice cube in a full glass of water. Predict: as it melts, does the glass overflow, the level drop, or stay put? Leave it and see.</li>
+    <li>Put the stone in the floating tub and mark the water level on the bowl. Predict: you take the stone out of the tub and drop it in the water. Does the level rise, fall or stay the same?</li>
+    <li>Try it. Then explain with Archimedes: in the tub, the stone pushes aside its <b>weight</b> of water; on the bottom, only its <b>volume</b>.</li>
+  </ol>
+  <!--OPENSTAX:14.4-->
+</section>
+
+<section id="questions">
+  <h2>Practice questions</h2>
+  <p>Work each one on paper before you open its answer.</p>
+<!--PRACTICE:begin-->
+  <h3>1. A high heel</h3>
+  <p>For a moment, a \(64\ \text{kg}\) person has all of her weight on the tip of one high heel, which touches the floor over an area of \(0.95\ \text{cm}^{2}\). What pressure does the heel put on the floor?</p><p>(\( 1\ \text{cm}^2 = 10^{-4}\ \text{m}^2 \).)</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>\( F = m g = (64\ \text{kg})(9.8\ \text{m/s}^{2}) = 627\ \text{N} \), on \( A = 0.95\ \text{cm}^{2} = 9.50\times10^{-5}\ \text{m}^2 \):</p><p>\[ p = \dfrac{F}{A} = \dfrac{627\ \text{N}}{9.50\times10^{-5}\ \text{m}^2} \]</p><p>\[ p = 6.60\times10^{6}\ \text{Pa} = 6.60\ \text{MPa} \]</p><p>About 65 times the pressure of the air: why a sharp heel dents a wooden floor that a wide heel does not.</p></div></details>
+  <h3>2. Blood pressure in your feet</h3>
+  <p>When a person stands, their feet are \(1.32\ \text{m}\) below their heart. Blood has a density of \(1060\ \text{kg/m}^{3}\).</p><p>Ignoring the flow, how much higher is the blood pressure in the feet than at the heart?</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>\[ \Delta p = \rho g h = (1060\ \text{kg/m}^{3})(9.8\ \text{m/s}^{2})(1.32\ \text{m}) \]</p><p>\[ \Delta p = 13700\ \text{Pa} = 13.7\ \text{kPa} \]</p><p>On a blood-pressure cuff (\( 1\ \text{mmHg} = 133\ \text{Pa} \)) that is about 103 mmHg more: why the cuff goes on your upper arm, level with your heart.</p></div></details>
+  <h3>3. Wood and steel</h3>
+  <p>Two blocks have the same volume, one of wood and one of steel. Dropped into water, the wood floats with part of it above the surface, and the steel sinks to the bottom.</p><p>Which feels the bigger buoyant force?</p><ol type="A"><li>The wood block, because it floats</li><li>The steel block</li><li>They feel the same, because their volumes are the same</li><li>The steel feels none, because it sinks</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>B.</b></p><p>\( F_B = \rho_\text{water}\, V_\text{displaced}\, g \). The steel pushes aside its whole volume of water and the wood only the part below the surface, so the steel feels the bigger buoyant force.</p><p>The steel still sinks because its weight is bigger still. The wood floats because its weight is small enough for a smaller buoyant force to match.</p></div></details>
+  <h3>4. A scuba tank under the sea</h3>
+  <p>A scuba tank has a mass of \(15.3\ \text{kg}\) and an outside volume of \(11.6\ \text{L}\) (\( 1\ \text{L} = 10^{-3}\ \text{m}^3 \)). It is all the way under the sea, where the water’s density is \(1025\ \text{kg/m}^{3}\).</p><p>What is the buoyant force on it?</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>The tank pushes aside its whole volume, \( 0.0116\ \text{m}^{3} \), of sea water:</p><p>\[ F_B = \rho\, V g = (1025\ \text{kg/m}^{3})(0.0116\ \text{m}^{3})(9.8\ \text{m/s}^{2}) \]</p><p>\[ F_B = 117\ \text{N} \]</p><p>Its weight is \( m g = 150\ \text{N} \), more than \(F_B\): it sinks, and a diver holding it under water holds up only \( F_\text{G} - F_B = 33\ \text{N} \). Its mass does not change the buoyant force.</p></div></details>
+  <h3>5. A beach ball held under water</h3>
+  <p>A light beach ball is held all the way under the water of a pool by a string tied to the pool’s floor, and it stays at rest. Draw its free-body diagram, every force from the dot, with the lengths showing which forces are bigger.</p><p>Beside it, draw \(\vec F_\text{net}\), or say it is zero.</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>Three forces: the force of gravity \(\vec F_\text{G}\) down; the string’s tension \(\vec F_\text{T}\) down, toward the floor it is tied to; the buoyant force \(\vec F_B\) up.</p><p>At rest, \( F_B = F_\text{G} + F_\text{T} \): the buoyant force is longer than each of the other two. A beach ball pushes aside a lot of water but weighs very little, so most of the balance is the string’s pull.</p><p>Beside the diagram, \(\vec F_\text{net}\) is zero: the ball stays at rest, so the one arrow up balances the two down.</p></div></details>
+  <h3>6. A hydraulic lift</h3>
+  <p>A garage’s hydraulic lift has a small piston of radius \(2.2\ \text{cm}\) and a large piston of radius \(14.5\ \text{cm}\), joined by oil. How big a force on the small piston holds up a \(1540\ \text{kg}\) car on the large one?</p><p>(Ignore the pistons’ own weights and the difference in their heights.)</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>The large piston holds up \( F_2 = m g = (1540\ \text{kg})(9.8\ \text{m/s}^{2}) = 15090\ \text{N} \). The same pressure on both pistons:</p><p>\[ F_1 = F_2\,\dfrac{A_1}{A_2} = F_2 \left(\dfrac{r_1}{r_2}\right)^2 \]</p><p>\[ F_1 = (15090\ \text{N})\left(\dfrac{2.2\ \text{cm}}{14.5\ \text{cm}}\right)^2 = 347\ \text{N} \]</p><p>The weight of a 35 kg sack holds up the car. The price: the small piston must move 43 times as far as the car rises.</p></div></details>
+  <h3>7. Fresh ice in salt water</h3>
+  <p>An ice cube made of fresh water floats in a glass of salt water filled to the brim. Salt water is denser than fresh water.</p><p>As the ice melts, what happens to the level in the glass?</p><ol type="A"><li>It stays the same, as it would in fresh water</li><li>It rises by the whole volume of ice that was above the surface</li><li>It rises a little, and some water spills</li><li>It drops, because water is denser than ice</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>C.</b></p><p>Floating, \( F_B = F_\text{G} \): the ice pushes aside a mass of salt water equal to its own mass m, a volume \( \dfrac{m}{\rho_\text{salt}} \).</p><p>Melted, it is a mass m of fresh water, a volume \( \dfrac{m}{\rho_\text{fresh}} \). Fresh water is less dense, so that volume is bigger by about 2.5%: the level rises a little. (In fresh water the two volumes are equal and the level stays put.)</p></div></details>
+  <h3>8. A hydraulic car lift</h3>
+  <p>In a hydraulic lift, a small piston of area \(16\ \text{cm}^{2}\) pushes on oil, and the oil pushes up a big piston of area \(950\ \text{cm}^{2}\) under a \(1350\ \text{kg}\) car, with the pistons at the same height. What force on the small piston holds the car up?</p><p>(Ignore the pistons’ own weights.)</p>
+  <details class="deeper"><summary>Check your answer</summary><div><p>\[ F_2 = m g = 13200\ \text{N} \]</p><p>\[ F_1 = F_2\,\dfrac{A_1}{A_2} = (13200\ \text{N})\,\dfrac{16}{950} \]</p><p>\[ F_1 = 223\ \text{N} \]</p><p>The areas are a ratio, so square centimeters are fine.</p></div></details>
+  <h3>9. A vase and a bowl</h3>
+  <p>A tall, narrow vase and a wide bowl both hold water \(22\ \text{cm}\) deep. Where is the water’s pressure at the bottom higher?</p><ol type="A"><li>In the bowl, because it holds more water</li><li>In the vase, because the water is squeezed into a narrow space</li><li>It is the same in both</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>C.</b></p><p>\( p = p_0 + \rho g h \): the same water, the same depth, the same air above, so the same pressure. The shape of the container does not come in.</p></div></details>
+  <h3>10. Three holes in a bottle</h3>
+  <p>A tall plastic bottle full of water, with its cap off, has three small holes in its side, one above the other. Which jet comes out fastest?</p><ol type="A"><li>The highest, because the water there has the farthest to fall</li><li>All three are the same, because the same water pushes on all of them</li><li>The lowest</li></ol>
+  <details class="deeper"><summary>Check your answer</summary><div><p><b>C.</b></p><p>The pressure inside grows with depth, \( p = p_0 + \rho g h \), while the air outside is at \( p_0 \) at every hole. The lowest hole has the biggest difference, so its jet is fastest.</p></div></details>
+  <!--PRACTICE:end-->
+</section>
+
+<section id="know">
+  <h2>The short list</h2>
+  <ul>
+    <li>Density: \( \rho = \dfrac{m}{V} \); water: 1000 kg/m³.</li>
+    <li>Pressure: \( p = \dfrac{F}{A} \), in Pa = N/m².</li>
+    <li>Pressure at depth: \( p = p_0 + \rho g h \).</li>
+    <li>Buoyant force: \( F_B = \rho_\text{fluid}\, V_\text{displaced}\, g \), the weight of the fluid pushed aside.</li>
+  </ul>
+</section>

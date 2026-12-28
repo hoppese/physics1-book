@@ -1,0 +1,71 @@
+<!--QUESTION:Is the force that drops an apple the same one that holds the Moon in its orbit?-->
+<!-- Bridge 35b: after class 35b (Test 4: rotation), before class 36 (Newton's law of universal gravitation).
+     Self-contained and concise (never more than 2 sentences in a row); OpenStax only as an optional "dig deeper".
+     After a test: a short "Practice" (nothing about the test itself), and "Prep" carries the page. Graded questions: afterclass/pages/35b.js.
+     Universal Gravitation sim: M1, M2 in 10^24 kg, r in 10^9 m; hide=1 hides the force until "tap to check". -->
+<section id="back">
+  <h2>Practice: circles come with you</h2>
+  <p>The last two classes are about orbits. An orbit is a circle, and a circle needs a pull toward its center.</p>
+  <ul class="know">
+    <li>Something that goes around a circle at a steady speed still accelerates, toward the center: \( a_c = \dfrac{v^2}{r} \).</li>
+    <li>So the net force on it points to the center:
+      \[ F_\text{net} = \dfrac{m v^2}{r} \]
+      That is not a new force. Some real force, or a sum of them, has to supply it.</li>
+    <li>Once around is \( 2\pi r \) in one period \(T\), so \( v = \dfrac{2\pi r}{T} \).</li>
+    <li>Cut the string and the ball flies off along a straight line. Nothing pushes it outward.</li>
+  </ul>
+  <p><b>Example:</b> A 0.15 kg puck on smooth ice goes around a peg on a 0.80 m string, once every 1.6 s.</p>
+  <p>\[ v = \dfrac{2\pi (0.80\ \text{m})}{1.6\ \text{s}} = 3.14\ \text{m/s} \qquad F_\text{T} = \dfrac{(0.15\ \text{kg})(3.14\ \text{m/s})^2}{0.80\ \text{m}} = 1.85\ \text{N} \]</p>
+  <p>Take away the string and put a planet at the center: gravity does the string’s job.</p>
+  <!--VIDEO:todo|What makes a car go around a curve: the net force toward the center (Seth, 3 minutes or less)-->
+  <h3>Try it (not graded): which way when it lets go?</h3>
+  <!--SIM:circular-motion?s=puck&hide=1-->
+  <ol class="steps">
+    <li>A puck goes around on a string. <b>Predict:</b> if the string is cut, which way does the puck go?</li>
+    <li>Press <b>▶ Run</b>, then cut the string and check.</li>
+    <li>Predict what happens to the tension if the puck goes twice as fast. Double the speed, press <b>Show forces</b> and check.</li>
+  </ol>
+  <p class="moodle-note">In Moodle, the Practice questions are light review: a hammer on its wire, and components once more.</p>
+</section>
+
+<section id="ahead">
+  <h2>Prep: universal gravitation</h2>
+  <p>So far, gravity was just \(mg\), pulling down. Wednesday asks where that pull comes from, and how far it reaches.</p>
+  <h3>1. The idea</h3>
+  <ul class="know">
+    <li>Every pair of masses attracts each other. Newton’s law of universal gravitation:
+      \[ F = \dfrac{G\,m_1 m_2}{r^2} \qquad G = 6.67\times10^{-11}\ \text{N·m}^2/\text{kg}^2 \]
+      with \(r\) measured center to center.</li>
+    <li>The forces are an equal-and-opposite pair. The apple pulls up on the Earth exactly as hard as the Earth pulls down on the apple.</li>
+    <li><b>Inverse square:</b> double the distance and the force drops to a quarter. Ten times as far, a hundredth.</li>
+    <li>At the Earth’s surface, \(r\) is the Earth’s radius \(R_E\), so \( mg = \dfrac{GM_E m}{R_E^2} \). The \(m\) cancels:
+      \[ g = \dfrac{GM_E}{R_E^2} \]
+      Weight is universal gravitation, close to home.</li>
+    <li>\(G\) is tiny. You only notice gravity when one of the masses is the size of a planet.</li>
+  </ul>
+  <p><b>Example: Newton’s test.</b> The Moon is about 60 Earth radii away. If the same gravity holds it, its acceleration toward us should be \(60^2 = 3600\) times smaller than \(g\):</p>
+  <p>\[ \dfrac{9.8\ \text{m/s}^2}{3600} = 0.00272\ \text{m/s}^2 \]</p>
+  <figure class="fig medium"><img src="img/hw35-apple-moon.svg" alt="The Earth, an apple at its surface and the Moon far away, not to scale. The apple is one Earth radius, R_E, from the Earth’s center and accelerates toward it at g = 9.8 m/s². The Moon is 60 R_E from the center and accelerates toward it at only 0.00272 m/s²."><figcaption>Both distances are measured from the Earth’s center.</figcaption></figure>
+  <p>Its orbit gives the same number. With \( r = 3.84\times10^{8}\ \text{m} \) and a period of 27.3 days \( = 2.36\times10^{6}\ \text{s} \):</p>
+  <p>\[ v = \dfrac{2\pi r}{T} = 1020\ \text{m/s} \qquad a = \dfrac{v^2}{r} = 0.00272\ \text{m/s}^2 \]</p>
+  <p>So the pull that drops an apple, weakened by distance, is exactly what the Moon needs to go around.</p>
+  <!--VIDEO:todo|One law for the apple and the Moon (Seth, 3 minutes or less)-->
+  <h3>2. Predict the pull</h3>
+  <!--SIM:universal-gravitation?M1=6&M2=1&r=0.9&hide=1-->
+  <ol class="steps">
+    <li><b>Mass 1</b> is \(6\times10^{24}\) kg, <b>Mass 2</b> \(1\times10^{24}\) kg, <b>Separation r</b> \(0.90\times10^{9}\) m. Calculate the force, then press <b>tap to check</b>.</li>
+    <li>Predict the force if \(r\) doubles. Type 1.8 in the <b>Separation r</b> box and check. Did it halve, or drop more?</li>
+    <li>Set <b>Separation r</b> back to 0.9 and triple <b>Mass 2</b>. Predict first. On the graph, which change moved the curve, and which slid along it?</li>
+    <li>Turn on the two force arrows with the <b>Forces</b> button. Are they ever different lengths, even when one planet is far heavier?</li>
+  </ol>
+  <!--OPENSTAX:13.1-->
+  <p class="moodle-note">In Moodle, the Prep questions are on gravitation: two people pulling on each other, weight far above the Earth, and the forces on the Moon.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Circular motion: \( a_c = \dfrac{v^2}{r} \), toward the center.</li>
+    <li>Gravitation: \( F = \dfrac{G\,m_1 m_2}{r^2} \), with \(r\) center to center.</li>
+  </ul>
+</section>

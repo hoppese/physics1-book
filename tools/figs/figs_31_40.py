@@ -148,7 +148,7 @@ def hw35_apple_moon():
     fig.add(fig.circle(mx, cy, 13, 'edge', 'metal', 1.3),
             fig.text(mx, cy + 34, 'Moon', 'nm', 'middle'),
             fig.vec(mx - 14, cy, 180, 14, 'acc'),
-            fig.math(mx + 30, cy - 30, 'a = 0.00272 m/s^2', 'end', 'acc', valign='middle'))
+            fig.math(mx + 16, cy - 30, 'a = 0.00272 m/s^2', 'end', 'acc', valign='middle'))
     fig.keepout(mx - 13, cy - 13, mx + 13, cy + 13)
     # distances from the center
     y1, y2 = cy + 58, cy + 88

@@ -20,7 +20,7 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8134
 INJECT = '<script>window.__EDIT = %s;</script><link rel="stylesheet" href="/_edit/editor.css"><script defer src="/_edit/editor.js"></script></body>'
 
 def config(nn):
-    return {'key': nn, 'label': f'Homework {int(nn)}', 'end': 'p.nav', 'q': {'cls': 'bigq', 'before': '.top .go'}, 'keyClass': 'know', 'math': True}
+    return {'key': nn, 'label': f'Homework {nn.lstrip("0")}', 'end': 'p.nav', 'q': {'cls': 'bigq', 'before': '.top .go'}, 'keyClass': 'know', 'math': True}
 MARK = 'Saved from the page editor.'          # in the body of every commit the editor makes: History shows those as "You"
 last_pull = 0
 
@@ -107,7 +107,7 @@ class H(SimpleHTTPRequestHandler):
         if not self.local(): return self.send({'error': 'local only'}, code=403)
         if p in ('/_edit/editor.js', '/_edit/editor.css'):
             return self.send(open(os.path.join(HERE, p.rsplit('/', 1)[1]), 'rb').read(), 'text/javascript' if p.endswith('.js') else 'text/css')
-        m = re.match(r'^/_edit/(source|history)/(\d\d)$', p)
+        m = re.match(r'^/_edit/(source|history)/(\d\d[b-z]?)$', p)
         if m:
             kind, nn = m.groups(); f = os.path.join(PAGES, nn + '.html')
             if kind == 'source':
@@ -116,14 +116,14 @@ class H(SimpleHTTPRequestHandler):
                 if os.path.exists(f) and open(f, encoding='utf8').read() != before: build()
             if not os.path.exists(f): return self.send({'error': 'This page has not been written yet.'})
             return self.send({'source': open(f, encoding='utf8').read()} if kind == 'source' else {'versions': versions(nn)})
-        m = re.match(r'^/_edit/version/(\d\d)/([0-9a-f]{7,40})$', p)
+        m = re.match(r'^/_edit/version/(\d\d[b-z]?)/([0-9a-f]{7,40})$', p)
         if m:
             nn, rev = m.groups(); src = at(nn, rev)
             return self.send({'source': src, 'before': at(nn, rev + '^')} if src else {'error': 'That version could not be read.'})
         if p == '/': p = '/index.html'
         f = os.path.join(SITE, p.lstrip('/'))
         if p.endswith('.html') and os.path.isfile(f) and os.path.realpath(f).startswith(os.path.realpath(SITE)):
-            m = re.match(r'^/(\d\d)\.html$', p)
+            m = re.match(r'^/(\d\d[b-z]?)\.html$', p)
             page = open(f, encoding='utf8').read()
             return self.send(page.replace('</body>', INJECT % json.dumps(config(m.group(1)))) if m else page, 'text/html')
         return super().do_GET()
@@ -131,7 +131,7 @@ class H(SimpleHTTPRequestHandler):
     def do_POST(self):
         if not self.local() or self.headers.get('X-Homework-Edit') != '1': return self.send({'error': 'local only'}, code=403)
         data = json.loads(self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode('utf8'))
-        m = re.match(r'^/_edit/(save|upload)/(\d\d)$', self.path)
+        m = re.match(r'^/_edit/(save|upload)/(\d\d[b-z]?)$', self.path)
         if not m: return self.send({'error': 'unknown'}, code=404)
         kind, nn = m.groups()
         if kind == 'save':
@@ -145,12 +145,12 @@ class H(SimpleHTTPRequestHandler):
                 src = merged
             open(f, 'w', encoding='utf8').write(src)
             out = build()
-            warns = [l.strip() for l in out.splitlines() if l.strip().startswith(f'homework {int(nn)}:') and 'sentences in a row' in l or 'Traceback' in l or 'Error' in l]
+            warns = [l.strip() for l in out.splitlines() if l.strip().startswith(f'homework {nn.lstrip("0")}:') and 'sentences in a row' in l or 'Traceback' in l or 'Error' in l]
             # one save = one commit: this page and any pictures added to it
             git('add', '--', f'pages/{nn}.html', 'video-spaces.json', *([f'pages/img'] if os.path.isdir(IMG) else []))
             changed = not git('diff', '--cached', '--quiet')[0]
             if changed:
-                what = re.sub(r'\s+', ' ', data.get('summary') or '').strip()[:200] or f'Homework {int(nn)}: edited'
+                what = re.sub(r'\s+', ' ', data.get('summary') or '').strip()[:200] or f'Homework {nn.lstrip("0")}: edited'
                 if not git('commit', '-q', '-m', what, '-m', MARK)[0]: return self.send({'error': 'The page was written but could not be recorded in the history. Tell Claude.'})
             up = push() if (changed or waiting()) else True
             return self.send({'ok': True, 'changed': changed, 'uploaded': bool(up), 'warnings': warns, **({'merged': merged} if merged else {})})

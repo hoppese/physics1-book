@@ -1,0 +1,77 @@
+<!--QUESTION:Is the force that drops an apple the same one that holds the Moon in its orbit?-->
+<!-- The page "Study for the final" (after class 37, the last class). Not a Bridge, nothing graded. Gravity and orbits were taught after Test 4
+     (Seth, 2026-12-27), so the final is the only test that has them: this page is their study material, and a map of the four study pages.
+     Nothing here may resemble or reveal the final.
+     The practice problems, with their answers and solutions, are in the private course repository (afterclass/pages/final.js there), never here. -->
+<section id="covers">
+  <h2>What the final covers</h2>
+  <p><b>The final covers the whole course.</b> For the first four units, go back to their study pages:</p>
+  <ul class="know">
+    <li><a href="09.html">Study for Test 1: kinematics</a></li>
+    <li><a href="20.html">Study for Test 2: forces and Newton’s laws</a></li>
+    <li><a href="29b.html">Study for Test 3: energy and momentum</a></li>
+    <li><a href="35.html">Study for Test 4: rotation</a></li>
+  </ul>
+  <p><b>Gravitation and orbits are new since Test 4:</b> the final is the only test that has them. Could you do each one with your notes closed?</p>
+  <ul class="know">
+    <li><b>Gravitation:</b> \( F = \dfrac{G\,m_1 m_2}{r^2} \), equal and opposite on the two bodies, and \( g = \dfrac{GM}{r^2} \). <span class="muted">(class 36)</span></li>
+    <li><b>Circular orbits:</b> gravity is the net force toward the center, so \( v = \sqrt{\dfrac{GM}{r}} \) and \( T = \dfrac{2\pi r}{v} \). <span class="muted">(class 37)</span></li>
+    <li><b>Gravitational potential energy:</b> \( mgh \) near the ground, with the zero where you choose; \( U = -\dfrac{GMm}{r} \) far away, with the zero infinitely far off. The zero is a choice, so only changes in \(U\) matter. <span class="muted">(class 37)</span></li>
+    <li><b>Escape:</b> \( K + U = 0 \), so \( v = \sqrt{\dfrac{2GM}{r}} \). <span class="muted">(class 37)</span></li>
+  </ul>
+</section>
+
+<section id="foundations">
+  <h2>Foundational skills</h2>
+  <p>Every problem on this page stands on these. Practice each one as a streak: three right in a row means you are on track.</p>
+  <ul class="foundations">
+    <li><a href="https://hoppese.github.io/Intro-physics-sims/drills/core/?round=vec-35" target="_blank" rel="noopener"><b>Vectors:</b> components once more, ramps included</a> <span class="muted">(Bridge 35b)</span></li>
+    <li><a href="https://hoppese.github.io/Intro-physics-sims/drills/core/?round=vec-36" target="_blank" rel="noopener"><b>Vectors:</b> the separation vector (practice for next semester, not on the final)</a> <span class="muted">(Bridge 36)</span></li>
+  </ul>
+  <p class="moodle-note" id="problems-note">The practice problems on gravitation and orbits, with answers and full solutions, are on the “Study for the final” page in Moodle.</p>
+</section>
+
+<section id="labs">
+  <h2>Check yourself in a bench</h2>
+  <p>One thing to do for each skill. Start with the ones you are least sure of.</p>
+
+  <h3>1. Gravitation</h3>
+  <!--SIM:universal-gravitation-->
+  <ol class="steps">
+    <li>Press <b>Random problem</b> (top right): new masses and a new distance, with the answers hidden. Calculate the force between the planets.</li>
+    <li>Press <b>tap to check</b> beside <b>Force magnitude</b>. Were you right?</li>
+    <li>Set <b>Separation r</b> to 0.4 and note the force. Predict it at twice the distance, then set 0.8 and check.</li>
+  </ol>
+
+  <h3>2. Circular orbits</h3>
+  <p>A satellite circles the Earth (\( M = 5.97\times10^{24}\ \text{kg} \)) at \( r = 1.20\times10^{7}\ \text{m} \) from its center. Find its speed, and the time for one orbit in minutes.</p>
+  <p>Then predict: is a satellite twice as far out faster or slower, and by what factor?</p>
+  <details class="deeper"><summary>Check your answer</summary><div>
+    <p>Gravity supplies the centripetal force, so \( v = \sqrt{\dfrac{GM}{r}} = 5760\ \text{m/s} \) and \( T = \dfrac{2\pi r}{v} = 1.31\times10^{4}\ \text{s} = 218\ \text{min} \).</p>
+    <p>Twice as far out it is slower: \( v \) is divided by \( \sqrt2 \), so 4070 m/s.</p>
+  </div></details>
+
+  <h3>3. Escape</h3>
+  <!--SIM:circular-motion?s=orbit&height=1000&hide=1-->
+  <ol class="steps">
+    <li>You are on <b>Satellite in orbit</b>, 1000 km up. Calculate its circular speed and its escape speed, \( \sqrt{2} \) times as fast.</li>
+    <li>Press <b>Show forces</b> (top right). Check your numbers against \(v_\text{circ}\) and \(v_\text{esc}\), now at the bottom of the panel.</li>
+    <li>Type a speed just below your escape speed in the <b>Speed</b> box and press <b>▶ Run</b>. Then try just above. Does it come back?</li>
+  </ol>
+
+  <h3>4. Which idea? The whole course</h3>
+  <!--SIM:drills/whichidea-->
+  <ol class="steps">
+    <li>Go for five in a row on level <b>2 Add torque and angular momentum</b>.</li>
+    <li>Then try level <b>3 Two steps: which order?</b></li>
+  </ol>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me: gravitation</h2>
+  <ul>
+    <li>\( F = \dfrac{G\,m_1 m_2}{r^2} \), with \(r\) center to center</li>
+    <li>In a circular orbit, gravity is the only force, and it points to the center.</li>
+    <li>Far from a planet: \( U = -\dfrac{GMm}{r} \), zero infinitely far away.</li>
+  </ul>
+</section>

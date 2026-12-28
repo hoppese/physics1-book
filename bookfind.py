@@ -230,7 +230,7 @@ class Book:
                 '<div class="bf-res" id="bf-r" hidden></div><p class="bf-vh" role="status" aria-live="polite"></p></div></div>')
 
     def short(self, c):
-        n = re.findall(r'\d+', c['num']); return f'<b>{n[-1] if n else ""}</b>'
+        n = re.findall(r'\d+[b-z]?\b', c['num']); return f'<b>{n[-1] if n else ""}</b>'
 
     # -------------------------------------------------------------- the contents page
     def contents(self):

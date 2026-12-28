@@ -1,0 +1,112 @@
+<!-- Page 29b: after class 29b (Center of mass; Test 3 review), before class 30 (Test 3: Energy & Momentum).
+     The study page for Test 3 (Seth, 2026-12-22: no Bridge before a test, study material instead). Nothing on it is graded: a checklist, the unit's foundational skills, benches.
+     Nothing here may resemble or reveal the test.
+     The practice problems, with their answers and solutions, are in the private course repository (afterclass/pages/29b.js there), never here.
+     Momentum Bench numbers checked against its engine (explosion: 0.286 and 0.763 m/s). -->
+<!--QUESTION:Force, energy or momentum: which idea answers the question?-->
+<section id="covers">
+  <h2>What the test covers</h2>
+  <p><b>Test 3 covers energy and momentum:</b> everything in Bridges 21 to 29, and the last class (the center of mass). Go down the list: could you do each one with your notes closed?</p>
+  <ul class="know">
+    <li><b>Work and kinetic energy:</b> \( W = Fd\cos\theta \), and the net work is the change in kinetic energy, \( W_\text{net} = \Delta K \). <span class="muted">(class 22)</span></li>
+    <li><b>Potential energy and conservation:</b> \( U_g = mgy \), \( U_s = \tfrac12 k\,(\Delta x)^2 \). With no friction, \( K_i + U_i = K_f + U_f \); friction turns some into thermal energy. <span class="muted">(classes 23 and 24)</span></li>
+    <li><b>Springs and power:</b> Hooke’s law \( F_\text{sp} = k\,\Delta x \); power is energy per time, \( P = \dfrac{W}{t} = Fv \). <span class="muted">(class 25)</span></li>
+    <li><b>Impulse:</b> \( J = F_\text{avg}\Delta t = \Delta p \). A longer stop means a smaller force. <span class="muted">(class 26)</span></li>
+    <li><b>Collisions and explosions:</b> total momentum is kept. K is kept only in an elastic collision. <span class="muted">(classes 27 and 28)</span></li>
+    <li><b>Two dimensions:</b> \(P_x\) and \(P_y\) are kept separately, in crashes and in explosions. <span class="muted">(class 29)</span></li>
+    <li><b>Center of mass:</b> \( x_\text{CoM} \) is the mass-weighted average, and it moves steadily through any crash. <span class="muted">(class 29b)</span></li>
+  </ul>
+  <h3>Which idea?</h3>
+  <ul class="know">
+    <li><b>Force</b> (Newton’s 2nd law): you need the acceleration at one instant, or things are balanced.</li>
+    <li><b>Energy</b>: you know or want speeds at two places, and the path or the time does not matter.</li>
+    <li><b>Momentum</b>: a short, hard hit or push (a crash, a kick, an explosion) whose forces you cannot know.</li>
+    <li>Many problems use two in a row. A small steel ball into a hanging block: momentum for the instant of the hit, then energy for the swing up.</li>
+  </ul>
+  <!--VIDEO:todo|Force, energy or momentum: choosing the idea before the equation (Seth, 3 minutes or less)-->
+</section>
+
+<section id="foundations">
+  <h2>Foundational skills</h2>
+  <p>Every problem on this page stands on these. Practice each one as a streak: three right in a row means you are on track.</p>
+  <ul class="foundations">
+    <li><a href="https://hoppese.github.io/Intro-physics-sims/drills/core/?round=vec-22" target="_blank" rel="noopener"><b>Vectors:</b> the part of a force along the motion, ramps included</a> <span class="muted">(Bridge 22)</span></li>
+    <li><a href="https://hoppese.github.io/Intro-physics-sims/drills/core/?round=alg-24" target="_blank" rel="noopener"><b>Algebra:</b> rearrange energy equations, and carry the units</a> <span class="muted">(Bridge 24)</span></li>
+    <li><a href="https://hoppese.github.io/Intro-physics-sims/drills/core/?round=gra-26" target="_blank" rel="noopener"><b>Graphs:</b> area under a graph, for impulse</a> <span class="muted">(Bridge 26)</span></li>
+    <li><a href="https://hoppese.github.io/Intro-physics-sims/drills/core/?round=vec-28" target="_blank" rel="noopener"><b>Vectors:</b> momentum as a vector: find components, add them</a> <span class="muted">(Bridge 28)</span></li>
+  </ul>
+  <p class="moodle-note" id="problems-note">The practice problems for Test 3, with answers and full solutions, are on the “Study for Test 3” page in Moodle.</p>
+  <!--WRITTEN:10-->
+</section>
+
+<section id="labs">
+  <h2>Check yourself in a bench</h2>
+  <p>One thing to do for each skill. Start with the ones you are least sure of.</p>
+
+  <h3>1. Work and thermal energy</h3>
+  <!--SIM:energy-track?track=valley&rider=ice&friction=0.12&hide=1-->
+  <ol class="steps">
+    <li>You are on <b>Valley</b> with the <b>Ice cube</b>, and friction is on. The energies are hidden.</li>
+    <li><b>Predict:</b> does the ice cube come back up to its starting height? Where does the missing energy go?</li>
+    <li>Press <b>▶ Run</b>, then <b>Show energies</b>. Which bar grows as the cube slides back and forth?</li>
+  </ol>
+
+  <h3>2. Conservation of energy</h3>
+  <!--SIM:energy-track?track=loop&loop=circle&radius=4&rider=ice&hide=1-->
+  <ol class="steps">
+    <li>You are on <b>Loop-the-loop</b> (<b>Perfect circle</b>): <b>Loop radius</b> 4.0 m, bottom 0.6 m above the zero line. The energies are hidden.</li>
+    <li>To stay on the track at the top, the ice cube needs \( v^2 \ge g r \) there. Predict the lowest start height that gets it around.</li>
+    <li>Type just above and just below your answer in the <b>Start height</b> box, and press <b>▶ Run</b> each time.</li>
+  </ol>
+
+  <h3>3. Springs</h3>
+  <!--SIM:forces-lab?preset=spring-->
+  <ol class="steps">
+    <li><b>Block 1</b> (2.0 kg) on a frictionless floor is pulled 0.40 m out on a spring with \( k = 50\ \text{N/m} \).</li>
+    <li>Predict its top speed with energy.</li>
+    <li>Press <b>▶ Run</b> and read the top speed from the \(v_x\) graph under the bench. Were you right?</li>
+  </ol>
+
+  <h3>4. Impulse</h3>
+  <!--SIM:momentum-lab?mode=track&preset=chase-->
+  <ol class="steps">
+    <li>You are on <b>Track</b>, <b>Catching up</b>: a fast cart catches up with a slower one. Click <b>1×</b> so it reads <b>¼×</b> (slow motion).</li>
+    <li>In the <b>Graphs</b> row under the track, click <b>Force</b>. Press <b>▶ Run</b> and watch the force graph during the contact.</li>
+    <li>Compare the two forces at every moment. What does that say about the two impulses, and about the total momentum?</li>
+  </ol>
+
+  <h3>5. An explosion: two ideas at once</h3>
+  <!--SIM:momentum-lab?mode=track&preset=explosion&hide=1-->
+  <ol class="steps">
+    <li>Cart A (0.80 kg) and cart B (0.30 kg) sit at rest, with a spring storing 0.12 J (the <b>Spring U</b> box) latched between them.</li>
+    <li>Momentum gives the ratio of their speeds. Energy gives the speeds themselves. Predict both.</li>
+    <li>Press <b>▶ Run</b>, then <b>Show values</b>, and check under <b>Before → Now</b>.</li>
+  </ol>
+
+  <h3>6. Two dimensions and the center of mass</h3>
+  <!--SIM:momentum-lab?mode=table&preset=split-->
+  <ol class="steps">
+    <li>You are on <b>Table</b>, <b>Moving explosion</b>: two pucks slide together, latched to a spring. Predict the path of their center of mass after the spring lets go.</li>
+    <li>Make sure <b>Center of mass</b> under <b>Show</b> is on, then press <b>▶ Run</b>. Does the marker’s path change?</li>
+    <li>Click <b>▸ Show every component</b> and compare the total \(p_x\) and \(p_y\) before and after.</li>
+  </ol>
+
+  <h3>7. Which idea? Five in a row</h3>
+  <!--SIM:drills/whichidea-->
+  <ol class="steps">
+    <li>Go for five in a row on level <b>1 Force, energy or momentum?</b>, with the list above in mind.</li>
+    <li>Then pick <b>3 Two steps: which order?</b> (skip level 2, which is about torque, a later topic): the steel ball into a hanging block, and its cousins.</li>
+  </ol>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me: the energy and momentum unit</h2>
+  <ul>
+    <li>\( W = Fd\cos\theta \), \( K = \tfrac12 mv^2 \), \( W_\text{net} = \Delta K \)</li>
+    <li>\( U_g = mgy \), \( U_s = \tfrac12 k\,(\Delta x)^2 \)</li>
+    <li>Energy: \( K_i + U_i = K_f + U_f + \Delta E_\text{th} \).</li>
+    <li>Power: \( P = \dfrac{\Delta E}{\Delta t} \), in watts.</li>
+    <li>\( \vec p = m\vec v \), \( \vec J = \vec F_\text{avg}\,\Delta t = \Delta\vec p \)</li>
+    <li>No outside impulse: the total momentum is conserved (each component).</li>
+  </ul>
+</section>
