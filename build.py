@@ -486,7 +486,8 @@ def written_set(k, nn):
         pts = info.split('·')[-1].strip()
         notes = ''.join(re.findall(r'<p class="wpart-note">.*?</p>', rest, re.S))
         if study: about, notes = about + notes, ''
-        cols += (f'<div class="wcol{" later" if late else ""}"><p class="wcol-h"><b>{head}</b> <span>{pts}{" · not yet" if late else ""}</span></p>{notes}')
+        now = not study and at(cid(b)) == at(k)       # the ones for the class just held stand out (Seth, 2026-12-28)
+        cols += (f'<div class="wcol{" later" if late else " now" if now else ""}"><p class="wcol-h"><b>{head}</b> <span>{pts}{" · not yet" if late else " · do these now" if now else ""}</span></p>{notes}')
         for body in re.findall(r'<article class="wprob"(?: data-extra="1")?>(.*?)</article>', rest, re.S):
             h = re.search(r'<h4>(?:Problem (\d+)|Extra practice)\.\s*(.*?)\s*<span>(.*?)</span></h4>', body, re.S)
             n, title, pp = h.group(1) or 'x', h.group(2), h.group(3)

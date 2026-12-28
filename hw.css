@@ -230,6 +230,8 @@ ul.sprints .muted { margin: 0; }
 .wcard[data-p$="-x"] { border-left-width: 1px; border-style: dashed; }
 .wcard:hover { border-color: var(--acc); } .wcard:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .wcard[aria-expanded="true"] { background: var(--acc-soft); border-color: var(--acc); }
+/* now: for the class just held */
+.wcol.now .wcol-h b, .wcol.now .wcol-h span { color: var(--acc); font-weight: 600; } .wcol.now .wcard { border-color: var(--acc); border-left-width: 8px; }
 /* not yet: gray words on no paper, inside a dashed border (never see-through: the words must stay easy to read, 4.5 to 1) */
 .wcol.later .wcol-h, .wcol.later .wcard:not([aria-expanded="true"]) { color: var(--muted); }
 .wcol.later .wcol-h b, .wcol.later .wcard:not([aria-expanded="true"]) b { font-weight: 600; }
