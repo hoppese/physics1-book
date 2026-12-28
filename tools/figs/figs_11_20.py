@@ -108,57 +108,72 @@ def hw14_falling():
     return fig.save()
 
 
-def _slope_fbd(fig, cx, cy, th, G, fr, sign, name):
-    """A free-body diagram on a ramp at th: F_G (G units), F_N and friction (fr units; sign +1 up the ramp, -1 down it), F_net beside it."""
+def _slope_fbd(fig, cx, cy, th, G, fr, sign, name, lab=None):
+    """A free-body diagram on a ramp at th: F_G (G units) with its two dashed components, F_N as long as F_G cos th, and
+    friction (fr units; sign +1 up the ramp, -1 down it). Friction up the ramp: both components start at the dot, as in
+    hw14_ramp_block. Friction down the ramp would cover F_G sin th there, so the components go tip to tail instead."""
     import math
-    perp = G * math.cos(math.radians(th))
-    fig.add(fig.fbd(cx, cy, [('\\vec{F}_G', 270, G), ('\\vec{F}_N', th + 90, perp), (name, th if sign > 0 else 180 + th, fr)]))
+    par, perp = G * math.sin(math.radians(th)), G * math.cos(math.radians(th))
+    p1, p2, g = kit.pt(cx, cy, 180 + th, par), kit.pt(cx, cy, th - 90, perp), (cx, cy + G)
+    if sign > 0:
+        fig.add(fig.guide(*p1, *g), fig.guide(*p2, *g), fig.arrow(cx, cy, *p1, 'force', 1.8, dash='6 4', register=True))
+        fig.add(fig.math(p1[0] - 8, p1[1] + 22, 'F_G sin θ', 'end', 'force', 16))
+    else:
+        fig.add(fig.arrow(*p2, *g, 'force', 1.8, dash='6 4', register=True))
+        fig.add(fig.math((p2[0] + g[0]) / 2 + 12, (p2[1] + g[1]) / 2 + 20, 'F_G sin θ', 'start', 'force', 16))
+    fig.add(fig.arrow(cx, cy, *p2, 'force', 1.8, dash='6 4', register=True))
+    fig.add(fig.math((cx + p2[0]) / 2 + 14, (cy + p2[1]) / 2 + 2, 'F_G cos θ', 'start', 'force', 16))
+    fig.add(fig.fbd(cx, cy, [dict(label='\\vec{F}_G', ang=270, len=G, lab=(18, 2) if sign > 0 else (-16, 2)), ('\\vec{F}_N', th + 90, perp),
+                             dict(label=name, ang=th if sign > 0 else 180 + th, len=fr, **({'lab': lab} if lab else {}))]))
 
 
 def hw14_sliding():
     """Page 14, "Shoved up a ramp": after the shove. Left: a crate sliding right on a level floor; friction is the whole net
     force. Right: a crate still sliding up a 25 degree ramp: friction and gravity's part along the slope both point down it.
-    F_G 80 units, mu_k 0.35 as in the page's example. Class medium."""
+    F_G 96 units, mu_k 0.35 as in the page's example. Class medium."""
     import math
-    fig = kit.Fig('hw14-sliding', 470, 344, ALT14)
-    fig.add(fig.panels(('Sliding on the level', 'Sliding up a ramp'), splits=[220], y=18, top=36, bottom=336))
-    G, mu, th = 80, 0.35, 25
+    fig = kit.Fig('hw14-sliding', 470, 376, ALT14)
+    fig.add(fig.panels(('Sliding on the level', 'Sliding up a ramp'), splits=[220], y=18, top=36, bottom=368))
+    G, mu, th = 96, 0.35, 25
     fig.add(fig.rect(14, 130, 192, 7, None, 'surf', 0), fig.line(14, 130, 206, 130, 'edge', 1.3, cap='butt'))
     fig.add(fig.block(84, 130, 44, 32, kind='crate'), fig.vec(112, 88, 0, 46, 'vel', '\\vec{v}', lab=(14, 0)))
-    fig.add(fig.fbd(96, 244, [('\\vec{F}_G', 270, G), ('\\vec{F}_N', 90, G), ('\\vec{f}_k', 180, mu * G)]))
-    fig.add(fig.fnet(188, 244, lab=(10, 24)))
+    fig.add(fig.fbd(96, 258, [('\\vec{F}_G', 270, G), ('\\vec{F}_N', 90, G), ('\\vec{f}_k', 180, mu * G)]))
+    fig.add(fig.fnet(192, 258, lab=(14, 24)))
     ramp = fig.incline(248, 146, 176, th, 'θ', ground_ext=(8, 16)); fig.add(ramp)
     bx, by = ramp.at(94); fig.add(fig.block(bx, by, 40, 28, ang=th, kind='crate'))
     vx, vy = ramp.at(84, 44); fig.add(fig.vec(vx, vy, th, 44, 'vel', '\\vec{v}', lab=(6, -12)))
-    _slope_fbd(fig, 336, 250, th, G, mu * G * math.cos(math.radians(th)), -1, '\\vec{f}_k')
-    fig.add(fig.fnet(442, 214, lab=(20, 38)))
+    _slope_fbd(fig, 316, 258, th, G, mu * G * math.cos(math.radians(th)), -1, '\\vec{f}_k')
+    fig.add(fig.fnet(448, 226, lab=(8, -34)))
     return fig.save()
 
 
 def hw15_slip():
-    """Page 15, "Practice: how far, and how steep": a block on a ramp just before and just after it slips. mu_s = tan 30, mu_k = 0.2.
-    F_G 94 units; before, static friction is as long as F_G sin 30 and F_net = 0; after, kinetic friction is shorter. Class medium."""
+    """Page 15, "Practice: how far, and how steep": a block on a ramp just before and just after it slips. mu_s = tan 35, mu_k = 0.3.
+    F_G 104 units; before, static friction is as long as F_G sin 35 and F_net = 0; after, kinetic friction is shorter. Class medium."""
     import math
-    fig = kit.Fig('hw15-slip', 470, 360, ALT15)
-    fig.add(fig.panels(('Just before it slips', 'Sliding down'), splits=[240], y=18, top=36, bottom=352))
-    G, th = 94, 30
-    for i, (fr, name) in enumerate(((G * 0.5, '\\vec{f}_s'), (0.2 * G * math.cos(math.radians(th)), '\\vec{f}_k'))):
-        x = 240 * i
-        ramp = fig.incline(x + 26, 146, 150, th, 'θ', ground_ext=(8, 16)); fig.add(ramp)
+    fig = kit.Fig('hw15-slip', 520, 380, ALT15)
+    fig.add(fig.panels(('Just before it slips', 'Sliding down'), splits=[260], y=18, top=36, bottom=372))
+    G, th = 104, 35
+    for i, (fr, name) in enumerate(((G * math.sin(math.radians(th)), '\\vec{f}_s'), (0.3 * G * math.cos(math.radians(th)), '\\vec{f}_k'))):
+        x = 260 * i
+        ramp = fig.incline(x + 40, 150, 140, th, 'θ', ground_ext=(8, 16)); fig.add(ramp)
         bx, by = ramp.at(104 if i == 0 else 88); fig.add(fig.block(bx, by, 40, 28, ang=th, kind='crate'))
         if i:
             vx, vy = ramp.at(108, 46); fig.add(fig.vec(vx, vy, 180 + th, 40, 'vel', '\\vec{v}', lab=(-14, -2)))
-        _slope_fbd(fig, x + 92, 250, th, G, fr, 1, name)
-        if i: fig.add(fig.fnet(x + 196, 236, lab=(14, 30)))
-        else: fig.add(fig.math(x + 184, 262, '\\vec{F}_net = 0', 'middle', 'force'))
+        _slope_fbd(fig, x + 116, 252, th, G, fr, 1, name)
+        if i: fig.add(fig.fnet(x + 236, 236, lab=(-4, -34)))
+        else: fig.add(fig.math(x + 212, 204, '\\vec{F}_net = 0', 'middle', 'force'))
     return fig.save()
 
 
-ALT14 = ('Left: a crate sliding to the right on a level floor, with its velocity to the right. Its free-body diagram: the force of gravity F_G down, the normal force F_N up, equally long, and kinetic '
-         'friction f_k to the left. The net force F_net beside it points left, as long as the friction. Right: a crate sliding up a ramp at angle θ, with its velocity up the slope. Its free-body diagram: '
-         'F_G straight down, F_N out of the slope, and f_k down the slope. The net force F_net beside it points down the slope and is longer than the friction.')
-ALT15 = ('Left: a block on a ramp at angle θ just before it slips. Its free-body diagram: the force of gravity F_G straight down, the normal force F_N out of the slope, and static friction f_s up the '
-         'slope. Beside it: F_net = 0. Right: the same block sliding down, with its velocity down the slope. F_G and F_N are the same, but kinetic friction f_k up the slope is shorter, and the net force F_net points down the slope.')
+ALT14 = ('Left: a crate sliding to the right on a level floor, with its velocity to the right. Its free-body diagram: the force of gravity F_G down, the normal force F_N up, '
+         'equally long, and kinetic friction f_k to the left. The net force F_net beside it points left, as long as the friction. Right: a crate sliding up a ramp at angle θ, with '
+         'its velocity up the slope. Its free-body diagram: F_G straight down, with its dashed components F_G cos θ into the slope and F_G sin θ down the slope; F_N out of the '
+         'slope, as long as F_G cos θ; and f_k down the slope. The net force F_net beside it points down the slope and is longer than the friction.')
+ALT15 = ('Left: a block on a ramp at angle θ just before it slips. Its free-body diagram: the force of gravity F_G straight down, with its dashed components F_G sin θ down the '
+         'slope and F_G cos θ into it; the normal force F_N out of the slope, as long as F_G cos θ; and static friction f_s up the slope, as long as F_G sin θ. Beside it: F_net = '
+         '0. Right: the same block sliding down, with its velocity down the slope. F_G, its components and F_N are the same, but kinetic friction f_k up the slope is shorter, and '
+         'the net force F_net points down the slope.')
 
 
 def hw15_two_blocks():
