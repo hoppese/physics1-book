@@ -8,7 +8,8 @@ compares the two (reconcile) and writes the file again if something moved:
   one title gone and one new on a page  the title was reworded: the same id
   anything else                         a new id; the old one is kept as "gone" and never given to another video
 video-list.json, beside it, says which of the places have their video, and where a Bridge stops it (written by intro-physics-i/afterclass/video_list.py):
-  {"v": 1, "updated": "2027-01-15T14:05Z", "videos": {"p1-b03-2": {"yt": "YouTube's id", "stops": [[61.5, "question id"], ...], "updated": "..."}}}
+  {"v": 1, "updated": "2027-01-15T14:05Z", "videos": {"p1-b03-2": {"yt": "YouTube's id", "book": "another id", "stops": [[61.5, "question id"], ...], "updated": "..."}}}
+"book" is there only for a video with a question slide: the version without it, which the book shows; without "book" the book shows the same video as the Bridge.
 It is public and holds nothing else. The Bridges in Moodle and the book's pages read it when they open (video-list.js; engine/videolist.js)."""
 import html, json, os, re
 
@@ -91,8 +92,9 @@ def wrong(j):
     out = []
     for i, e in j['videos'].items():
         if not is_(SPACE, i): out.append(f'{i!r} is not the id of a video place')
-        if not isinstance(e, dict) or set(e) != {'yt', 'stops', 'updated'}: out.append(f'{i}: it must have yt, stops and updated, and nothing else'); continue
+        if not isinstance(e, dict) or set(e) - {'book'} != {'yt', 'stops', 'updated'}: out.append(f'{i}: it must have yt, stops and updated (and book, if the book has its own version), and nothing else'); continue
         if not is_(YT, e['yt']): out.append(f'{i}: yt is not a YouTube id')
+        if 'book' in e and not is_(YT, e['book']): out.append(f'{i}: book is not a YouTube id')
         if not is_(WHEN, e['updated']): out.append(f'{i}: updated is not a time')
         if not isinstance(e['stops'], list): out.append(f'{i}: stops is not a list'); continue
         for s in e['stops']:

@@ -9,9 +9,10 @@
   const show = (videos) => { for (const s of spaces) {
     let e = null; try { e = videos ? videos[s.dataset.space] : JSON.parse(s.dataset.built || 'null'); } catch (x) { /* as built */ }
     const t = s.querySelector('template.vs-card'); if (!e || !okId(e.yt) || !t) continue;
-    s.innerHTML = t.innerHTML.split('YT0YT0YT0YT').join(e.yt);
+    const yt = okId(e.book) ? e.book : e.yt;     // a video with a question slide has a version of its own for the book, without that slide
+    s.innerHTML = t.innerHTML.split('YT0YT0YT0YT').join(yt);
     // (the astronomy chapters' own card has no script of its own)
-    s.querySelector('.vid-load')?.addEventListener('click', (ev) => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + e.yt; f.title = s.dataset.title; f.allowFullscreen = true; f.style.cssText = 'width:100%;aspect-ratio:16/9;border:0'; ev.target.parentNode.replaceChildren(f); });
+    s.querySelector('.vid-load')?.addEventListener('click', (ev) => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + yt; f.title = s.dataset.title; f.allowFullscreen = true; f.style.cssText = 'width:100%;aspect-ratio:16/9;border:0'; ev.target.parentNode.replaceChildren(f); });
   } };
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 6000);
   fetch(new URL('video-list.json', here.src) + '?t=' + Math.floor(Date.now() / 300000), { signal: stop.signal })

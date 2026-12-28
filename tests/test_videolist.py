@@ -20,6 +20,8 @@ bad(lambda x, e: e['stops'].append([5, 'stop', 'the answer is 3 s']))
 bad(lambda x, e: e['stops'].append([5, 'How long does it fall?']))
 bad(lambda x, e: e['stops'].append(['5', 'stop'])); bad(lambda x, e: e['stops'].append([-1, 'stop'])); bad(lambda x, e: e['stops'].append([True, 'stop']))
 bad(lambda x, e: e.update(yt='https://youtu.be/dQw4w9WgXcQ')); bad(lambda x, e: e.update(updated='last week')); bad(lambda x, e: x['videos'].update({'Free fall': e}))
+two = copy.deepcopy(good); two['videos']['p1-b03-1']['book'] = 'AAAAAAAAAAA'; assert V.wrong(two) == [], 'the version for the book'
+bad(lambda x, e: e.update(book='the other one')); bad(lambda x, e: e.update(book=None))
 bad(lambda x, e: e.pop('stops')); bad(lambda x, e: x.update(v=2))
 
 n = json.load(open(os.path.join(ROOT, 'notices.json'), encoding='utf8')); assert V.wrong_notices(n) == [], V.wrong_notices(n)

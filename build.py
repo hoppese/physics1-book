@@ -540,7 +540,7 @@ def book_video(vid, title, page=None, spaces=None):
     t = re.sub(r'\s*[(]Seth.*?[)]$', '', title)
     if vid != 'todo': return video(vid, t)
     old = (VIDEOS.get(html.unescape(t)) or {}).get('yt'); v = spaces and spaces.video(page, title) or old and {'yt': old}
-    return videospaces.wrap(spaces and spaces.id(page, title), html.unescape(t), f'<p class="vid-soon">Video to come: {t}</p>', lambda y: video(y, t), v and {'yt': v['yt']})
+    return videospaces.wrap(spaces and spaces.id(page, title), html.unescape(t), f'<p class="vid-soon">Video to come: {t}</p>', lambda y: video(y, t), v and {'yt': v.get('book') or v['yt']})
 
 def written_note(k, nn):
     """The public page's one line in place of the set. The Bridges it names are the pages that have the set's marker."""
