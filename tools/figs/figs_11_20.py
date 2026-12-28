@@ -177,35 +177,35 @@ ALT15 = ('Left: a block on a ramp at angle θ just before it slips. Its free-bod
 
 
 def hw15_two_blocks():
-    """Page 15, the Example in "Get ready: Newton's 3rd law": a 9.0 N push moves a 3.0 kg block, which pushes a
+    """Page 15, the Example in "Get ready: Newton's 3rd law": a 12 N push moves a 3.5 kg block, which pushes a
     1.5 kg block ahead of it, on a frictionless floor. Top: the set-up. Bottom: the horizontal forces on each block
-    (the 3rd-law pair at the contact, 3.0 N each way). 9 units per newton. Class medium."""
+    (the 3rd-law pair at the contact, 3.6 N each way). 7.5 units per newton. Class medium."""
     fig = kit.Fig('hw15-two-blocks', 440, 290,
-                  'Top: on a frictionless floor, a 9.0 N push to the right acts on a 3.0 kg block, which touches a '
-                  '1.5 kg block in front of it. Bottom: the horizontal forces on each block. On the 3.0 kg block: the '
-                  '9.0 N push to the right and a 3.0 N push from the front block to the left. On the 1.5 kg block: a '
-                  '3.0 N push from the rear block to the right. The two 3.0 N forces are a third-law pair. Beside each block, '
+                  'Top: on a frictionless floor, a 12 N push to the right acts on a 3.5 kg block, which touches a '
+                  '1.5 kg block in front of it. Bottom: the horizontal forces on each block. On the 3.5 kg block: the '
+                  '12 N push to the right and a 3.6 N push from the front block to the left. On the 1.5 kg block: a '
+                  '3.6 N push from the rear block to the right. The two 3.6 N forces are a third-law pair. Beside each block, '
                   'its net force F_net points right.')
     gy = 100
     fig.add(fig.text(220, 18, 'The set-up', 'pt', 'middle'))
     fig.add(fig.ground(70, 380, gy))
     b1x, b2x = 200, 272
     fig.add(fig.block(b1x, gy, 72, 52, kind='box'), fig.block(b2x + 6, gy, 60, 40, kind='box'))
-    fig.add(fig.math(b1x, gy - 22, '3.0 kg', 'middle', size=16, halo=False),
+    fig.add(fig.math(b1x, gy - 22, '3.5 kg', 'middle', size=16, halo=False),
             fig.math(b2x + 6, gy - 16, '1.5 kg', 'middle', size=16, halo=False))
-    fig.add(fig.vec(b1x - 36 - 63, gy - 26, 0, 63, 'force', '9.0 N', lab=(-32, -18)))
+    fig.add(fig.vec(b1x - 36 - 63, gy - 26, 0, 63, 'force', '12 N', lab=(-32, -18)))
     fig.add(fig.text(390, gy + 30, 'frictionless floor', 'ds', 'end'))
     fig.add(fig.line(10, 150, 430, 150, 'rule', 1.2, cap='butt'))
     fig.add(fig.text(220, 176, 'The horizontal forces on each block', 'pt', 'middle'))
-    k = 9                                   # units per newton
+    k = 7.5                                 # units per newton
     y, x1, x2 = 232, 78, 320
-    fig.add(fig.text(x1 + 62, 278, 'the 3.0 kg block', 'nm', 'middle'),
+    fig.add(fig.text(x1 + 62, 278, 'the 3.5 kg block', 'nm', 'middle'),
             fig.text(x2 + 40, 278, 'the 1.5 kg block', 'nm', 'middle'))
-    fig.add(fig.fbd(x1, y, [dict(label='\\vec{F}', ang=0, len=9.0 * k, lab=(-40, -20)),
-                            dict(label='\\vec{F}_{2 on 1}', ang=180, len=3.0 * k, lab=(-2, -22))]))
-    fig.add(fig.fbd(x2, y, [dict(label='\\vec{F}_{1 on 2}', ang=0, len=3.0 * k, lab=(2, -22))]))
-    fig.add(fig.text(x1 + 34, y + 22, '9.0 N', 'ds', 'middle'), fig.text(x1 - 14, y + 22, '3.0 N', 'ds', 'middle'),
-            fig.text(x2 + 14, y + 22, '3.0 N', 'ds', 'middle'))
+    fig.add(fig.fbd(x1, y, [dict(label='\\vec{F}', ang=0, len=12 * k, lab=(-40, -20)),
+                            dict(label='\\vec{F}_{2 on 1}', ang=180, len=3.6 * k, lab=(-2, -22))]))
+    fig.add(fig.fbd(x2, y, [dict(label='\\vec{F}_{1 on 2}', ang=0, len=3.6 * k, lab=(2, -22))]))
+    fig.add(fig.text(x1 + 34, y + 22, '12 N', 'ds', 'middle'), fig.text(x1 - 14, y + 22, '3.6 N', 'ds', 'middle'),
+            fig.text(x2 + 14, y + 22, '3.6 N', 'ds', 'middle'))
     fig.add(fig.fnet(x1 + 100, y, 0, lab=(-22, -24)), fig.fnet(x2 + 66, y, 1, lab=(-10, -24)))
     return fig.save()
 

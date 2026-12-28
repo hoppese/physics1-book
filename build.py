@@ -625,7 +625,7 @@ def main():
         body = re.sub(r'<!--.*?-->', '', body, flags=re.S); toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
         if final:
             body = zones(body, dict.fromkeys(ZONE, 'know these by heart')); body = book.add(id, f, 'The final exam', title, body, num=title, zones={'memorize': 'Memorize me'}, sub=part_name)
-        else: body = book.add(id, f, 'Optional', title, body, num='Optional', note='not on a test', sub=part_name)
+        else: body = book.add(id, f, 'Optional: not graded, not on tests', title, body, num='Optional', note='not on a test', sub=part_name)
         o = HEAD.format(title=f'{title} · Physics 1', desc='What the final covers, and how to practice for it.') + study_top(id) if final else HEAD.format(title=f'Optional: {title} · Physics 1', desc=esc(f'An optional page: {title}.')) + ('<header class="top"><div class="in"><span class="crumb">Physics 1 · Spring 2027</span>'
              f'<h1>Optional: {title}</h1><dl class="facts"><dt>Graded?</dt><dd>No. Nothing here is due, graded or on a test. It is here for anyone who wants more.</dd></dl><p class="bigq"><b>The question</b> {question}</p></div></header>')
         o += '<main class="in">' + toc_html(toc) + body + f'<p class="nav"><span></span><a href="index.html">Contents</a><span></span></p></main>{JS}</body></html>\n'

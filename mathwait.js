@@ -7,10 +7,15 @@
   var RAW = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, SKIP = 'script,style,textarea,title,svg,.mjw,mjx-container,[contenteditable],.ed-on,.tex2jax_ignore', d = document, t0 = Date.now(), ready = 0, bar = null, asked = 0;
   if (!window.MutationObserver) return;
   var css = d.createElement('style');
-  css.textContent = '.mjw{visibility:hidden;display:inline-block;width:2.4em;height:1em;overflow:hidden;white-space:nowrap;vertical-align:-.12em}.mjw::before{content:"";visibility:visible;display:block;height:.7em;margin-top:.2em;border-radius:3px;background:#8793a5;opacity:.28}.mjw.d{display:block;width:40%;margin:1em auto}';
+  css.textContent = '.mjh{visibility:hidden}.mjw{visibility:hidden;display:inline-block;width:2.4em;height:1em;overflow:hidden;white-space:nowrap;vertical-align:-.12em}.mjw::before{content:"";visibility:visible;display:block;height:.7em;margin-top:.2em;border-radius:3px;background:#8793a5;opacity:.28}.mjw.d{display:block;width:40%;margin:1em auto}';
   d.head.appendChild(css);
+  // a slow line can stop in the middle of an equation: its first half has no end yet, so its place stays unseen until the rest is there
+  function half(p) { var l = p.lastChild; p.classList.toggle('mjh', d.readyState === 'loading' && !!l && l.nodeType === 3 && /\\(\((?![\s\S]*\\\))|\[(?![\s\S]*\\\])|$)/.test(l.data)); if (!p.classList.length) p.removeAttribute('class'); }
   function wrap(t) {
-    var p = t.parentElement, s = t.data; if (!p || s.indexOf('\\') < 0 || p.closest(SKIP)) return;
+    var p = t.parentElement, s = t.data; if (!p || (s.indexOf('\\') < 0 && !p.classList.contains('mjh')) || p.closest(SKIP)) return;
+    cut(t, p, s); half(p);
+  }
+  function cut(t, p, s) {
     RAW.lastIndex = 0; if (!RAW.test(s)) return; RAW.lastIndex = 0;
     var f = d.createDocumentFragment(), at = 0, m;
     while ((m = RAW.exec(s))) { if (m.index > at) f.appendChild(d.createTextNode(s.slice(at, m.index))); var w = d.createElement('span'); w.className = m[0][1] === '[' ? 'mjw d' : 'mjw'; w.textContent = m[0]; f.appendChild(w); at = m.index + m[0].length; }
@@ -23,6 +28,7 @@
   }
   var seen = new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === 'characterData') wrap(m.target); else m.addedNodes.forEach(look); }); });
   seen.observe(d.documentElement, { childList: true, subtree: true, characterData: true });
+  d.addEventListener('DOMContentLoaded', function () { d.querySelectorAll('.mjh').forEach(function (e) { e.classList.remove('mjh'); }); });
   function open(all) { d.querySelectorAll('.mjw').forEach(function (e) { if (all || e.querySelector('mjx-container')) { var p = e.parentNode; while (e.firstChild) p.insertBefore(e.firstChild, e); p.removeChild(e); } }); }
   window.mjwOpen = function () { open(false); };
   function say(on) {
