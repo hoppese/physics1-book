@@ -560,6 +560,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     import shutil; shutil.copy(os.path.join(HERE, 'hw.css'), os.path.join(OUT, 'hw.css'))
     for f in ('find.js', 'find.css', 'video-list.js', 'video-list.json', 'notices.json'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
+    if os.path.exists(os.path.join(HERE, 'calendar.json')): shutil.copy(os.path.join(HERE, 'calendar.json'), OUT)   # the course calendar's words, read by Moodle's home page
     ver = lambda f: hashlib.md5(open(os.path.join(HERE, f), 'rb').read()).hexdigest()[:8]
     FIND = f'<link rel="stylesheet" href="find.css?v={ver("find.css")}"><script defer src="find.js?v={ver("find.js")}"></script></head>'
     WATCH = f'<script defer src="video-list.js?v={ver("video-list.js")}"></script></head>'; spaces = videospaces.Spaces(HERE, 'p1', write=True)
