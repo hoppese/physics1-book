@@ -455,15 +455,27 @@ def toc_html(toc):
                  else f'<a href="#{a}">{t}</a>')
     return f'<nav class="toc"><b class="toc-h">On this page</b>{rows}</nav>'
 
-HOWTO = ('<details class="deeper whow"><summary>How to write these up</summary><div><p>Start each problem from a principle or an equation, and show these three writing skills:</p>'
-         '<ol><li><b>Units on every answer.</b></li>'
-         '<li><b>Correct vector symbols:</b> an arrow on every vector, and none on anything that is not a vector. For a magnitude, \\(v\\) and \\(|\\vec v|\\) are both fine.</li>'
-         '<li><b>Clear diagrams:</b> labeled axes and a + direction, on a motion diagram, a graph or a picture.</li></ol>'
-         '<p>Also write the equation with symbols first and numbers last, take steps a reader can follow, and end with a line that says why your answer is reasonable.</p>'
-         '<p>Each problem is graded on its physics, out of 2 points: 12 points for the six. Each writing skill is worth 1 point, given once for the whole set: the first slip is only circled, '
-         'and a second slip of the same kind (say, two answers without the right unit) costs that point. Later ones cost nothing more.</p>'
-         '<p>A problem you honestly try never scores below half a point.</p></div></details>')
-HOWTO_STUDY = HOWTO[:HOWTO.index('<p>Each problem is graded')] + '</div></details>'   # test practice is not graded: the skills without the points
+# "How to write these up" (Seth, 2026-12-29): each set scores its own three writing skills. Their names are not here: the
+# set's page (pages/written/NN.html, made in the private course repository from the set's `skills:` line) carries them as
+# <ol class="wskills">, with the earlier ones that are still expected (wkept) and all scored so far (wbuilt). The rule is here.
+HOW_FRAME = ('<p>A physics problem is two translations: from plain language into math, and then back out. '
+             'The sentence at the end is the second one: it shows that you know what your number means.</p>')
+HOW_START = '<p>Start each problem from a principle or an equation, and take steps a reader can follow.</p>'
+def howto(t, study):
+    """The fold for one set, from its made page t. A study page (test practice, not graded) gets the skills without the points."""
+    get = lambda c: (re.search(rf'<p class="{c}">(.*?)</p>', t, re.S) or ['', ''])[1].strip()
+    three, kept, built = (re.search(r'<ol class="wskills">.*?</ol>', t, re.S) or [''])[0], get('wkept'), get('wbuilt')
+    o = '<details class="deeper whow"><summary>How to write these up</summary><div>' + HOW_FRAME
+    if study:
+        o += ('<p>Test practice is not graded. <b>On the test every writing skill we have built counts:</b> ' + (built or 'the ones named on your written homework') + '.</p>')
+        return o + HOW_START + '</div></details>'
+    o += ('<p><b>On this set I am looking for:</b></p>' + three if three else '<p>Each set names three writing skills at its top.</p>')
+    o += ('<p>Each is worth 1 point, once for the whole set. The first slip is only circled; a second slip of the same kind '
+          '(say, two answers without the right unit) costs that point, and later ones cost nothing more.</p>')
+    if kept: o += f'<p><b>Still expected:</b> {kept}. I circle a miss, and it costs nothing on this set.</p>'
+    o += ('<p>Skills come back into the three later. <b>On a test every one of them counts.</b></p>'
+          '<p>Each problem is graded on its physics, out of 2 points: 12 points for the six. A problem you honestly try never scores below half a point.</p>')
+    return o + HOW_START + '</div></details>'
 def written_set(k, nn):
     """<!--WRITTEN:NN--> -> the week's written homework (pages/written/NN.html), the whole set on every Bridge of the
     week, as cards: one column for each class day, a card for each problem (its number, title and points). A click on a
@@ -509,7 +521,7 @@ def written_set(k, nn):
     # where to hand it in: the Bridges fill this block with a QR code or a button that carries the student's name
     hand = '' if study else (f'<div class="handin" data-set="{N}" data-due="{esc(html.unescape(m.group(2)))}" data-scan="{SCAN}"><h4>Hand it in</h4>'
                              f'<p>On paper in class, or as a PDF in Written HW {N} in Moodle. <a href="{SCAN}" target="_blank" rel="noopener">Scan my pages</a></p></div>')
-    return f'<div class="written">{top}{said}{HOWTO_STUDY if study else HOWTO}<div class="wgrid">{cols}</div><div class="wview">{views}</div>{hand}</div>'
+    return f'<div class="written">{top}{said}{howto(t, study)}<div class="wgrid">{cols}</div><div class="wview">{views}</div>{hand}</div>'
 
 def without_dig(body):
     """The page without its Dig deeper folds: what is always on screen (for the style check)."""
