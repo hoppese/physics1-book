@@ -9,7 +9,7 @@
   <p>Go down the list: could you do each one with your notes closed?</p>
   <ul class="know">
     <li><b>Which idea?</b> Torque: what starts, stops or prevents a rotation. Angular momentum: something spinning with nothing twisting it from outside. Energy: speeds at two heights, with rolling included. Force: balance, or a hanging weight that speeds up.</li>
-    <li><b>Rotational kinematics:</b> \( \omega = \omega_0 + \alpha t \), \( \theta = \omega_0 t + \tfrac12 \alpha t^2 \), and \( v = r\omega \) at the rim. <span class="muted">(class 31)</span></li>
+    <li><b>Rotational kinematics:</b> \( \omega = \omega_0 + \alpha t \), \( \theta = \theta_0 + \omega_0 t + \tfrac12 \alpha t^2 \), and \( v = r\omega \) at the rim. <span class="muted">(class 31)</span></li>
     <li><b>Torque:</b> \( \tau = rF\sin\phi \); only the part of the force perpendicular to \(r\) twists. Several torques add, with their signs. <span class="muted">(class 32)</span></li>
     <li><b>Moment of inertia and rolling:</b> \( K = \tfrac12 mv^2 + \tfrac12 I\omega^2 \) with \( v = R\omega \). The more of the mass is far from the axis, the slower it rolls. <span class="muted">(classes 32b and 33)</span></li>
     <li><b>Newton’s 2nd law for rotation:</b> \( \tau_\text{net} = I\alpha \). <span class="muted">(class 33)</span></li>
@@ -77,7 +77,7 @@
   <!-- GAME WANTED: a rotational-kinematics game: a wheel spins up or down at constant α; predict the number of turns or the time to stop, first try scores (like Motion Bench's Reach the shelf) -->
   <p>A fan blade starts from rest and speeds up at \( 4.5\ \text{rad/s}^2 \) for 3.0 s. Find its final angular speed, the number of turns it makes, and the speed of its tip, 0.25 m from the axis.</p>
   <details class="deeper"><summary>Check your answer</summary><div>
-    <p>\( \omega = (4.5)(3.0) = 13.5\ \text{rad/s} \) and \( \theta = \tfrac12 (4.5)(3.0)^2 = 20.3\ \text{rad} \), which is \( \dfrac{20.3}{2\pi} = 3.2 \) turns. Tip speed: \( v = r\omega = (0.25\ \text{m})(13.5\ \text{rad/s}) = 3.4\ \text{m/s} \).</p>
+    <p>\( \omega = (4.5)(3.0) = 13.5\ \text{rad/s} \) and, counting from \( \theta_0 = 0 \), \( \theta = \tfrac12 (4.5)(3.0)^2 = 20.3\ \text{rad} \), which is \( \dfrac{20.3}{2\pi} = 3.2 \) turns. Tip speed: \( v = r\omega = (0.25\ \text{m})(13.5\ \text{rad/s}) = 3.4\ \text{m/s} \).</p>
   </div></details>
 
   <h3>3. Torque</h3>
@@ -130,9 +130,21 @@
   <h2>Memorize me: the rotation unit</h2>
   <ul>
     <li>\( v = r\omega \); one turn is \(2\pi\) rad.</li>
-    <li>\( \tau = rF\sin\phi \), \( \tau_\text{net} = I\alpha \), \( I = \sum m r^2 \)</li>
-    <li>\( K_\text{rot} = \tfrac12 I\omega^2 \)</li>
+    <li>The six pairs: \(x\) and \(\theta\), \(v\) and \(\omega\), \(a\) and \(\alpha\), \(m\) and \(I\), \(F\) and \(\tau\), \(p\) and \(L\).</li>
+    <li>\( \tau = rF\sin\phi \), \( I = \sum m r^2 \)</li>
     <li>\( L = I\omega \), and \( L = m v r_\perp \) for a small mass moving in a line; constant when there is no outside torque.</li>
     <li>Static equilibrium: \( \sum \vec F = 0 \) and \( \sum \tau = 0 \).</li>
+  </ul>
+  <h3>Derive me</h3>
+  <p>Take an equation for motion along a line and swap each letter for its partner.</p>
+  <ul>
+    <li>Angular velocity: \( \omega = \dfrac{\Delta\theta}{\Delta t} \), from \( v = \dfrac{\Delta x}{\Delta t} \).</li>
+    <li>Angular acceleration: \( \alpha = \dfrac{\Delta\omega}{\Delta t} \), from \( a = \dfrac{\Delta v}{\Delta t} \).</li>
+    <li>\( \omega = \omega_0 + \alpha t \), from \( v = v_0 + a t \).</li>
+    <li>\( \theta = \theta_0 + \omega_0 t + \tfrac12 \alpha t^2 \), from \( x = x_0 + v_0 t + \tfrac12 a t^2 \).</li>
+    <li>\( \omega^2 = \omega_0^2 + 2\alpha\,(\theta - \theta_0) \), from \( v^2 = v_0^2 + 2a\,(x - x_0) \).</li>
+    <li>Newton’s second law for rotation: \( \tau_\text{net} = I\alpha \), from \( F_\text{net} = ma \).</li>
+    <li>Rotational kinetic energy: \( K_\text{rot} = \tfrac12 I\omega^2 \), from \( K = \tfrac12 m v^2 \).</li>
+    <li>\( \tau_\text{net} = \dfrac{\Delta L}{\Delta t} \), from \( F_\text{net} = \dfrac{\Delta p}{\Delta t} \).</li>
   </ul>
 </section>

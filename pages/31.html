@@ -9,7 +9,7 @@
       \[ s = r\theta \qquad v = r\omega \qquad a_t = r\alpha \]
       Angles must be in radians for these to work.</li>
     <li>With α constant, the same equations as a line:
-      \[ \omega = \omega_0 + \alpha t \qquad \theta = \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \]</li>
+      \[ \omega = \omega_0 + \alpha t \qquad \theta = \theta_0 + \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\,(\theta - \theta_0) \]</li>
     <li>Revolutions to radians: multiply by \(2\pi\). Do the algebra in rad, rad/s and rad/s², then convert at the end.</li>
     <li>A point on a wheel that is speeding up has two accelerations: \( a_t = r\alpha \) along its path, and \( a_c = \omega^2 r \) toward the axle. The total points somewhere between.</li>
   </ul>
@@ -19,7 +19,7 @@
   <ol class="steps">
     <li>Give an empty office chair (or a bicycle wheel, or a salad spinner) a good spin and let it coast to a stop.</li>
     <li>Count the turns it makes and time how long it takes to stop.</li>
-    <li>Assume steady α. The average ω is half the starting ω, so \( \omega_0 = \dfrac{2\theta}{t} \) and \( \alpha = -\dfrac{\omega_0}{t} \). Work out both, in rad/s and rad/s².</li>
+    <li>Assume steady α, and count the angle from \( \theta_0 = 0 \). The average ω is half the starting ω, so \( \omega_0 = \dfrac{2\theta}{t} \) and \( \alpha = -\dfrac{\omega_0}{t} \). Work out both, in rad/s and rad/s².</li>
     <li>Predict: if you spin it twice as fast, how many turns will it make? Try it.</li>
   </ol>
   <!--OPENSTAX:10.2-->
@@ -58,7 +58,14 @@
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
-    <li>The pairs: x and θ, v and ω, a and α. The constant-acceleration equations carry over with the new letters.</li>
+    <li>The pairs: \(x\) and \(\theta\), \(v\) and \(\omega\), \(a\) and \(\alpha\), \(F\) and \(\tau\).</li>
     <li>Torque: \( \tau = rF\sin\phi = r_\perp F \), in N·m.</li>
+  </ul>
+  <h3>Derive me</h3>
+  <p>Take an equation for motion along a line and swap each letter for its partner.</p>
+  <ul>
+    <li>\( \omega = \omega_0 + \alpha t \), from \( v = v_0 + a t \).</li>
+    <li>\( \theta = \theta_0 + \omega_0 t + \tfrac12 \alpha t^2 \), from \( x = x_0 + v_0 t + \tfrac12 a t^2 \).</li>
+    <li>\( \omega^2 = \omega_0^2 + 2\alpha\,(\theta - \theta_0) \), from \( v^2 = v_0^2 + 2a\,(x - x_0) \).</li>
   </ul>
 </section>

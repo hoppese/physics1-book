@@ -36,7 +36,7 @@
       \[ v = r\omega \]
       so the rim moves faster than a point near the axle.</li>
     <li><b>Angular acceleration</b> α is the change in ω per second, \( \alpha = \dfrac{\Delta\omega}{\Delta t} \), in rad/s². With α constant, the kinematics equations come back with θ, ω, α in place of x, v, a:
-      \[ \omega = \omega_0 + \alpha t \qquad \theta = \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \]</li>
+      \[ \omega = \omega_0 + \alpha t \qquad \theta = \theta_0 + \omega_0 t + \tfrac12 \alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha\,(\theta - \theta_0) \]</li>
     <li>A point going around still has the centripetal acceleration from the circular-motion unit: \( a_c = \dfrac{v^2}{r} = \omega^2 r \).</li>
   </ul>
   <p><b>Example:</b> A ceiling fan turns at 120 rpm. Its blade tips are 0.65 m from the axle.</p>
@@ -75,7 +75,16 @@
   <ul>
     <li>\( 1\ \text{turn} = 2\pi\ \text{rad} = 360^\circ \)</li>
     <li>Angle in radians: \( \theta = \dfrac{s}{r} \).</li>
-    <li>Angular velocity: \( \omega = \dfrac{\Delta\theta}{\Delta t} \). Angular acceleration: \( \alpha = \dfrac{\Delta\omega}{\Delta t} \).</li>
+    <li>The pairs: \(x\) and \(\theta\), \(v\) and \(\omega\), \(a\) and \(\alpha\).</li>
     <li>\( v = r\omega \)</li>
+  </ul>
+  <h3>Derive me</h3>
+  <p>Take an equation for motion along a line and swap each letter for its partner.</p>
+  <ul>
+    <li>Angular velocity: \( \omega = \dfrac{\Delta\theta}{\Delta t} \), from \( v = \dfrac{\Delta x}{\Delta t} \).</li>
+    <li>Angular acceleration: \( \alpha = \dfrac{\Delta\omega}{\Delta t} \), from \( a = \dfrac{\Delta v}{\Delta t} \).</li>
+    <li>\( \omega = \omega_0 + \alpha t \), from \( v = v_0 + a t \).</li>
+    <li>\( \theta = \theta_0 + \omega_0 t + \tfrac12 \alpha t^2 \), from \( x = x_0 + v_0 t + \tfrac12 a t^2 \).</li>
+    <li>\( \omega^2 = \omega_0^2 + 2\alpha\,(\theta - \theta_0) \), from \( v^2 = v_0^2 + 2a\,(x - x_0) \).</li>
   </ul>
 </section>
