@@ -9,7 +9,7 @@
     <li><b>Convert by multiplying by 1</b>, written as a fraction whose top and bottom are equal:
       \( 90\ \dfrac{\text{km}}{\text{h}} \times \dfrac{1000\ \text{m}}{1\ \text{km}} \times \dfrac{1\ \text{h}}{3600\ \text{s}} = 25\ \dfrac{\text{m}}{\text{s}} \). Units cancel like numbers.</li>
     <li><b>Check the units of an answer.</b> If a distance comes out in m/s, something went wrong before the arithmetic did.</li>
-    <li><b>A motion diagram</b> marks where an object is at equal time steps. Dots far apart: fast. Dots getting closer: slowing down. The arrows from dot to dot are the velocity.</li>
+    <li><b>A motion diagram</b> marks where an object is at equal time steps. Dots far apart: fast. Dots getting closer: slowing down. The arrows from dot to dot show the velocity.</li>
   </ul>
   <!--VIDEO:todo|Converting units by multiplying by 1 (Seth, 3 minutes or less)-->
   <h3>Try it (not graded)</h3>
@@ -34,7 +34,7 @@
   <ul class="know">
     <li><b>Position</b> \(x\) is where something is along a line, measured from a chosen origin, with a chosen positive direction. It can be negative.</li>
     <li><b>Displacement</b> is the change in position: \( \Delta x = x_\text{f} - x_\text{i} \). Its sign says which way the object went.</li>
-    <li><b>Velocity</b> is how fast position changes: \( v = \dfrac{\Delta x}{\Delta t} \), in m/s. It has a sign too: positive means moving in the positive direction.</li>
+    <li><b>Velocity</b> is how fast position changes: \( v_x = \dfrac{\Delta x}{\Delta t} \), in m/s. It has a sign too: positive means moving in the positive direction. The x in \(v_x\) says “along x”.</li>
     <li>On a graph of \(x\) against \(t\), the velocity is the <b>slope</b>. Flat: at rest. Steeper: faster. Sloping down: moving in the negative direction.</li>
   </ul>
   <div class="ex-pair">
@@ -42,8 +42,8 @@
       <p><b>Example:</b> A cart moves steadily along a track.</p>
       <p>At \(t = 1\) s it is at \(x = 0.8\) m.<br>At \(t = 4\) s it is at \(x = 2.9\) m.</p>
       <p>Its velocity is the change in position over the change in time:</p>
-      \[ v = \dfrac{\Delta x}{\Delta t} = \dfrac{2.9\ \text{m} - 0.8\ \text{m}}{4\ \text{s} - 1\ \text{s}} \]
-      \[ v = \dfrac{2.1\ \text{m}}{3\ \text{s}} = 0.70\ \text{m/s} \]
+      \[ v_x = \dfrac{\Delta x}{\Delta t} = \dfrac{2.9\ \text{m} - 0.8\ \text{m}}{4\ \text{s} - 1\ \text{s}} \]
+      \[ v_x = \dfrac{2.1\ \text{m}}{3\ \text{s}} = 0.70\ \text{m/s} \]
       <p>On the graph this is a straight line that rises 2.1 m over 3 s.</p>
     </div>
     <figure class="fig medium"><img src="img/hw01-cart-xt-graph.svg" alt="A position against time graph. A straight line rises from x = 0.8 m at t = 1 s to x = 2.9 m at t = 4 s. A dashed triangle under it marks the run, 3 s, and the rise, 2.1 m. The slope, 0.70 m/s, is the velocity."><figcaption>The cart’s position graph from t = 1 s to t = 4 s.</figcaption></figure>
@@ -51,14 +51,14 @@
   <details class="calc"><summary>Calculus: velocity is the derivative of position</summary><div>
     <p>Make the time step smaller and smaller. The average velocity settles on the instantaneous velocity: the slope of the tangent line.</p>
     <p>That limit is the derivative:</p>
-    \[ v = \dfrac{dx}{dt} \]
+    \[ v_x = \dfrac{dx}{dt} \]
     <p>For the cart,</p>
     \[ x(t) = 0.1\ \text{m} + (0.70\ \text{m/s})\,t \]
-    <p>so \(v\) is the constant 0.70 m/s.</p>
+    <p>so \(v_x\) is the constant 0.70 m/s.</p>
     <p>For a curved graph such as</p>
     \[ x = (2.0\ \text{m/s}^2)\,t^2 \]
     <p>the velocity changes from moment to moment:</p>
-    \[ v = (4.0\ \text{m/s}^2)\,t \]
+    \[ v_x = (4.0\ \text{m/s}^2)\,t \]
   </div></details>
   <!--VIDEO:todo|Reading velocity off a position graph (Seth, 3 minutes or less)-->
   <h3>2. Drive the cart</h3>
@@ -82,7 +82,7 @@
   <ul>
     <li>SI base units: meter (m), kilogram (kg), second (s).</li>
     <li>Prefixes: k = 10³, c = 10⁻², m = 10⁻³, μ = 10⁻⁶.</li>
-    <li>Velocity: \( v = \dfrac{\Delta x}{\Delta t} \).</li>
+    <li>Velocity: \( v_x = \dfrac{\Delta x}{\Delta t} \).</li>
     <li>The slope of the position–time graph is the velocity.</li>
   </ul>
 </section>

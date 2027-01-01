@@ -6,7 +6,7 @@
   <h2>Practice: the constant-acceleration equations</h2>
   <ul class="know">
     <li>When the acceleration is <b>constant</b>, three equations describe the whole motion:
-      <span class="eqrow"><span>\( v = v_0 + a t \)</span> <span>\( x = x_0 + v_0 t + \tfrac12 a t^2 \)</span> <span>\( v^2 = v_0^2 + 2a\,(x - x_0) \)</span></span></li>
+      <span class="eqrow"><span>\( v_x = v_{0x} + a_x t \)</span> <span>\( x = x_0 + v_{0x} t + \tfrac12 a_x t^2 \)</span> <span>\( v_x^2 = v_{0x}^2 + 2a_x\,(x - x_0) \)</span></span></li>
     <li><b>Pick the equation by what you don’t know and don’t care about.</b> No time given or asked for? Use the third.</li>
     <li><b>When both \(t\) and \(t^2\) appear,</b> move everything to one side and use the quadratic formula.
       <details class="more"><summary>More</summary><div>
@@ -20,17 +20,17 @@
         \[ t = \dfrac{5.0 \pm \sqrt{25 + 38.4}}{1.6} \]
         <p>The + sign gives 8.1 s. The − sign gives a negative time, before the start, so it is not the answer.</p>
       </div></details></li>
-    <li>Choose a positive direction first and keep the signs: a car braking while moving in +x has a negative \(a\).</li>
-    <li>“From rest” means \(v_0 = 0\). “Stops” means \(v = 0\) at the end.</li>
+    <li>Choose a positive direction first and keep the signs: a car braking while moving in +x has a negative \(a_x\).</li>
+    <li>“From rest” means \(v_{0x} = 0\). “Stops” means \(v_x = 0\) at the end.</li>
   </ul>
   <details class="deeper"><summary>Dig deeper: where the three equations come from</summary><div>
     <p>The first is the slope of the v–t line; the second is the area under it. The third combines them to get rid of \(t\).</p>
   </div></details>
   <details class="calc"><summary>Calculus: where the equations come from</summary><div>
     <p>Start from a constant acceleration and integrate twice:</p>
-    \[ v = v_0 + \int_0^t a\,dt' = v_0 + a t \]
-    \[ x = x_0 + \int_0^t (v_0 + a t')\,dt' \]
-    \[ x = x_0 + v_0 t + \tfrac12 a t^2 \]
+    \[ v_x = v_{0x} + \int_0^t a_x\,dt' = v_{0x} + a_x t \]
+    \[ x = x_0 + \int_0^t (v_{0x} + a_x t')\,dt' \]
+    \[ x = x_0 + v_{0x} t + \tfrac12 a_x t^2 \]
     <p>Eliminating \(t\) between them gives the third. The algebra version is the same thing drawn as the slope and the area of the v–t line.</p>
   </div></details>
   <p><b>Example:</b> A car moving at 15 m/s brakes steadily at 5.0 m/s². How far does it go before it stops?</p>
@@ -63,7 +63,7 @@
   <p><b>Example:</b> You toss a ball straight up at 6.0 m/s. At the top \(v_y = 0\), so \( 0 = (6.0\ \text{m/s})^2 - 2\,(9.8\ \text{m/s}^2)\,\Delta y \), giving
     \( \Delta y = \dfrac{36\ \text{m}^2/\text{s}^2}{19.6\ \text{m/s}^2} \approx 1.8\ \text{m} \) above your hand, reached after \( \dfrac{6.0\ \text{m/s}}{9.8\ \text{m/s}^2} \approx 0.61\ \text{s} \).</p>
   <details class="calc"><summary>Calculus: the top of the flight is where dy/dt = 0</summary><div>
-    <p>\( y(t) = y_0 + v_0 t - \tfrac12 g t^2 \) is a parabola. Its maximum is where \( \dfrac{dy}{dt} = v_0 - g t = 0 \), at \( t = \dfrac{v_0}{g} \): the same “\(v_y = 0\) at the top” the algebra uses.</p>
+    <p>\( y(t) = y_0 + v_{0y} t - \tfrac12 g t^2 \) is a parabola. Its maximum is where \( \dfrac{dy}{dt} = v_{0y} - g t = 0 \), at \( t = \dfrac{v_{0y}}{g} \): the same “\(v_y = 0\) at the top” the algebra uses.</p>
   </div></details>
   <!--VIDEO:todo|Free fall: one acceleration, up and down (Seth, 3 minutes or less)-->
   <h3>2. Just reach the shelf</h3>
@@ -84,9 +84,9 @@
 <section id="memorize">
   <h2>Memorize me</h2>
   <ul>
-    <li>Constant acceleration: \( v = v_0 + a t \).</li>
-    <li>Constant acceleration: \( x = x_0 + v_0 t + \tfrac12 a t^2 \).</li>
-    <li>Constant acceleration: \( v^2 = v_0^2 + 2a\,(x - x_0) \).</li>
+    <li>Constant acceleration: \( v_x = v_{0x} + a_x t \).</li>
+    <li>Constant acceleration: \( x = x_0 + v_{0x} t + \tfrac12 a_x t^2 \).</li>
+    <li>Constant acceleration: \( v_x^2 = v_{0x}^2 + 2a_x\,(x - x_0) \).</li>
     <li>Free fall: the acceleration is \( g = 9.8\ \text{m/s}^2 \), downward.</li>
   </ul>
 </section>

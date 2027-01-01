@@ -473,7 +473,7 @@ def howto(t, study):
     o += ('<p>Each is worth 1 point, once for the whole set. The first slip is only circled; a second slip of the same kind '
           '(say, two answers without the right unit) costs that point, and later ones cost nothing more.</p>')
     if kept: o += f'<p><b>Still expected:</b> {kept}. I circle a miss, and it costs nothing on this set.</p>'
-    o += ('<p>Skills come back into the three later. <b>On a test every one of them counts.</b></p>'
+    o += ('<p>A skill from an earlier set can be one of a later set’s three again. <b>On a test every one of them counts.</b></p>'
           '<p>Each problem is graded on its physics, out of 2 points: 12 points for the six. A problem you honestly try never scores below half a point.</p>')
     return o + HOW_START + '</div></details>'
 def written_set(k, nn):

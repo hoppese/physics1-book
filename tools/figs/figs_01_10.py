@@ -150,27 +150,27 @@ def hw06_cyclist_dv():
 
 
 def hw07_kick():
-    """Page 07, the Example in "Look back: projectiles": a ball kicked at 20 m/s, 30° above level ground:
-    v0x = 17.3 m/s, v0y = 10.0 m/s, top at t_up = 1.02 s, lands at 2.04 s, 35 m away. The path is to scale
-    (10 units per meter); the velocity arrow uses its own scale (7 units per m/s). Class medium."""
+    """Page 07, the Example in "Look back: projectiles": a ball kicked at 22 m/s, 37° above level ground:
+    v0x = 17.6 m/s, v0y = 13.2 m/s, top at t_up = 1.35 s, lands at 2.70 s, 47.5 m away. The path is to scale
+    (7.4 units per meter); the velocity arrow uses its own scale (5.3 units per m/s). Class medium."""
     fig = kit.Fig('hw07-kick', 460, 192,
-                  'A ball kicked from level ground at 20 m/s, 30° above the horizontal, with dashed components '
-                  'v_0x = 17.3 m/s and v_0y = 10.0 m/s. Its dashed path rises and falls symmetrically: the top is '
-                  'reached at t = 1.02 s and it lands 35 m away at t = 2.04 s.')
-    s, vs = 10, 7
+                  'A ball kicked from level ground at 22 m/s, 37° above the horizontal, with dashed components '
+                  'v_0x = 17.6 m/s and v_0y = 13.2 m/s. Its dashed path rises and falls symmetrically: the top is '
+                  'reached at t = 1.35 s and it lands 47.5 m away at t = 2.70 s.')
+    s, vs = 7.4, 5.3
     x0, y0 = 40, 120
-    p = fig.projectile(x0, y0, 20, 30, s)
+    p = fig.projectile(x0, y0, 22, 37, s)
     fig.add(fig.ground(14, 446, y0), p)
-    fig.add(fig.components(x0, y0, 30, 20 * vs, 'vel', None, angle_label='30°'))
-    tx, ty = p.pos(10.0 / 9.8)
-    lx, ly = p.pos(20.4 / 9.8)
-    fig.add(fig.math(112, 52, 'v_0 = 20 m/s', 'end', 'vel', valign='middle'),
-            fig.math(x0 + 17.3 * vs / 2, y0 + 26, 'v_{0 x} = 17.3 m/s', 'middle', 'vel', valign='middle'),
-            fig.math(x0 + 17.3 * vs + 8, y0 - 28, 'v_{0 y} = 10.0 m/s', 'start', 'vel', valign='middle'),
-            fig.dot(tx, ty, 4), fig.text(tx + 10, ty - 10, 't = 1.02 s', 'ds', 'start'),
-            fig.dot(lx, ly, 4), fig.text(lx - 6, y0 + 30, 't = 2.04 s', 'ds', 'end'),
+    fig.add(fig.components(x0, y0, 37, 22 * vs, 'vel', None, angle_label='37°'))
+    tx, ty = p.pos(13.24 / 9.8)
+    lx, ly = p.pos(26.48 / 9.8)
+    fig.add(fig.math(96, 52, 'v_0 = 22 m/s', 'end', 'vel', valign='middle'),
+            fig.math(x0 + 12, y0 + 26, 'v_{0 x} = 17.6 m/s', 'start', 'vel', valign='middle'),
+            fig.math(x0 + 17.57 * vs + 8, y0 - 28, 'v_{0 y} = 13.2 m/s', 'start', 'vel', valign='middle'),
+            fig.dot(tx, ty, 4), fig.text(tx + 10, ty - 10, 't = 1.35 s', 'ds', 'start'),
+            fig.dot(lx, ly, 4), fig.text(lx - 6, y0 + 30, 't = 2.70 s', 'ds', 'end'),
             fig.ext(x0, y0 + 12, x0, y0 + 56), fig.ext(lx, y0 + 12, lx, y0 + 56),
-            fig.dim(x0, y0 + 50, lx, y0 + 50, '35 m', side=-1),
+            fig.dim(x0, y0 + 50, lx, y0 + 50, '47.5 m', side=-1),
             fig.note(y=16))   # the velocity arrow has its own scale, not the path's
     return fig
 
